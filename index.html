@@ -183,6 +183,7 @@
   <a href="#quickcheck">60 Second Check</a>
   <a href="#assistance">Get It Written Off</a>
   <a href="#paycalc">What Should I Pay?</a>
+  <a href="#gfe">Over Your Estimate?</a>
   <a href="#appeal">Appeal Builder</a>
   <a href="#matcher">Bill vs EOB</a>
   <a href="#bills">My Bills</a>
@@ -196,7 +197,7 @@
       <span class="badge">Free tool. Runs on your device, nothing is uploaded.</span>
     </div>
     <h1>Check that medical bill <span class="hl">before you pay it.</span></h1>
-    <p>Your insurance denied a claim or a treatment your doctor ordered. Before you pay that bill or give up on the care, run the checks below and build your appeal here. Everything runs on your device. Nothing you type is sent anywhere.</p>
+    <p>Denied, overcharged, billed by a doctor you never chose, or just staring at a bill you cannot pay. Before you pay it or give up, run the checks below. Everything runs on your device. Nothing you type is sent anywhere.</p>
     <div class="herostats">
       <div class="hstat"><b>9 tools</b><span>error scan to endgame, in order</span></div>
       <div class="hstat"><b>No account</b><span>no signup, no upload, ever</span></div>
@@ -206,14 +207,14 @@
       <a href="#errorscan"><button type="button" class="herobtn">Scan my bill for errors, free</button></a>
       <button type="button" class="herobtn" onclick="loadSample()">Watch a sample bill get checked</button>
       <a class="herolink" href="#quickcheck">or run the 60 second check on your own bill</a>
-      <span class="heronote">The sample is Jordan Smith, a denied MRI claim. One tap runs the whole appeal flow, nothing to type.</span>
+      <span class="heronote">The sample is Jordan Smith, a denied MRI claim. One tap runs the whole appeal flow, nothing to type. One anonymous counter counts page views and feature clicks only. It never receives anything you type.</span>
     </div>
     <nav>
       <a href="#errorscan">Error scan</a>
       <a href="#horror">Horror stories</a>
       <a href="#quickcheck">Quick check</a>
       <a href="#tools">Find your tool</a>
-      <a href="#allsteps">All 6 steps</a>
+      <a href="#allsteps">How it works</a>
       <a href="#guides">Guides</a>
       <a href="#bills">My bills</a>
       <a href="#packet">Action packet</a>
@@ -225,11 +226,11 @@
 
   <section id="horror">
     <h2>Real bills. Real horror stories.</h2>
-    <p class="sub">Every one of these was reported by a major news outlet, and every one of them had a move the patient could make. Read them, then run the free scan on your own bill below. It takes about a minute.</p>
+    <p class="sub">Every one of these was reported by a major news outlet, and in each one the first bill turned out not to be the final word. Read them, then run the free scan on your own bill below. It takes about a minute.</p>
     <div class="steps">
-      <div class="horrorcard"><span class="bignum">$540,842</span><b>Fourteen weeks of dialysis.</b><br>Sov Valentine of Montana needed dialysis three days a week. The clinic charged $13,868 per session. Medicare pays about $235 for the same session. His insurer paid $16,242 and the clinic billed him $524,600 for the rest, due in 10 days, with collection notices already going out. After NPR and Kaiser Health News reported the story, the clinic waived the $524,600.<span class="src">Source: NPR and Kaiser Health News, Bill of the Month, July 2019.</span><span class="lesson">The move: never treat a balance bill as final. Scan it, then check assistance.</span></div>
-      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. This is the exact setup the federal No Surprises Act now targets for emergency care and for providers you did not choose at an in network facility.<span class="src">Source: The New York Times, September 2014.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan below flags it.</span></div>
-      <div class="horrorcard"><span class="bignum">$629</span><b>For one Band-Aid.</b><br>A dad in Connecticut took his one year old daughter to the ER after her fingernail was nicked during a trim at home. Staff put on a Band-Aid and sent them home. The bill was $629: $7 for the Band-Aid and $622 for a facility fee, the charge for walking into the ER at all. That one bill pushed Vox to collect more than 1,600 ER bills from readers and publish what hospitals actually charge.<span class="src">Source: Vox ER bills investigation, 2016 to 2018.</span><span class="lesson">The move: ask for the itemized bill. The summary hides where the money is.</span></div>
+      <div class="horrorcard"><span class="bignum">$540,842</span><b>Fourteen weeks of dialysis.</b><br>Sov Valentine of Montana needed dialysis three days a week. The clinic charged $13,868 per session. Medicare pays about $235 for the same session. His insurer paid $16,242 and the clinic billed him $524,600 for the rest, due in 10 days, with collection notices already going out. After NPR and Kaiser Health News reported the story, the clinic waived the $524,600.<span class="src">Source: <a href="https://www.cfpublic.org/2019-07-22/first-came-kidney-failure-then-there-was-the-540-842-bill-for-dialysis" target="_blank" rel="noopener">NPR and Kaiser Health News, Bill of the Month, July 2019</a>.</span><span class="lesson">The move: never treat a balance bill as final. Push the insurer in writing on why no in network clinic was available, dispute the balance, and escalate. What ended this one was outside pressure once the story went public.</span></div>
+      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. This is the exact setup the federal No Surprises Act now targets for emergency care and for providers you did not choose at an in network facility. One caution from his case: he had signed a pile of consent forms, and for scheduled care a valid signed notice and consent can waive the protection, so the exact forms you signed matter.<span class="src">Source: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener">The New York Times, September 2014</a>.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan below flags it.</span></div>
+      <div class="horrorcard"><span class="bignum">$629</span><b>For one Band-Aid.</b><br>A dad in Connecticut took his one year old daughter to the ER after her fingernail was nicked during a trim at home. Staff put on a Band-Aid and sent them home. The bill was $629: $7 for the Band-Aid and $622 for a facility fee, the charge for walking into the ER at all. That one bill pushed Vox to collect more than 1,600 ER bills from readers and publish what hospitals actually charge.<span class="src">Source: <a href="https://www.cjr.org/q_and_a/sarah-kliff-vox.php" target="_blank" rel="noopener">Vox ER bills investigation, 2016 to 2018</a>.</span><span class="lesson">The move: ask for the itemized bill. The summary hides where the money is.</span></div>
     </div>
     <div class="btnrow"><a href="#errorscan"><button type="button">Now scan my bill for these errors</button></a></div>
     <p class="small">Stories are summarized from the reporting linked in each source line. Amounts are the billed amounts reported by those outlets, not amounts the patients ultimately paid.</p>
@@ -254,7 +255,7 @@
 
   <section id="paycalc">
     <h2>What should I actually pay?</h2>
-    <p class="sub">Run this after the error scan and the assistance check, on whatever amount is left. It gives you an opening offer for a lump sum, a sane monthly number for a payment plan, and the exact call script, including what to say when billing pushes back.</p>
+    <p class="sub">Run this after the error scan and the assistance check, on whatever amount is left. It gives you an opening offer for a lump sum, a sane monthly number for a payment plan, and the exact call script, including what to say when billing pushes back. One gate first: if this amount is your in network deductible or coinsurance straight off an EOB, that number is set by your insurance contract and the hospital usually cannot discount it. This calculator is for self pay balances, out of network bills, and other amounts not fixed by a contract.</p>
     <div class="grid">
       <div><label for="p-amount">Amount left on the bill ($)</label><input id="p-amount" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
       <div><label for="p-monthly">Most you can pay per month ($)</label><input id="p-monthly" type="number" min="0" step="1" placeholder="Example: 75"></div>
@@ -296,7 +297,7 @@
 
   <section id="quickcheck">
     <h2>Start here: the 60 second check</h2>
-    <p class="sub">Before any long form, answer this with two numbers. The amount the bill says you owe, and the amount your Explanation of Benefits (EOB) says you owe. If those two numbers do not match, the gap is the first thing to fight, and you should not pay it yet.</p>
+    <p class="sub">Before any long form, answer this with two numbers. The amount the bill says you owe, and the amount your Explanation of Benefits (EOB) says you owe. If those two numbers do not match, the gap is the first thing to fight, and you should not pay it yet. New to this: an EOB is the statement your insurer sends after a claim, by mail or in their app, listing what they paid and what they say you owe. On Medicare the same document is called a Medicare Summary Notice, and it works here too.</p>
     <div class="grid">
       <div><label for="q-bill">Amount the bill says you owe ($)</label><input id="q-bill" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
       <div><label for="q-eob">Amount your EOB says you owe ($)</label><input id="q-eob" type="number" min="0" step="0.01" placeholder="Example: 492"></div>
@@ -332,7 +333,7 @@
 
   <section id="assistance">
     <h2>Step 2: Could the hospital write some of this off?</h2>
-    <p class="sub">Nonprofit hospitals must have a financial assistance policy. Many patients who qualify never apply. This check uses the 2026 federal poverty guidelines for the 48 contiguous states and DC. Each hospital sets its own income limits, often between 200 and 300 percent of the poverty level, so treat this as a strong signal, not a guarantee.</p>
+    <p class="sub">Nonprofit hospitals must have a financial assistance policy, and this check is built for nonprofit hospital bills. For profit hospitals and separate doctor groups are not required to have one, but many still give discounts if you ask, so the ask is worth making either way. Many patients who qualify never apply. This check uses the 2026 federal poverty guidelines for the 48 contiguous states and DC. Each hospital sets its own income limits, often between 200 and 300 percent of the poverty level, so treat this as a strong signal, not a guarantee.</p>
     <div class="grid">
       <div>
         <label for="hh-size">People in your household</label>
@@ -422,7 +423,7 @@
 
   <section id="matcher">
     <h2>Step 4: Bill vs EOB matcher</h2>
-    <p class="sub">Add one row for each line on the bill. The EOB amount is what your insurance says you owe for that line. If the bill asks for more, that difference is your first dispute. Rows with the same code, same date, and same billed amount get flagged as possible duplicates.</p>
+    <p class="sub">Add one row for each line on the bill. The EOB amount is what your insurance says you owe for that line. If the bill asks for more, that difference is your first dispute. On Medicare, use the Medicare Summary Notice where this page says EOB. It is the same idea: what the program says you owe, line by line. Rows with the same code, same date, and same billed amount get flagged as possible duplicates.</p>
     <div id="match-rows"></div>
     <div class="btnrow">
       <button type="button" class="secondary" onclick="addMatchRow()">Add a bill line</button>
@@ -437,7 +438,7 @@
 
   <section id="gfe">
     <h2>Step 5: Good Faith Estimate checker</h2>
-    <p class="sub">For patients with no insurance, or who chose to pay for themselves. If your final bill from a provider is at least $400 more than that provider's written Good Faith Estimate, federal rules generally let you dispute the bill through the patient provider dispute process, within 120 days of the first bill. Keep both documents, they are the whole case.</p>
+    <p class="sub">For patients with no insurance, or who chose to pay for themselves. If your final bill from a provider is at least $400 more than that provider's written Good Faith Estimate, federal rules generally let you dispute the bill through the patient provider dispute process, within 120 days of the first bill. Keep both documents, they are the whole case. The $400 test applies per provider, against that provider's own estimate. If your care came on separate facility, surgeon, and anesthesia bills, run each bill separately here.</p>
     <div class="grid">
       <div><label for="g-provider">Provider or facility</label><input id="g-provider" placeholder="Example: North Florida Surgery Center"></div>
       <div><label for="g-estimate">Good Faith Estimate amount ($)</label><input id="g-estimate" type="number" min="0" step="0.01" placeholder="Example: 1800"></div>
@@ -472,7 +473,7 @@
     <pre id="itemized-out">Your request letter will appear here.</pre>
 
     <h3 style="margin-top:22px">The bill is valid but you cannot pay it: negotiate it</h3>
-    <p>If you owe the money and assistance does not apply, the number is still often negotiable. Advocates routinely see 30 to 40 percent off for a lump sum paid at once. Rules: never agree on the first call, ask for the hospital's own zero interest payment plan instead of a medical credit card, and get any agreement in writing before you pay a cent.</p>
+    <p>If you owe the money and assistance does not apply, the number is still often negotiable. On negotiable balances, advocates often aim for 30 to 40 percent off for a lump sum paid at once. Amounts set by an insurance contract, like an in network deductible, usually cannot move. Rules: never agree on the first call, ask for the hospital's own zero interest payment plan instead of a medical credit card, and get any agreement in writing before you pay a cent.</p>
     <div class="grid">
       <div><label for="w-amount">Bill amount you are negotiating ($)</label><input id="w-amount" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
     </div>
@@ -648,7 +649,7 @@ function runErrorScan(){
     ["e-qty","A quantity looks wrong","Ask for the quantity to be corrected against the chart. Ten billed and one given is a billing error, not a negotiation."],
     ["e-visit","The visit is billed as long or complex, but it was short and simple","Ask which visit level was billed and what in the visit note supports it. This is called upcoding when the note does not support the level."],
     ["e-facility","A facility fee or ER charge is out of line with the care received","Ask for the facility fee in writing and what it covers. Facility fees are negotiable far more often than hospitals admit."],
-    ["e-oon","A provider I did not choose treated me and is out of network","For emergency care, and for providers you did not choose at an in network facility, the federal No Surprises Act generally caps you at in network cost sharing. Ask the insurer to reprocess, and call the No Surprises Help Desk at 1-800-985-3059 if they refuse. Ground ambulances are the federal gap; some states cover them."],
+    ["e-oon","A provider I did not choose treated me and is out of network","For emergency care, and for providers you did not choose at an in network facility, the federal No Surprises Act generally caps you at in network cost sharing. Ask the insurer to reprocess, and call the No Surprises Help Desk at 1-800-985-3059 if they refuse. Ground ambulances are the federal gap; some states cover them. One exception: for scheduled, non emergency care, a valid signed federal notice and consent form can waive this protection, so if you signed a stack of forms, ask the insurer whether a valid consent is on file before you concede."],
     ["e-eob","The bill says I owe more than my EOB says I owe","For an in network claim, the EOB amount is what you should owe. Run the Bill vs EOB matcher in Step 4 to find the exact lines behind the gap."],
     ["e-gfe","The bill is $400 or more over my written Good Faith Estimate","If you were uninsured or self pay, you can open a federal patient provider dispute, generally within 120 days of the first bill. Keep the estimate; the dispute is decided against it."]
   ];
@@ -686,7 +687,7 @@ function runPayCalc(){
   var months=isNaN(mo)||mo<=0?0:Math.ceil(amt/mo);
   var planTxt=months?(" At "+money(mo)+" a month, the full amount takes about "+months+" months to clear, which is exactly why the lump sum discount matters."):"";
   box.className="result good show";
-  box.innerHTML="<b>Your opening offer: "+money(low)+" to "+money(high)+" as a lump sum.</b> That is 30 to 40 percent off "+money(amt)+", the range patient advocates routinely report for a one time payment."+planTxt+" If they will not move on price, take the hospital's own zero interest payment plan at your monthly number, not a medical credit card. Get any agreement in writing before you pay.";
+  box.innerHTML="<b>Your opening offer: "+money(low)+" to "+money(high)+" as a lump sum.</b> That is 30 to 40 percent off "+money(amt)+", a common opening range advocates aim for on negotiable balances. Not every bill can move, and contract amounts usually cannot. The ask costs nothing."+planTxt+" If they will not move on price, take the hospital's own zero interest payment plan at your monthly number, not a medical credit card. Get any agreement in writing before you pay.";
   var lines=["CALL SCRIPT: NEGOTIATING "+money(amt),"","OPENING:","Hi, my name is [your name], account [account number]. Before I pay anything, I have run my bill against my EOB and checked your financial assistance policy. I am calling to settle this account today if we can agree on a fair number.","","YOUR OFFER:","I can pay "+money(low)+" today, in full, if you can accept that as payment in full and send me that agreement in writing before I pay. That closes this account for both of us today.","","IF THEY SAY NO:","What is the best your office can do for a payment in full today? [Listen. Do not bid against yourself.] If that number does not work, what can a supervisor approve? I am asking you to take this to a supervisor and call me back.","","IF THEY OFFER A PAYMENT PLAN INSTEAD:","I will consider a plan only at 0 percent interest, run by the hospital, at "+(isNaN(mo)||mo<=0?"an amount I can actually afford":money(mo)+" a month")+", with no fee and no credit card. Send me the terms in writing first.","","IF THEY PRESSURE YOU:","I am not refusing to pay. I am asking for a fair amount and the agreement in writing. Please note this account as in active negotiation, and note that I asked for a hold on collections while we work this out.","","BEFORE YOU HANG UP:","Please confirm: your name, a reference number for this call, and that a written agreement or a supervisor callback is coming. Thank you."];
   out.textContent=lines.join("\n");
   if(window.goatcounter){ try{ goatcounter.count({path:"event/pay-calc", title:"pay-calc", event:true}); }catch(e){} }
@@ -739,7 +740,7 @@ function calcDeadline(){
   var win=180, winNote=" This date uses the common 180 day internal appeal window for private and Marketplace plans. Your denial letter controls if it gives a different date.";
   if(plan==="medicareadv"){ win=60; winNote=" This date uses the standard 60 day window to ask a Medicare Advantage plan for reconsideration. Your denial letter controls if it gives a different date."; }
   else if(plan==="medicare"){ win=120; winNote=" This date uses the standard 120 day window to ask Original Medicare for a redetermination. Your denial notice controls if it gives a different date."; }
-  else if(plan==="medicaid"){ win=60; winNote=" This date uses the standard 60 day window to appeal to your Medicaid plan. If the plan says no, you can then ask your state for a fair hearing, generally within 90 to 120 days of the plan decision. Your denial letter controls if it gives a different date."; }
+  else if(plan==="medicaid"){ win=90; winNote=" This date uses the federal standard 90 calendar day window to appeal to your Medicaid managed care plan (42 CFR 438.402). If the plan says no, you can then ask your state for a fair hearing, generally within 90 days of the plan decision. Some states set different windows, and your denial letter controls if it gives a different date."; }
   if(letterDate){ target=new Date(letterDate+"T12:00:00"); }
   else if(denialDate){ target=new Date(denialDate+"T12:00:00"); target.setDate(target.getDate()+win); }
   if(!target){ box.className="result warn"; box.innerHTML=""; return; }
