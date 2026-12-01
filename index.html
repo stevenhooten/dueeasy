@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#063f3e">
 
 <meta property="og:title" content="DueEasy: Check a Medical Bill Before You Pay It">
-<meta property="og:description" content="Six free checks before you pay a medical bill. Appeal letters, assistance screening, bill matching. Nothing you type leaves your device.">
+<meta property="og:description" content="Free bill error scan, horror stories, assistance screening, appeal letters and a what should I pay calculator. Nothing you type leaves your device.">
 <meta property="og:url" content="https://dueeasy.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://dueeasy.com/og-image.png">
@@ -153,6 +153,22 @@
   .mrow .rm:hover{background:#fdf1ef;filter:none}
   @media(max-width:760px){.mrow{grid-template-columns:1fr 1fr}section{padding:22px 18px}}
   @media print{header,nav,.btnrow,.no-print{display:none!important}body{background:#fff}section{box-shadow:none;border:0}}
+
+  /* ---------- v3: sticky nav, horror stories, scan ---------- */
+  .stickynav{position:sticky;top:0;z-index:60;background:rgba(6,63,62,.98);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+  .stickynav .inner{max-width:960px;margin:0 auto;padding:9px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .stickynav .inner::-webkit-scrollbar{display:none}
+  .stickynav a{color:#eafffa;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.30);
+    padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:700}
+  .stickynav a:hover{background:rgba(255,255,255,.16)}
+  .stickynav a.hot{background:#ffd166;color:#3d2b00;border-color:#ffd166}
+  .horrorcard{border:1.5px solid #f0d9a8;border-radius:16px;padding:18px;background:linear-gradient(180deg,#fffaf0,#fff4dd);font-size:14.5px;color:#4a3a14}
+  .horrorcard .bignum{display:block;font-size:32px;font-weight:800;letter-spacing:-1px;color:#8a2b1d;line-height:1.05;margin-bottom:6px}
+  .horrorcard b{color:#6d1f14}
+  .horrorcard .src{display:block;margin-top:10px;font-size:12.5px;color:#8a6d2f}
+  .horrorcard .lesson{display:block;margin-top:8px;font-weight:700;color:#0a5e5d}
+  .scorebar{height:14px;border-radius:999px;background:#e8eef0;overflow:hidden;margin:10px 0 4px}
+  .scorebar i{display:block;height:100%;border-radius:999px}
   a.step{display:block;color:inherit;text-decoration:none}
   .step .go{color:var(--teal-dark);font-weight:700}
 </style>
@@ -161,6 +177,17 @@
 </script>
 </head>
 <body>
+<div class="stickynav no-print"><div class="inner">
+  <a class="hot" href="#errorscan">Bill Error Scan</a>
+  <a href="#horror">Horror Stories</a>
+  <a href="#quickcheck">60 Second Check</a>
+  <a href="#assistance">Get It Written Off</a>
+  <a href="#paycalc">What Should I Pay?</a>
+  <a href="#appeal">Appeal Builder</a>
+  <a href="#matcher">Bill vs EOB</a>
+  <a href="#bills">My Bills</a>
+  <a href="#guides">Guides</a>
+</div></div>
 <header>
   <div class="wrap">
     <div class="brandrow">
@@ -171,16 +198,19 @@
     <h1>Check that medical bill <span class="hl">before you pay it.</span></h1>
     <p>Your insurance denied a claim or a treatment your doctor ordered. Before you pay that bill or give up on the care, run the checks below and build your appeal here. Everything runs on your device. Nothing you type is sent anywhere.</p>
     <div class="herostats">
-      <div class="hstat"><b>6 checks</b><span>denial to endgame, in order</span></div>
+      <div class="hstat"><b>9 tools</b><span>error scan to endgame, in order</span></div>
       <div class="hstat"><b>No account</b><span>no signup, no upload, ever</span></div>
       <div class="hstat"><b>$0 to run</b><span>free, in your browser</span></div>
     </div>
     <div class="herocta">
+      <a href="#errorscan"><button type="button" class="herobtn">Scan my bill for errors, free</button></a>
       <button type="button" class="herobtn" onclick="loadSample()">Watch a sample bill get checked</button>
       <a class="herolink" href="#quickcheck">or run the 60 second check on your own bill</a>
       <span class="heronote">The sample is Jordan Smith, a denied MRI claim. One tap runs the whole appeal flow, nothing to type.</span>
     </div>
     <nav>
+      <a href="#errorscan">Error scan</a>
+      <a href="#horror">Horror stories</a>
       <a href="#quickcheck">Quick check</a>
       <a href="#tools">Find your tool</a>
       <a href="#allsteps">All 6 steps</a>
@@ -192,6 +222,49 @@
 </header>
 
 <main class="wrap">
+
+  <section id="horror">
+    <h2>Real bills. Real horror stories.</h2>
+    <p class="sub">Every one of these was reported by a major news outlet, and every one of them had a move the patient could make. Read them, then run the free scan on your own bill below. It takes about a minute.</p>
+    <div class="steps">
+      <div class="horrorcard"><span class="bignum">$540,842</span><b>Fourteen weeks of dialysis.</b><br>Sov Valentine of Montana needed dialysis three days a week. The clinic charged $13,868 per session. Medicare pays about $235 for the same session. His insurer paid $16,242 and the clinic billed him $524,600 for the rest, due in 10 days, with collection notices already going out. After NPR and Kaiser Health News reported the story, the clinic waived the $524,600.<span class="src">Source: NPR and Kaiser Health News, Bill of the Month, July 2019.</span><span class="lesson">The move: never treat a balance bill as final. Scan it, then check assistance.</span></div>
+      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. This is the exact setup the federal No Surprises Act now targets for emergency care and for providers you did not choose at an in network facility.<span class="src">Source: The New York Times, September 2014.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan below flags it.</span></div>
+      <div class="horrorcard"><span class="bignum">$629</span><b>For one Band-Aid.</b><br>A dad in Connecticut took his one year old daughter to the ER after her fingernail was nicked during a trim at home. Staff put on a Band-Aid and sent them home. The bill was $629: $7 for the Band-Aid and $622 for a facility fee, the charge for walking into the ER at all. That one bill pushed Vox to collect more than 1,600 ER bills from readers and publish what hospitals actually charge.<span class="src">Source: Vox ER bills investigation, 2016 to 2018.</span><span class="lesson">The move: ask for the itemized bill. The summary hides where the money is.</span></div>
+    </div>
+    <div class="btnrow"><a href="#errorscan"><button type="button">Now scan my bill for these errors</button></a></div>
+    <p class="small">Stories are summarized from the reporting linked in each source line. Amounts are the billed amounts reported by those outlets, not amounts the patients ultimately paid.</p>
+  </section>
+
+  <section id="errorscan">
+    <h2>Bill Error Scan: is this bill even right?</h2>
+    <p class="sub">Grab the itemized bill (the long one with line items, not the summary) and check anything you see. No itemized bill yet? Check what you can, and use Step 6 below to request one in writing. This scan runs on your device. Nothing is uploaded.</p>
+    <label class="check"><input type="checkbox" id="e-dup"> The same service, test, or item appears more than once</label>
+    <label class="check"><input type="checkbox" id="e-never"> There is a service, test, or supply on the bill that I never received</label>
+    <label class="check"><input type="checkbox" id="e-qty"> A quantity looks wrong, like 10 of something when I got 1</label>
+    <label class="check"><input type="checkbox" id="e-visit"> The visit is billed as long or complex, but it was short and simple</label>
+    <label class="check"><input type="checkbox" id="e-facility"> There is a facility fee, or an ER charge that is wildly out of line with the care I got</label>
+    <label class="check"><input type="checkbox" id="e-oon"> A doctor or provider I did not choose treated me, and they are out of network</label>
+    <label class="check"><input type="checkbox" id="e-eob"> The bill says I owe more than my EOB (Explanation of Benefits) says I owe</label>
+    <label class="check"><input type="checkbox" id="e-gfe"> I had no insurance or paid for myself, and the bill is $400 or more over the written estimate I got first</label>
+    <div class="btnrow"><button type="button" onclick="runErrorScan()">Run the scan</button></div>
+    <div id="scan-result" class="result info"></div>
+    <pre id="scan-out" style="display:none">Your dispute summary will appear here after you run the scan.</pre>
+    <div class="btnrow" id="scan-copyrow" style="display:none"><button type="button" class="secondary" onclick="copyPre('scan-out')">Copy my dispute summary</button></div>
+  </section>
+
+  <section id="paycalc">
+    <h2>What should I actually pay?</h2>
+    <p class="sub">Run this after the error scan and the assistance check, on whatever amount is left. It gives you an opening offer for a lump sum, a sane monthly number for a payment plan, and the exact call script, including what to say when billing pushes back.</p>
+    <div class="grid">
+      <div><label for="p-amount">Amount left on the bill ($)</label><input id="p-amount" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
+      <div><label for="p-monthly">Most you can pay per month ($)</label><input id="p-monthly" type="number" min="0" step="1" placeholder="Example: 75"></div>
+    </div>
+    <div class="btnrow"><button type="button" onclick="runPayCalc()">Show my numbers and script</button> <button type="button" class="secondary" onclick="copyPre('pay-out')">Copy script</button></div>
+    <div id="pay-result" class="result info"></div>
+    <pre id="pay-out">Your numbers and call script will appear here.</pre>
+    <p class="small">Ground rules baked into the script: never agree on the first call, ask for the hospital's own zero interest plan instead of a medical credit card, and get any deal in writing before you pay anything.</p>
+  </section>
+
 
   <section id="tools">
     <h2>What are you dealing with?</h2>
@@ -276,6 +349,17 @@
     </div>
     <div class="btnrow"><button type="button" onclick="runAssistance()">Check my range</button></div>
     <div id="assistance-result" class="result info"></div>
+
+    <h3 style="margin:22px 0 6px">Then draft the request, in writing</h3>
+    <p class="sub">Hospitals take written applications seriously. Fill this in after the check above and print or copy the letter.</p>
+    <div class="grid">
+      <div><label for="a-name">Your full name</label><input id="a-name" placeholder="Jordan Smith"></div>
+      <div><label for="a-hospital">Hospital name</label><input id="a-hospital" placeholder="Example: St. Augustine General"></div>
+      <div><label for="a-account">Account or statement number (if you have it)</label><input id="a-account" placeholder="From the bill"></div>
+      <div><label for="a-amount">Bill amount ($)</label><input id="a-amount" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
+    </div>
+    <div class="btnrow"><button type="button" onclick="buildAssistLetter()">Draft my assistance request</button> <button type="button" class="secondary" onclick="copyPre('assist-out')">Copy letter</button></div>
+    <pre id="assist-out">Your assistance request letter will appear here.</pre>
   </section>
 
   <section id="appeal">
@@ -556,6 +640,58 @@ function runQuickCheck(){
   }
   QUICK_VERDICT=box.innerText;
 }
+
+function runErrorScan(){
+  var items=[
+    ["e-dup","The same service, test, or item appears more than once","Ask billing to remove the duplicate line and reissue the bill. Duplicates are the easiest dollars on any bill to recover."],
+    ["e-never","A service, test, or supply I never received is on the bill","Dispute that line in writing and ask for the medical record note that supports it. No note, no charge to defend."],
+    ["e-qty","A quantity looks wrong","Ask for the quantity to be corrected against the chart. Ten billed and one given is a billing error, not a negotiation."],
+    ["e-visit","The visit is billed as long or complex, but it was short and simple","Ask which visit level was billed and what in the visit note supports it. This is called upcoding when the note does not support the level."],
+    ["e-facility","A facility fee or ER charge is out of line with the care received","Ask for the facility fee in writing and what it covers. Facility fees are negotiable far more often than hospitals admit."],
+    ["e-oon","A provider I did not choose treated me and is out of network","For emergency care, and for providers you did not choose at an in network facility, the federal No Surprises Act generally caps you at in network cost sharing. Ask the insurer to reprocess, and call the No Surprises Help Desk at 1-800-985-3059 if they refuse. Ground ambulances are the federal gap; some states cover them."],
+    ["e-eob","The bill says I owe more than my EOB says I owe","For an in network claim, the EOB amount is what you should owe. Run the Bill vs EOB matcher in Step 4 to find the exact lines behind the gap."],
+    ["e-gfe","The bill is $400 or more over my written Good Faith Estimate","If you were uninsured or self pay, you can open a federal patient provider dispute, generally within 120 days of the first bill. Keep the estimate; the dispute is decided against it."]
+  ];
+  var hit=items.filter(function(it){ return document.getElementById(it[0]).checked; });
+  var box=document.getElementById("scan-result");
+  var out=document.getElementById("scan-out");
+  var copyrow=document.getElementById("scan-copyrow");
+  if(!hit.length){
+    box.className="result good show";
+    box.innerHTML="<b>No red flags from this list. That is a good sign, not a guarantee.</b> Two checks still pay off before you pay: the Bill vs EOB matcher in Step 4 catches line errors totals can hide, and the assistance check in Step 2 below shows whether the hospital may write some of this off.";
+    out.style.display="none"; copyrow.style.display="none"; return;
+  }
+  var lis=hit.map(function(it){ return "<li><b>"+it[1]+".</b> "+it[2]+"</li>"; }).join("");
+  box.className="result warn show";
+  box.innerHTML="<b>Do not pay this bill yet. The scan flagged "+hit.length+" of 8 possible problems.</b><div class='scorebar'><i style='width:"+(hit.length/8*100)+"%;background:#d99a26'></i></div>Your moves, in order:<ul>"+lis+"</ul>Then use the dispute summary below on your call or in your letter. Ask billing to put a hold on collections while the bill is under dispute, and write down the name of everyone you talk to.";
+  var lines=["MEDICAL BILL DISPUTE SUMMARY","","I am disputing the following on my bill. Please place a hold on collections while this dispute is reviewed:",""];
+  hit.forEach(function(it,i){ lines.push((i+1)+". "+it[1]+"."); });
+  lines.push("","Please send me a corrected, fully itemized bill, and confirm this dispute and the collections hold in writing.","Name: ______________________   Account: ______________________   Date: ____________");
+  out.textContent=lines.join("\n"); out.style.display="block"; copyrow.style.display="flex";
+  if(window.goatcounter){ try{ goatcounter.count({path:"event/error-scan", title:"error-scan", event:true}); }catch(e){} }
+}
+
+function buildAssistLetter(){
+  var name=val("a-name")||"[Your name]", hosp=val("a-hospital")||"[Hospital]", acct=val("a-account")||"[see bill]", amt=parseFloat(val("a-amount"));
+  var amtTxt=isNaN(amt)?"the balance on my account":"the balance of "+money(amt)+" on my account";
+  var lines=["Date: "+new Date().toLocaleDateString("en-US"),"","To: Financial Assistance Department, "+hosp,"From: "+name,"Account: "+acct,"","I am writing to apply for financial assistance for "+amtTxt+".","","Please send me your financial assistance policy and application, and pause collection activity on this account while my completed application is being decided. I understand I generally have 240 days from the first bill to apply, and I am applying within that window.","","If your office offers hardship review or a partial discount outside the standard policy, I am asking to be considered for that as well. Please confirm in writing that you received this request.","","Thank you,",name];
+  document.getElementById("assist-out").textContent=lines.join("\n");
+}
+
+function runPayCalc(){
+  var amt=parseFloat(val("p-amount")); var mo=parseFloat(val("p-monthly"));
+  var box=document.getElementById("pay-result"); var out=document.getElementById("pay-out");
+  if(isNaN(amt)||amt<=0){ box.className="result warn show"; box.innerHTML="<b>Enter the amount left on the bill</b> so the calculator can run."; return; }
+  var low=Math.round(amt*0.60/5)*5, high=Math.round(amt*0.70/5)*5;
+  var months=isNaN(mo)||mo<=0?0:Math.ceil(amt/mo);
+  var planTxt=months?(" At "+money(mo)+" a month, the full amount takes about "+months+" months to clear, which is exactly why the lump sum discount matters."):"";
+  box.className="result good show";
+  box.innerHTML="<b>Your opening offer: "+money(low)+" to "+money(high)+" as a lump sum.</b> That is 30 to 40 percent off "+money(amt)+", the range patient advocates routinely report for a one time payment."+planTxt+" If they will not move on price, take the hospital's own zero interest payment plan at your monthly number, not a medical credit card. Get any agreement in writing before you pay.";
+  var lines=["CALL SCRIPT: NEGOTIATING "+money(amt),"","OPENING:","Hi, my name is [your name], account [account number]. Before I pay anything, I have run my bill against my EOB and checked your financial assistance policy. I am calling to settle this account today if we can agree on a fair number.","","YOUR OFFER:","I can pay "+money(low)+" today, in full, if you can accept that as payment in full and send me that agreement in writing before I pay. That closes this account for both of us today.","","IF THEY SAY NO:","What is the best your office can do for a payment in full today? [Listen. Do not bid against yourself.] If that number does not work, what can a supervisor approve? I am asking you to take this to a supervisor and call me back.","","IF THEY OFFER A PAYMENT PLAN INSTEAD:","I will consider a plan only at 0 percent interest, run by the hospital, at "+(isNaN(mo)||mo<=0?"an amount I can actually afford":money(mo)+" a month")+", with no fee and no credit card. Send me the terms in writing first.","","IF THEY PRESSURE YOU:","I am not refusing to pay. I am asking for a fair amount and the agreement in writing. Please note this account as in active negotiation, and note that I asked for a hold on collections while we work this out.","","BEFORE YOU HANG UP:","Please confirm: your name, a reference number for this call, and that a written agreement or a supervisor callback is coming. Thank you."];
+  out.textContent=lines.join("\n");
+  if(window.goatcounter){ try{ goatcounter.count({path:"event/pay-calc", title:"pay-calc", event:true}); }catch(e){} }
+}
+
 function runExampleMatch(){
   loadMatchSample();
   runMatcher();
@@ -869,7 +1005,7 @@ function packetPart(title, text){
   if(!text) return "";
   var t=String(text).trim();
   if(!t) return "";
-  var placeholders=["Your letter will appear here.","Your call script will appear here after you check the bill.","Your request letter will appear here.","Your call script will appear here."];
+  var placeholders=["Your letter will appear here.","Your call script will appear here after you check the bill.","Your request letter will appear here.","Your call script will appear here.","Your dispute summary will appear here after you run the scan.","Your numbers and call script will appear here."];
   for(var i=0;i<placeholders.length;i++){ if(t===placeholders[i]) return ""; }
   return "<h2>"+title+"</h2><pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre>";
 }
@@ -884,6 +1020,8 @@ function buildPacket(){
   var mr=document.getElementById("match-result");
   if(mr && mr.className.indexOf("show")>=0){ parts.push(packetPart("Bill vs EOB matcher results", mr.innerText)); }
   parts.push(packetPart("Provider call script (bill matching)", document.getElementById("match-script").textContent));
+  parts.push(packetPart("Bill Error Scan dispute summary", document.getElementById("scan-out").textContent));
+  parts.push(packetPart("What should I pay: numbers and call script", document.getElementById("pay-out").textContent));
   var gf=document.getElementById("gfe-result");
   if(gf && gf.className.indexOf("show")>=0){ parts.push(packetPart("Good Faith Estimate check", gf.innerText)); }
   var xr=document.getElementById("x-result");
