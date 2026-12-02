@@ -1004,7 +1004,7 @@ function downloadPlanICS(){
 }
 function saveDeadlineFromResult(kind){
   var prov=kind==="external"?"Revisión externa":((document.getElementById("f-provider")||{}).value||"Appeal");
-  saveDeadlineBillLatest(prov,"Apelación enviada");
+  saveDeadlineBillLatest(prov,"Revisando la factura");
 }
 function deadlineButtons(box, kind){
   if(!box||box.querySelector(".deadline-save")) return;
@@ -1044,3 +1044,39 @@ var renderBillsCore=renderBills;
 renderBills=function(){ renderBillsCore(); renderHomeBase(); var h=document.getElementById("bills-help"); if(!h) return; var hot=loadBills().some(function(x){ return x.status==="En cobranzas"||x.status==="Demanda / papeles de la corte"; }); h.innerHTML=hot?"<div class='humanhelp'><b>Una de sus facturas necesita a una persona.</b> Para cobros o documentos de la corte, existe ayuda gratuita: marcar <a href='tel:211'>211</a> para ayuda local, y <a href='https://www.lawhelp.org' target='_blank' rel='noopener'>LawHelp.org</a> encuentra ayuda legal gratuita por código postal. Si le entregaron documentos de la corte, presentar su respuesta antes de la fecha límite de la citación es lo primero.</div>":""; };
 var runTriageCore=runTriage;
 runTriage=function(){ runTriageCore(); announceResult("triage-result"); };
+
+// v6.4.1: revision de cartas y base de inicio al cargar.
+function lintPlaceholders(elId){
+  var el=document.getElementById(elId); if(!el) return;
+  var txt=el.value!==undefined&&el.value!==""?el.value:(el.textContent||"");
+  var found=txt.match(/\[[A-Za-z][^\]]{1,60}\]/g)||[];
+  var old=el.parentNode.querySelector(".lint-note"); if(old) old.remove();
+  if(!found.length) return;
+  var seen={}, list=[];
+  found.forEach(function(f){ if(!seen[f]){ seen[f]=1; list.push(f); } });
+  var d=document.createElement("div");
+  d.className="result warn show lint-note";
+  d.style.marginTop="10px";
+  d.innerHTML="<b>Antes de enviarla:</b> la carta todavia tiene espacios sin completar: "+list.join(", ")+". Una carta con corchetes muestra que el formulario no se termino. Conviene completar esos datos en el formulario de arriba, generar la carta otra vez y revisar de nuevo.";
+  el.parentNode.insertBefore(d, el.nextSibling);
+  announce("Esa carta todavia tiene espacios sin completar: "+list.join(", "));
+}
+["buildLetter","buildAssistLetter","buildItemizedTop"].forEach(function(fn){
+  if(typeof window[fn]==="function"){
+    var orig=window[fn];
+    window[fn]=function(){ var r=orig.apply(this,arguments);
+      if(fn==="buildLetter") lintPlaceholders("letter");
+      if(fn==="buildAssistLetter") lintPlaceholders("assist-out");
+      if(fn==="buildItemizedTop") lintPlaceholders("iz-out");
+      return r; };
+  }
+});
+try{
+  var __keys=Object.keys(PACKET_DEADLINES);
+  if(__keys.length&&!window.__lastDeadline){
+    var __best=null;
+    __keys.forEach(function(k){ var d=PACKET_DEADLINES[k]; if(!__best||d.iso<__best.iso) __best=d; });
+    if(__best) window.__lastDeadline=__best;
+  }
+  renderHomeBase();
+}catch(e){}

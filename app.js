@@ -1004,7 +1004,7 @@ function downloadPlanICS(){
 }
 function saveDeadlineFromResult(kind){
   var prov=kind==="external"?"External review":((document.getElementById("f-provider")||{}).value||"Appeal");
-  saveDeadlineBillLatest(prov,"Appeal sent");
+  saveDeadlineBillLatest(prov,"Checking the bill");
 }
 function deadlineButtons(box, kind){
   if(!box||box.querySelector(".deadline-save")) return;
@@ -1044,3 +1044,42 @@ var renderBillsCore=renderBills;
 renderBills=function(){ renderBillsCore(); renderHomeBase(); var h=document.getElementById("bills-help"); if(!h) return; var hot=loadBills().some(function(x){ return x.status==="In collections"||x.status==="Lawsuit / court papers"; }); h.innerHTML=hot?"<div class='humanhelp'><b>One of your bills needs a human.</b> For collections or court papers, free help exists: dial <a href='tel:211'>211</a> for local help, and <a href='https://www.lawhelp.org' target='_blank' rel='noopener'>LawHelp.org</a> finds free legal aid by zip code. If you were served with court papers, filing your answer by the deadline on the summons comes first.</div>":""; };
 var runTriageCore=runTriage;
 runTriage=function(){ runTriageCore(); announceResult("triage-result"); };
+
+// v6.4.1: letter lint. A generated letter that still contains a bracketed
+// placeholder gets a plain warning before it is copied or sent.
+function lintPlaceholders(elId){
+  var el=document.getElementById(elId); if(!el) return;
+  var txt=el.value!==undefined&&el.value!==""?el.value:(el.textContent||"");
+  var found=txt.match(/\[[A-Za-z][^\]]{1,60}\]/g)||[];
+  var old=el.parentNode.querySelector(".lint-note"); if(old) old.remove();
+  if(!found.length) return;
+  var seen={}, list=[];
+  found.forEach(function(f){ if(!seen[f]){ seen[f]=1; list.push(f); } });
+  var d=document.createElement("div");
+  d.className="result warn show lint-note";
+  d.style.marginTop="10px";
+  d.innerHTML="<b>Before this goes out:</b> the letter still has blanks to fill in: "+list.join(", ")+". A letter with brackets in it tells the reader the form was never finished. Fill those spots in the form above, rebuild the letter, and check again.";
+  el.parentNode.insertBefore(d, el.nextSibling);
+  announce("That letter still has blanks to fill in: "+list.join(", "));
+}
+["buildLetter","buildAssistLetter","buildItemizedTop"].forEach(function(fn){
+  if(typeof window[fn]==="function"){
+    var orig=window[fn];
+    window[fn]=function(){ var r=orig.apply(this,arguments);
+      if(fn==="buildLetter") lintPlaceholders("letter");
+      if(fn==="buildAssistLetter") lintPlaceholders("assist-out");
+      if(fn==="buildItemizedTop") lintPlaceholders("iz-out");
+      return r; };
+  }
+});
+// v6.4.1: on a return visit, paint the home base right away and restore the
+// nearest saved deadline as the working one for the reminder plan.
+try{
+  var __keys=Object.keys(PACKET_DEADLINES);
+  if(__keys.length&&!window.__lastDeadline){
+    var __best=null;
+    __keys.forEach(function(k){ var d=PACKET_DEADLINES[k]; if(!__best||d.iso<__best.iso) __best=d; });
+    if(__best) window.__lastDeadline=__best;
+  }
+  renderHomeBase();
+}catch(e){}
