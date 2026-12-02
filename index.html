@@ -490,6 +490,7 @@
     <h3 style="margin-top:22px">The bill is valid but you cannot pay it: negotiate it</h3>
     <p>If you owe the money and assistance does not apply, the number is still often negotiable. On negotiable balances, advocates often aim for 30 to 40 percent off for a lump sum paid at once. Amounts set by an insurance contract, like an in network deductible, usually cannot move. Rules: never agree on the first call, ask for the hospital's own zero interest payment plan instead of a medical credit card, and get any agreement in writing before you pay a cent.</p>
     <div class="grid">
+      <div><label for="w-kind">What kind of amount is this?</label><select id="w-kind"><option value="" selected>Choose one...</option><option value="negotiable">Self pay, out of network, or not set by a contract</option><option value="contract">In network deductible or coinsurance from my EOB</option><option value="medicare">Medicare, provider accepted assignment</option><option value="medicare-nonassign">Medicare, provider did NOT accept assignment</option></select></div>
       <div><label for="w-amount">Bill amount you are negotiating ($)</label><input id="w-amount" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
     </div>
     <div class="btnrow"><button type="button" onclick="buildNegotiation()">Generate the call script</button> <button type="button" class="ghost" onclick="copyPre('negotiation-out')">Copy script</button></div>
@@ -508,7 +509,7 @@
     <h2>What should I actually pay?</h2>
     <p class="sub">Run this after the error scan and the assistance check, on whatever amount is left. It gives you an opening offer for a lump sum, a sane monthly number for a payment plan, and the exact call script, including what to say when billing pushes back. One gate first: if this amount is your in network deductible or coinsurance straight off an EOB, that number is set by your insurance contract and the hospital usually cannot discount it. This calculator is for self pay balances, out of network bills, and other amounts not fixed by a contract.</p>
     <div class="grid">
-      <div><label for="p-kind">What kind of amount is this?</label><select id="p-kind"><option value="negotiable">Self pay, out of network, or not set by a contract</option><option value="contract">In network deductible or coinsurance from my EOB</option><option value="medicare">Medicare, and the provider accepted assignment</option></select></div>
+      <div><label for="p-kind">What kind of amount is this?</label><select id="p-kind"><option value="" selected>Choose one...</option><option value="negotiable">Self pay, out of network, or not set by a contract</option><option value="contract">In network deductible or coinsurance from my EOB</option><option value="medicare">Medicare, and the provider accepted assignment</option><option value="medicare-nonassign">Medicare, and the provider did NOT accept assignment</option></select></div>
       <div><label for="p-amount">Amount left on the bill ($)</label><input id="p-amount" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
       <div><label for="p-monthly">Most you can pay per month ($)</label><input id="p-monthly" type="number" min="0" step="1" placeholder="Example: 75"></div>
     </div>
@@ -658,7 +659,7 @@ function showPath(k){
    estimate:"<b>Your path: no insurance, and the bill beat the estimate.</b><br>1. <a href='#gfe'>Good Faith Estimate checker (Step 5)</a>: run each provider bill separately. If a bill clears its estimate by $400 or more, the checker builds your dispute letter and filing steps.<br>2. <a href='#packet'>Action packet</a>: keep the numbers, the letter, and the deadline together.",
    collections:"<b>Your path: a bill is in collections.</b><br>1. <a href='medical-bill-in-collections.html'>The collections playbook</a>: debt validation first, in writing, before you pay anyone anything.<br>2. <a href='#bills'>My Bills tracker</a>: mark the bill In collections and save its deadline so it lands in your calendar reminders.",
    mismatch:"<b>Your path: the bill and the statement do not match.</b><br>1. <a href='#quickcheck'>60 second check</a>: size the gap with two numbers.<br>2. <a href='#matcher'>Bill vs EOB matcher (Step 4)</a>: find the exact lines behind the gap and get the call script.",
-   medicare:"<b>Your path: these are Medicare bills.</b><br>Your EOB is called a <b>Medicare Summary Notice</b>. Everywhere this page says EOB, use that document.<br>1. If the provider accepted Medicare assignment, the Medicare approved amount on the Summary Notice is the ceiling, not a starting point for negotiation. If the bill asks for more than the Notice says you owe, the move is correcting the bill: start with the <a href='#matcher'>matcher in Step 4</a>.<br>2. If money is the problem, ask about <b>Medicare Savings Programs</b>, which can help pay Part B premiums and sometimes more, and your <b>State Health Insurance Assistance Program (SHIP)</b>, which gives free in person Medicare counseling. Both are listed at <a href='https://www.medicare.gov' target='_blank' rel='noopener'>medicare.gov</a>.<br>3. Denied service? The <a href='#appeal'>Appeal Builder</a> knows the Medicare and Medicare Advantage deadlines."
+   medicare:"<b>Your path: these are Medicare bills.</b><br>Your EOB is called a <b>Medicare Summary Notice</b>. Everywhere this page says EOB, use that document.<br>1. If the provider accepted Medicare assignment, the Medicare approved amount on the Summary Notice is the ceiling, not a starting point for negotiation. If the bill asks for more than the Notice says you owe, the move is correcting the bill: start with the <a href='#matcher'>matcher in Step 4</a>.<br>2. If money is the problem, ask about <b>Medicare Savings Programs</b>, which can help pay Part B premiums and sometimes more, and your <b>State Health Insurance Assistance Program (SHIP)</b>, which gives free in person Medicare counseling. Medicare Savings Programs are explained at <a href='https://www.medicare.gov' target='_blank' rel='noopener'>medicare.gov</a>, and SHIP counselors are listed at <a href='https://www.shiphelp.org' target='_blank' rel='noopener'>shiphelp.org</a>.<br>3. Denied service? The <a href='#appeal'>Appeal Builder</a> knows the Medicare and Medicare Advantage deadlines."
   };
   box.className="result info show"; box.innerHTML=P[k]||"";
 }
@@ -724,14 +725,26 @@ function runErrorScan(){
 function buildAssistLetter(){
   var name=val("a-name")||"[Your name]", hosp=val("a-hospital")||"[Hospital]", acct=val("a-account")||"[see bill]", amt=parseFloat(val("a-amount"));
   var amtTxt=isNaN(amt)?"the balance on my account":"the balance of "+money(amt)+" on my account";
-  var lines=["Date: "+new Date().toLocaleDateString("en-US"),"","To: Financial Assistance Department, "+hosp,"From: "+name,"Account: "+acct,"","I am writing to apply for financial assistance for "+amtTxt+".","","Please send me your financial assistance policy and application, and pause collection activity on this account while my completed application is being decided. I understand I generally have 240 days from the first bill to apply, and I am applying within that window.","","If your office offers hardship review or a partial discount outside the standard policy, I am asking to be considered for that as well. Please confirm in writing that you received this request.","","Thank you,",name];
-  document.getElementById("assist-out").textContent=lines.join("\n");
+  var orgEl=document.getElementById("hh-org"); var org=orgEl?orgEl.value:"nonprofit";
+  var mid;
+  if(org==="forprofit"){
+    mid="Please tell me whether you offer any financial assistance, hardship, or discount program. Federal law does not require a for profit provider to have an assistance policy, so I am asking what you offer voluntarily. If a program exists, please send the policy and the application. Please also confirm whether you will pause collection activity while my request is being considered.";
+  } else if(org==="unsure"){
+    mid="Please tell me whether your organization is a nonprofit hospital with a financial assistance policy. If it is, please send the policy and the application. I understand I generally have 240 days from the first bill to apply for nonprofit hospital assistance. If it is not, please tell me what hardship or discount options you offer.";
+  } else {
+    mid="Please send me your financial assistance policy and application, and suspend extraordinary collection actions, including credit reporting and legal action, while my completed application is being decided, as federal rules for nonprofit hospitals require. I understand I generally have 240 days from the first bill to apply, and I am applying within that window.";
+  }
+  var lines=["Date: "+new Date().toLocaleDateString("en-US"),"","To: Financial Assistance Department, "+hosp,"From: "+name,"Account: "+acct,"","I am writing to apply for financial assistance for "+amtTxt+".","",mid,"","If your office offers hardship review or a partial discount outside the standard policy, I am asking to be considered for that as well. Please confirm in writing that you received this request.","","Thank you,",name];
+  document.getElementById("assist-out").textContent=lines.join(String.fromCharCode(10));
+  countEvent("assist-letter");
 }
 
 function runPayCalc(){
   var amt=parseFloat(val("p-amount")); var mo=parseFloat(val("p-monthly"));
   var box=document.getElementById("pay-result"); var out=document.getElementById("pay-out");
   if(isNaN(amt)||amt<=0){ box.className="result warn show"; box.innerHTML="<b>Enter the amount left on the bill</b> so the calculator can run."; return; }
+  if(!val("p-kind")){ box.className="result warn show"; box.innerHTML="<b>First pick what kind of amount this is</b>, above the amount box. The right move depends on it: contract amounts and Medicare amounts follow different rules than negotiable balances."; return; }
+  if(val("p-kind")==="medicare-nonassign"){ box.className="result warn show"; box.innerHTML="<b>Check this bill against the federal cap first.</b> A provider who does not accept Medicare assignment still cannot bill unlimited amounts. Federal law caps the charge at the limiting charge, 115 percent of the Medicare approved amount for non participating providers, and that approved amount is on your Medicare Summary Notice. If the bill is above the cap, dispute the excess in writing. If it is under the cap, the lines can still be wrong, so run the Bill vs EOB matcher in Step 4 with the Summary Notice numbers. Negotiation is the last resort here, not the first move."; out.textContent="No negotiation script generated: check the limiting charge cap first, using the Medicare Summary Notice."; return; }
   if(val("p-kind")==="contract"){ box.className="result warn show"; box.innerHTML="<b>Stop here: this amount is set by your insurance contract.</b> An in network deductible or coinsurance from your EOB is not the hospital's number to discount, and offering a percentage as payment in full can leave you owing the rest. Your real moves are accuracy moves: run the Bill Error Scan above and the Bill vs EOB matcher in Step 4 to make sure the amount itself is right, and run the assistance check, because assistance can apply even when a contract amount is correct."; out.textContent="No negotiation script generated: this is a contract amount. Check it for errors instead, using the Error Scan and the Bill vs EOB matcher."; return; }
   if(val("p-kind")==="medicare"){ box.className="result warn show"; box.innerHTML="<b>Do not negotiate this one.</b> If the provider accepted Medicare assignment, the Medicare approved amount on your Medicare Summary Notice is the ceiling. If the bill asks for more than the Summary Notice says you owe, that is a billing error, not a negotiation. Run the Bill vs EOB matcher in Step 4 using the Summary Notice numbers, and if money is still the problem, ask about Medicare Savings Programs and your State Health Insurance Assistance Program (SHIP) at medicare.gov."; out.textContent="No negotiation script generated: with Medicare assignment, the Summary Notice amount controls. Correct the bill instead, using the matcher in Step 4."; return; }
   var low=Math.round(amt*0.60/5)*5, high=Math.round(amt*0.70/5)*5;
@@ -888,6 +901,11 @@ function buildItemized(){
 function buildNegotiation(){
   var amt=parseFloat(val("w-amount"))||0; var prov=val("w-provider")||"the hospital";
   if(!amt){ document.getElementById("negotiation-out").textContent="Enter the bill amount above first, then generate the script."; return; }
+  var wk=val("w-kind");
+  if(!wk){ document.getElementById("negotiation-out").textContent="First pick what kind of amount this is. Contract amounts and Medicare amounts follow different rules than negotiable balances, and this script is only for negotiable balances."; return; }
+  if(wk==="contract"){ document.getElementById("negotiation-out").textContent="No script generated: an in network deductible or coinsurance from your EOB is set by your insurance contract, and the hospital usually cannot discount it. Check the amount for errors with the Error Scan and the Bill vs EOB matcher instead."; return; }
+  if(wk==="medicare"){ document.getElementById("negotiation-out").textContent="No script generated: if the provider accepted Medicare assignment, the Medicare approved amount on your Medicare Summary Notice is the ceiling. If the bill asks for more, correct the bill using the matcher in Step 4."; return; }
+  if(wk==="medicare-nonassign"){ document.getElementById("negotiation-out").textContent="No script generated yet: check the bill against the limiting charge first, the federal cap of 115 percent of the Medicare approved amount for non participating providers, shown on your Medicare Summary Notice. Dispute anything above the cap in writing before negotiating what is under it."; return; }
   countEvent("negotiation-script");
   var low=Math.round(amt*0.60); var mid=Math.round(amt*0.70);
   var lines=[];
@@ -1041,8 +1059,9 @@ function copyScript(){
 }
 
 function gfeLetter(prov, est, bill, bd, deadline){
-  var L=["DISPUTE INITIATION: GOOD FAITH ESTIMATE","",
-  "To: "+prov+" (billing department), and the federal patient provider dispute process","",
+  var L=["NOTICE OF INTENT TO DISPUTE A GOOD FAITH ESTIMATE BILL","",
+  "To: "+prov+" (billing department)","",
+  "Important: this letter does not file the dispute. The federal dispute is filed only through HHS, at the No Surprises Help Desk (1-800-985-3059) or cms.gov/nosurprises, and mailing this letter does not stop the 120 day clock. Filing carries a $25 federal fee, credited against what I owe if the decision lowers my bill.","",
   "I am an uninsured (or self pay) patient. Before my care I received a written Good Faith Estimate of "+money(est)+" from "+prov+". My final bill is "+money(bill)+", which is "+money(bill-est)+" above the estimate, more than the $400 threshold in the federal Good Faith Estimate rules (45 CFR 149.610; dispute process at 45 CFR 149.620).",
   "",
   "First bill date: "+(bd||"[date]")+". My 120 day filing deadline is "+(deadline||"[120 days from the first bill]")+".",
@@ -1061,31 +1080,42 @@ function addGFERow(){
   var n=wrap.querySelectorAll(".gx-row").length+2;
   var d=document.createElement("div");
   d.className="grid gx-row";
-  d.innerHTML="<div><label>Provider "+n+"</label><input class='gx-provider' placeholder='Example: Anesthesia group'></div><div><label>Their estimate ($)</label><input class='gx-est' type='number' min='0' step='0.01'></div><div><label>Their final bill ($)</label><input class='gx-bill' type='number' min='0' step='0.01'></div>";
+  d.innerHTML="<div><label>Provider "+n+"</label><input class='gx-provider' placeholder='Example: Anesthesia group'></div><div><label>Their estimate ($)</label><input class='gx-est' type='number' min='0' step='0.01'></div><div><label>Their final bill ($)</label><input class='gx-bill' type='number' min='0' step='0.01'></div><div><label>Date of their first bill</label><input class='gx-date' type='date'></div>";
   wrap.appendChild(d);
 }
 function runGFE(){
   var est=parseFloat(val("g-estimate")), bill=parseFloat(val("g-bill")), bd=val("g-billdate"), prov=val("g-provider")||"the provider";
   var box=document.getElementById("gfe-result");
+  var outEl=document.getElementById("gfe-out"); outEl.value="";
   if(isNaN(est)||isNaN(bill)){ box.className="result warn show"; box.innerHTML="<b>Enter both amounts</b> so the gap can be checked."; return; }
-  var rows=[{prov:prov, est:est, bill:bill}];
+  var rows=[{prov:prov, est:est, bill:bill, date:bd}];
+  var incomplete=false;
   document.querySelectorAll(".gx-row").forEach(function(r){
-    var e=parseFloat(r.querySelector(".gx-est").value), b=parseFloat(r.querySelector(".gx-bill").value), pv=r.querySelector(".gx-provider").value||"another provider";
-    if(!isNaN(e)&&!isNaN(b)) rows.push({prov:pv, est:e, bill:b});
+    var e=parseFloat(r.querySelector(".gx-est").value), b=parseFloat(r.querySelector(".gx-bill").value), pv=r.querySelector(".gx-provider").value||"another provider", dt=r.querySelector(".gx-date").value;
+    if(!isNaN(e)&&!isNaN(b)) rows.push({prov:pv, est:e, bill:b, date:dt});
+    else if(!isNaN(e)||!isNaN(b)) incomplete=true;
   });
-  var deadline=""; var daysTxt="";
-  if(bd){ var d=new Date(bd+"T12:00:00"); d.setDate(d.getDate()+120); deadline=d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}); var today=new Date(); today.setHours(12,0,0,0); setDeadline(d,"Good Faith Estimate dispute deadline"); var days=Math.ceil((d-today)/86400000); daysTxt= days<0 ? " That date has passed on paper, so act today and ask about late filing for good cause." : " That is about "+days+" days from today. File early."; }
-  var lines=rows.map(function(r){ var gap=r.bill-r.est; return "<b>"+r.prov+": gap "+money(gap)+"</b>, "+(gap>=400?"clears the $400 threshold.":"under the $400 threshold, so the federal dispute generally does not apply to this bill."); });
-  var winners=rows.filter(function(r){ return (r.bill-r.est)>=400; });
+  var today=new Date(); today.setHours(12,0,0,0);
+  rows.forEach(function(r){
+    r.gap=r.bill-r.est; r.deadline=""; r.expired=false;
+    if(r.date){ var d=new Date(r.date+"T12:00:00"); d.setDate(d.getDate()+120); r.deadline=d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}); r.expired=d<today; if(r.gap>=400 && !r.expired) setDeadline(d,"GFE dispute deadline: "+r.prov); }
+  });
+  var lines=rows.map(function(r){
+    var t="<b>"+r.prov+": gap "+money(r.gap)+"</b>, "+(r.gap>=400?"clears the $400 threshold.":"under the $400 threshold, so the federal dispute generally does not apply to this bill.");
+    if(r.gap>=400 && r.deadline) t+= r.expired? " Its 120 day deadline was <b>"+r.deadline+"</b>, which has passed. The federal window is closed for this bill, so the remaining moves are negotiating directly with the provider and a complaint to your state consumer protection office." : " Its 120 day deadline: <b>"+r.deadline+"</b>.";
+    return t;
+  });
+  if(incomplete) lines.push("<b>One added provider row was incomplete and was not tested.</b> Fill in both amounts for that provider, or leave the whole row blank.");
+  var winners=rows.filter(function(r){ return r.gap>=400; });
   if(!winners.length){
     box.className="result info show";
-    box.innerHTML=lines.join("<br>")+"<br>You can still ask each provider to explain every line above the estimate and request a hardship or prompt pay discount.";
+    box.innerHTML=lines.join("<br>")+"<br>You can still ask each provider to explain every line above the estimate and request a hardship or prompt pay discount. If you believe a bill was tested wrong, the No Surprises Help Desk, 1-800-985-3059, can walk through the rules (45 CFR 149.610 and 149.620) with you.";
     return;
   }
-  var w0=winners[0];
-  document.getElementById("gfe-out").value=gfeLetter(w0.prov, w0.est, w0.bill, bd, deadline);
+  var letters=winners.map(function(r){ return gfeLetter(r.prov, r.est, r.bill, r.date, r.deadline); });
+  outEl.value=letters.join(String.fromCharCode(10)+String.fromCharCode(10)+"----- NEXT PROVIDER -----"+String.fromCharCode(10)+String.fromCharCode(10));
   box.className="result good show";
-  box.innerHTML=lines.join("<br>")+"<br><br>Next steps: 1. Call the billing office and ask them to honor the estimate or explain the gap in writing. 2. If they will not fix it, start the federal patient provider dispute process at <a href='https://www.cms.gov/nosurprises/consumers' target='_blank' rel='noopener'>cms.gov/nosurprises</a> or through the No Surprises Help Desk, 1-800-985-3059. You generally have 120 days from the first bill."+(deadline?" Your 120 day target date: <b>"+deadline+"</b>."+daysTxt:"")+" 3. Your dispute letter is built below, ready to copy. Keep the Good Faith Estimate, the itemized bill, and this first bill date together. Filing costs a $25 federal fee. CMS calls it non refundable, but if the decision lowers your bill, the $25 comes off what you owe, so you get it back as a credit. Collections and late fees on the disputed amount must pause while the dispute is open. The rules: Good Faith Estimates at 45 CFR 149.610, the dispute process at 45 CFR 149.620.";
+  box.innerHTML=lines.join("<br>")+"<br><br>Next steps: 1. Call the billing office and ask them to honor the estimate or explain the gap in writing. 2. If they will not fix it, file the federal patient provider dispute through HHS at <a href='https://www.cms.gov/nosurprises/consumers' target='_blank' rel='noopener'>cms.gov/nosurprises</a> or the No Surprises Help Desk, 1-800-985-3059. Mailing the letter below does not file anything and does not stop the clock. 3. One letter per clearing provider is built below, each with its own date and deadline, ready to copy. Keep the Good Faith Estimate, the itemized bill, and the first bill date together. Filing costs a $25 federal fee. CMS calls it non refundable, but if the decision lowers your bill, the $25 comes off what you owe, so you get it back as a credit. Collections and late fees on the disputed amount must pause while the dispute is open. The rules: Good Faith Estimates at 45 CFR 149.610, the dispute process at 45 CFR 149.620.";
 }
 
 function packetPart(title, text){
@@ -1111,6 +1141,7 @@ function buildPacket(){
   parts.push(packetPart("What should I pay: numbers and call script", document.getElementById("pay-out").textContent));
   var gf=document.getElementById("gfe-result");
   if(gf && gf.className.indexOf("show")>=0){ parts.push(packetPart("Good Faith Estimate check", gf.innerText)); }
+  var go=document.getElementById("gfe-out"); if(go && go.value){ parts.push(packetPart("Good Faith Estimate dispute letter", go.value)); }
   var xr=document.getElementById("x-result");
   if(xr && xr.className.indexOf("show")>=0){ parts.push(packetPart("External review deadline", xr.innerText)); }
   parts.push(packetPart("Itemized bill request letter", document.getElementById("itemized-out").textContent));
