@@ -187,6 +187,7 @@
   <a href="#appeal">Appeal Builder</a>
   <a href="#matcher">Bill vs EOB</a>
   <a href="#bills">My Bills</a>
+  <a href="medical-bill-in-collections.html">Collections</a>
   <a href="#guides">Guides</a>
 </div></div>
 <header>
@@ -229,7 +230,7 @@
     <p class="sub">Every one of these was reported by a major news outlet, and in each one the first bill turned out not to be the final word. Read them, then run the free scan on your own bill below. It takes about a minute.</p>
     <div class="steps">
       <div class="horrorcard"><span class="bignum">$540,842</span><b>Fourteen weeks of dialysis.</b><br>Sov Valentine of Montana needed dialysis three days a week. The clinic charged $13,868 per session. Medicare pays about $235 for the same session. His insurer paid $16,242 and the clinic billed him $524,600 for the rest, due in 10 days, with collection notices already going out. After NPR and Kaiser Health News reported the story, the clinic waived the $524,600.<span class="src">Source: <a href="https://www.cfpublic.org/2019-07-22/first-came-kidney-failure-then-there-was-the-540-842-bill-for-dialysis" target="_blank" rel="noopener">NPR and Kaiser Health News, Bill of the Month, July 2019</a>.</span><span class="lesson">The move: never treat a balance bill as final. Push the insurer in writing on why no in network clinic was available, dispute the balance, and escalate. What ended this one was outside pressure once the story went public.</span></div>
-      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. This is the exact setup the federal No Surprises Act now targets for emergency care and for providers you did not choose at an in network facility. One caution from his case: he had signed a pile of consent forms, and for scheduled care a valid signed notice and consent can waive the protection, so the exact forms you signed matter.<span class="src">Source: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener">The New York Times, September 2014</a>.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan below flags it.</span></div>
+      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. This is the exact setup the federal No Surprises Act now targets for emergency care and for providers you did not choose at an in network facility. One thing has changed since his case: assistant surgeons count as ancillary under the No Surprises rules, and notice and consent can never waive protection for ancillary services. Today, no form could sign away his protection against this bill.<span class="src">Source: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener">The New York Times, September 2014</a>.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan below flags it.</span></div>
       <div class="horrorcard"><span class="bignum">$629</span><b>For one Band-Aid.</b><br>A dad in Connecticut took his one year old daughter to the ER after her fingernail was nicked during a trim at home. Staff put on a Band-Aid and sent them home. The bill was $629: $7 for the Band-Aid and $622 for a facility fee, the charge for walking into the ER at all. That one bill pushed Vox to collect more than 1,600 ER bills from readers and publish what hospitals actually charge.<span class="src">Source: <a href="https://www.cjr.org/q_and_a/sarah-kliff-vox.php" target="_blank" rel="noopener">Vox ER bills investigation, 2016 to 2018</a>.</span><span class="lesson">The move: ask for the itemized bill. The summary hides where the money is.</span></div>
     </div>
     <div class="btnrow"><a href="#errorscan"><button type="button">Now scan my bill for these errors</button></a></div>
@@ -257,6 +258,7 @@
     <h2>What should I actually pay?</h2>
     <p class="sub">Run this after the error scan and the assistance check, on whatever amount is left. It gives you an opening offer for a lump sum, a sane monthly number for a payment plan, and the exact call script, including what to say when billing pushes back. One gate first: if this amount is your in network deductible or coinsurance straight off an EOB, that number is set by your insurance contract and the hospital usually cannot discount it. This calculator is for self pay balances, out of network bills, and other amounts not fixed by a contract.</p>
     <div class="grid">
+      <div><label for="p-kind">What kind of amount is this?</label><select id="p-kind"><option value="negotiable">Self pay, out of network, or not set by a contract</option><option value="contract">In network deductible or coinsurance from my EOB</option></select></div>
       <div><label for="p-amount">Amount left on the bill ($)</label><input id="p-amount" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
       <div><label for="p-monthly">Most you can pay per month ($)</label><input id="p-monthly" type="number" min="0" step="1" placeholder="Example: 75"></div>
     </div>
@@ -336,6 +338,10 @@
     <p class="sub">Nonprofit hospitals must have a financial assistance policy, and this check is built for nonprofit hospital bills. For profit hospitals and separate doctor groups are not required to have one, but many still give discounts if you ask, so the ask is worth making either way. Many patients who qualify never apply. This check uses the 2026 federal poverty guidelines for the 48 contiguous states and DC. Each hospital sets its own income limits, often between 200 and 300 percent of the poverty level, so treat this as a strong signal, not a guarantee.</p>
     <div class="grid">
       <div>
+        <label for="hh-org">Who sent this bill?</label>
+        <select id="hh-org"><option value="nonprofit">Nonprofit hospital</option><option value="forprofit">For profit hospital or a doctor group</option><option value="unsure">Not sure</option></select>
+      </div>
+      <div>
         <label for="hh-size">People in your household</label>
         <select id="hh-size">
           <option value="1">1</option><option value="2">2</option><option value="3">3</option>
@@ -386,6 +392,7 @@
           <option value="medicaid">Medicaid managed care</option>
           <option value="other">Other or not sure</option>
         </select>
+        <p class="small">The Medicaid option above is managed care. Fee for service Medicaid skips the plan appeal and goes straight to a state fair hearing, generally within 90 days of the notice (42 CFR 431.221(d)).</p>
       </div>
       <div>
         <label for="f-reason">Why did they say no?</label>
@@ -503,6 +510,7 @@
           <option>Waiting on a decision</option>
           <option>Asked for financial assistance</option>
           <option>Negotiating with billing</option>
+          <option>In collections</option>
           <option>Done: paid</option>
           <option>Done: not owed</option>
         </select></div>
@@ -512,7 +520,7 @@
     <div class="btnrow"><button type="button" onclick="addBill()">Save this bill</button></div>
     <div id="bills-summary" class="result info" style="display:none"></div>
     <div id="bills-list"></div>
-    <p class="small">Tip: when a step on this page gives you a deadline, copy that date into the bill here. Erase everything (in Step 3) clears this list too.</p>
+    <p class="small">Tip: when a step on this page gives you a deadline, copy that date into the bill here. Deadlines you save here are included in the action packet calendar download below, with the same 7 day and 1 day reminders. Erase everything (in Step 3) clears this list too.</p>
   </section>
 
   <section class="card" id="packet">
@@ -645,11 +653,11 @@ function runQuickCheck(){
 function runErrorScan(){
   var items=[
     ["e-dup","The same service, test, or item appears more than once","Ask billing to remove the duplicate line and reissue the bill. Duplicates are the easiest dollars on any bill to recover."],
-    ["e-never","A service, test, or supply I never received is on the bill","Dispute that line in writing and ask for the medical record note that supports it. No note, no charge to defend."],
+    ["e-never","A service, test, or supply I never received is on the bill","Dispute that line in writing and ask for the medical record note that supports it. If they cannot produce a record that supports the charge, dispute the line in writing and keep disputing it."],
     ["e-qty","A quantity looks wrong","Ask for the quantity to be corrected against the chart. Ten billed and one given is a billing error, not a negotiation."],
     ["e-visit","The visit is billed as long or complex, but it was short and simple","Ask which visit level was billed and what in the visit note supports it. This is called upcoding when the note does not support the level."],
     ["e-facility","A facility fee or ER charge is out of line with the care received","Ask for the facility fee in writing and what it covers. Facility fees are negotiable far more often than hospitals admit."],
-    ["e-oon","A provider I did not choose treated me and is out of network","For emergency care, and for providers you did not choose at an in network facility, the federal No Surprises Act generally caps you at in network cost sharing. Ask the insurer to reprocess, and call the No Surprises Help Desk at 1-800-985-3059 if they refuse. Ground ambulances are the federal gap; some states cover them. One exception: for scheduled, non emergency care, a valid signed federal notice and consent form can waive this protection, so if you signed a stack of forms, ask the insurer whether a valid consent is on file before you concede."],
+    ["e-oon","A provider I did not choose treated me and is out of network","For emergency care, and for providers you did not choose at an in network facility, the federal No Surprises Act generally caps you at in network cost sharing. Ask the insurer to reprocess, and call the No Surprises Help Desk at 1-800-985-3059 if they refuse. Ground ambulances are the federal gap; some states cover them. One exception: for scheduled, non emergency care, a valid signed federal notice and consent form can waive this protection, so if you signed a stack of forms, ask the insurer whether a valid consent is on file before you concede. And consent never applies at all to emergency services or ancillary services, including assistant surgeons, anesthesia, radiology, pathology, and lab work."],
     ["e-eob","The bill says I owe more than my EOB says I owe","For an in network claim, the EOB amount is what you should owe. Run the Bill vs EOB matcher in Step 4 to find the exact lines behind the gap."],
     ["e-gfe","The bill is $400 or more over my written Good Faith Estimate","If you were uninsured or self pay, you can open a federal patient provider dispute, generally within 120 days of the first bill. Keep the estimate; the dispute is decided against it."]
   ];
@@ -664,7 +672,7 @@ function runErrorScan(){
   }
   var lis=hit.map(function(it){ return "<li><b>"+it[1]+".</b> "+it[2]+"</li>"; }).join("");
   box.className="result warn show";
-  box.innerHTML="<b>Do not pay this bill yet. The scan flagged "+hit.length+" of 8 possible problems.</b><div class='scorebar'><i style='width:"+(hit.length/8*100)+"%;background:#d99a26'></i></div>Your moves, in order:<ul>"+lis+"</ul>Then use the dispute summary below on your call or in your letter. Ask billing to put a hold on collections while the bill is under dispute, and write down the name of everyone you talk to.";
+  box.innerHTML="<b>Do not pay this bill yet. The scan flagged "+hit.length+" of 8 possible problems.</b><div class='scorebar'><i style='width:"+(hit.length/8*100)+"%;background:#d99a26'></i></div>Your moves, in order:<ul>"+lis+"</ul>Then use the dispute summary below on your call or in your letter. Ask billing to put a hold on collections while the bill is under dispute, and write down the name of everyone you talk to. One distinction: a collections hold is your legal right while a complete financial assistance application, a Good Faith Estimate dispute, or a No Surprises dispute is pending. For a billing error dispute it is a request, so get the answer in writing.";
   var lines=["MEDICAL BILL DISPUTE SUMMARY","","I am disputing the following on my bill. Please place a hold on collections while this dispute is reviewed:",""];
   hit.forEach(function(it,i){ lines.push((i+1)+". "+it[1]+"."); });
   lines.push("","Please send me a corrected, fully itemized bill, and confirm this dispute and the collections hold in writing.","Name: ______________________   Account: ______________________   Date: ____________");
@@ -683,6 +691,7 @@ function runPayCalc(){
   var amt=parseFloat(val("p-amount")); var mo=parseFloat(val("p-monthly"));
   var box=document.getElementById("pay-result"); var out=document.getElementById("pay-out");
   if(isNaN(amt)||amt<=0){ box.className="result warn show"; box.innerHTML="<b>Enter the amount left on the bill</b> so the calculator can run."; return; }
+  if(val("p-kind")==="contract"){ box.className="result warn show"; box.innerHTML="<b>Stop here: this amount is set by your insurance contract.</b> An in network deductible or coinsurance from your EOB is not the hospital's number to discount, and offering a percentage as payment in full can leave you owing the rest. Your real moves are accuracy moves: run the Bill Error Scan above and the Bill vs EOB matcher in Step 4 to make sure the amount itself is right, and run the assistance check, because assistance can apply even when a contract amount is correct."; out.textContent="No negotiation script generated: this is a contract amount. Check it for errors instead, using the Error Scan and the Bill vs EOB matcher."; return; }
   var low=Math.round(amt*0.60/5)*5, high=Math.round(amt*0.70/5)*5;
   var months=isNaN(mo)||mo<=0?0:Math.ceil(amt/mo);
   var planTxt=months?(" At "+money(mo)+" a month, the full amount takes about "+months+" months to clear, which is exactly why the lump sum discount matters."):"";
@@ -728,7 +737,10 @@ function runAssistance(){
   if(pct<=200){ msg="<b>Strong signal: your income is about "+pct+" percent of the 2026 federal poverty level.</b> Many nonprofit hospitals give full financial assistance at or below 200 percent. Federal law requires nonprofit hospitals to have a written assistance policy and to let you apply, but each hospital sets its own income limits, so read its policy for the exact cutoffs. Ask the hospital billing office for its financial assistance policy and application today. You generally have 240 days from your first bill after discharge to apply, and the hospital must pause aggressive collection while it decides a complete application. If the paperwork looks like a lot, the free nonprofit Dollar For (dollarfor.org) will complete and submit the application for you after a short screening."; }
   else if(pct<=300){ msg="<b>Real chance: your income is about "+pct+" percent of the 2026 federal poverty level.</b> Many nonprofit hospitals give partial discounts between 200 and 300 percent. Federal law requires nonprofit hospitals to have a written assistance policy and to let you apply, but each hospital sets its own income limits, so read its policy for the exact cutoffs. Ask for the financial assistance policy and application, and apply even if you are insured. Underinsured patients qualify at many hospitals. You generally have 240 days from your first bill after discharge to apply, and the hospital must pause aggressive collection while it decides a complete application. If the paperwork looks like a lot, the free nonprofit Dollar For (dollarfor.org) will complete and submit the application for you after a short screening."; }
   else { msg="<b>Your income is about "+pct+" percent of the 2026 federal poverty level.</b> That is above the range most hospitals use for income based assistance. Still ask for two things: an itemized bill review, and a prompt pay or hardship discount. Hospitals grant exceptions that never appear on a website."; }
-  box.className="result good show"; box.innerHTML=msg+"<br><span class='small'>Math shown: poverty level for a household of "+size+" is $"+base.toLocaleString()+" under the 2026 HHS guidelines for the 48 contiguous states and DC. Alaska and Hawaii use higher amounts.</span>";
+  var orgNote=""; var org=val("hh-org");
+  if(org==="forprofit"){ orgNote="<br><b>Important:</b> you marked this bill as a for profit hospital or doctor group. Federal law does not require them to have a financial assistance policy, so treat this as a discount request, not a policy right. Ask anyway. Many give discounts that never appear on a website."; }
+  else if(org==="unsure"){ orgNote="<br><b>One check first:</b> this math assumes a nonprofit hospital, because federal law requires nonprofit hospitals to have assistance policies. If your bill is from a for profit hospital or a separate doctor group, no federal policy stands behind it and the ask becomes a discount request. The hospital name on the bill plus a quick search for its financial assistance policy will tell you which you have."; }
+  box.className="result good show"; box.innerHTML=msg+orgNote+"<br><span class='small'>Math shown: poverty level for a household of "+size+" is $"+base.toLocaleString()+" under the 2026 HHS guidelines for the 48 contiguous states and DC. Alaska and Hawaii use higher amounts.</span>";
 }
 
 function calcDeadline(){
@@ -740,7 +752,7 @@ function calcDeadline(){
   var win=180, winNote=" This date uses the common 180 day internal appeal window for private and Marketplace plans. Your denial letter controls if it gives a different date.";
   if(plan==="medicareadv"){ win=60; winNote=" This date uses the standard 60 day window to ask a Medicare Advantage plan for reconsideration. Your denial letter controls if it gives a different date."; }
   else if(plan==="medicare"){ win=120; winNote=" This date uses the standard 120 day window to ask Original Medicare for a redetermination. Your denial notice controls if it gives a different date."; }
-  else if(plan==="medicaid"){ win=90; winNote=" This date uses the federal standard 90 calendar day window to appeal to your Medicaid managed care plan (42 CFR 438.402). If the plan says no, you can then ask your state for a fair hearing, generally within 90 days of the plan decision. Some states set different windows, and your denial letter controls if it gives a different date."; }
+  else if(plan==="medicaid"){ win=60; winNote=" This date uses the federal standard 60 calendar day window to appeal to your Medicaid managed care plan (42 CFR 438.402(c)(2)(ii)). If the plan upholds its decision, your state must allow no less than 90 and no more than 120 calendar days from the plan's notice of resolution to request a state fair hearing (42 CFR 438.408(f)(2)), and that notice states your exact date. Your denial letter controls if it gives a different date."; }
   if(letterDate){ target=new Date(letterDate+"T12:00:00"); }
   else if(denialDate){ target=new Date(denialDate+"T12:00:00"); target.setDate(target.getDate()+win); }
   if(!target){ box.className="result warn"; box.innerHTML=""; return; }
@@ -843,7 +855,7 @@ function buildNegotiation(){
   lines.push("");
   lines.push("2. Ask for the settlement number first: \"What is the lowest lump sum you can accept to close this account in full if I pay it this week?\" Then stop talking and let them answer.");
   lines.push("");
-  lines.push("3. Your targets: advocates routinely see 30 to 40 percent off for a lump sum. On this bill that means offering about "+money(low)+" (40 percent off) and treating about "+money(mid)+" (30 percent off) as a good outcome. Counter once, calmly: \"I can do "+money(low)+" today. I cannot do more than that.\"");
+  lines.push("3. Your targets: a common opening ask is 30 to 40 percent off for a lump sum on a negotiable balance. On this bill that means offering about "+money(low)+" (40 percent off) and treating about "+money(mid)+" (30 percent off) as a good outcome. Counter once, calmly: \"I can do "+money(low)+" today. I cannot do more than that.\"");
   lines.push("");
   lines.push("4. If they say no, ask for the next desk: \"Who above you has authority to approve a settlement? Can you note the account that I called and made a good faith offer, so it is not sent to collections while this is open?\"");
   lines.push("");
@@ -1062,9 +1074,10 @@ function buildPacket(){
 function downloadICS(){
   var keys=Object.keys(PACKET_DEADLINES);
   var box=document.getElementById("packet-result");
-  if(!keys.length){
+  var billDls=[]; try{ billDls=loadBills().filter(function(b){ return b.deadline; }); }catch(e){}
+  if(!keys.length && !billDls.length){
     box.className="result warn show";
-    box.innerHTML="<b>No deadline calculated yet on this visit.</b> Deadlines come from Step 3 (appeal), Step 5 (Good Faith Estimate dispute), and Step 6 (external review). Run one of those, then download the reminder.";
+    box.innerHTML="<b>No deadline found.</b> Deadlines come from Step 3 (appeal), Step 5 (Good Faith Estimate dispute), Step 6 (external review), or any deadline you saved in the My Bills tracker. Add or calculate one, then download the reminder.";
     return;
   }
   countEvent("deadline-ics");
@@ -1077,6 +1090,15 @@ function downloadICS(){
       "BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-P7D","DESCRIPTION:One week to your DueEasy deadline: "+k,"END:VALARM",
       "BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-P1D","DESCRIPTION:Tomorrow is your DueEasy deadline: "+k,"END:VALARM",
       "END:VEVENT"].join("\r\n");
+  });
+  billDls.forEach(function(b, j){
+    var iso=b.deadline;
+    evs.push(["BEGIN:VEVENT","UID:dueeasy-bill-"+iso+"-"+j+"@dueeasy.com","DTSTAMP:"+dstr(toISODate(new Date())),"DTSTART;VALUE=DATE:"+dstr(iso),"DTEND;VALUE=DATE:"+dstr(iso,1),
+      "SUMMARY:DueEasy bill deadline: "+(b.provider||"provider"),
+      "DESCRIPTION:Deadline you saved in the DueEasy bills tracker for "+(b.provider||"a provider")+". Your documents control your exact deadline. Verify before relying on this date.",
+      "BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-P7D","DESCRIPTION:One week to your bill deadline: "+(b.provider||"provider"),"END:VALARM",
+      "BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-P1D","DESCRIPTION:Tomorrow is your bill deadline: "+(b.provider||"provider"),"END:VALARM",
+      "END:VEVENT"].join("\r\n"));
   });
   var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DueEasy//Deadline Reminder//EN"].concat(evs).concat(["END:VCALENDAR"]).join("\r\n");
   var blob=new Blob([ics],{type:"text/calendar"});
