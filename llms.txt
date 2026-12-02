@@ -31,3 +31,10 @@ DueEasy is operated by Steve Hooten through PlannedAndPaid. It is a free educati
 - Debt validation: dispute in writing within 30 days of a collector's first notice (FDCPA).
 - Free human help: dial 211 for local help, LawHelp.org for free legal aid, No Surprises Help Desk 1-800-985-3059.
 Spanish version: https://dueeasy.com/es.html (the full tool flow in Spanish; generated letters and call scripts stay in English)
+
+## Standalone tool pages
+
+- Denial code decoder (https://dueeasy.com/denial-code-decoder.html): paste a denial letter and get every claim adjustment code (CO, PR, OA) and remark code explained in plain language, with the full code table.
+- Sued for a medical bill (https://dueeasy.com/sued-for-a-medical-bill.html): what to do first when served with court papers over a medical bill, starting with the answer deadline.
+- Itemized bill request (https://dueeasy.com/itemized-bill-request.html): a generator for the letter that gets the full itemized statement from a billing office.
+- External review deadline (https://dueeasy.com/external-review-deadline.html): calculates the 4 month federal external review deadline after a final denial.

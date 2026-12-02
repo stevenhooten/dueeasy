@@ -18,7 +18,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 
 <meta property="og:title" content="DueEasy: Check a Medical Bill Before You Pay It">
-<meta property="og:description" content="Free bill error scan, horror stories, assistance screening, appeal letters and a what should I pay calculator. Nothing you type leaves your device.">
+<meta property="og:description" content="Free tools that check a medical bill before you pay it: find billing errors, calculate your appeal deadline, check write-off eligibility, and decode a denial letter. Nothing you type leaves your device.">
 <meta property="og:url" content="https://dueeasy.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://dueeasy.com/og-image.png">
@@ -491,6 +491,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     <textarea id="deny-text" rows="6" placeholder="Paste the letter text here. The small codes near the amounts, like CO-50 or PR-1, are the part that matters most."></textarea>
     <div class="btnrow"><button type="button" onclick="runDecoder()">Read my letter</button> <button type="button" class="ghost" onclick="loadSampleDenial()">See a sample letter</button></div>
     <div id="decoder-result" class="result info"></div>
+    <p class="small">Every code this decoder knows, in one table: <a href="denial-code-decoder.html">the denial code decoder page</a>.</p>
     <h3 style="margin:20px 0 6px">Just have one code?</h3>
     <div class="grid">
       <div><label for="code-input">Code from your letter (like CO-50 or PR-1)</label><input id="code-input" placeholder="Example: CO-197" enterkeyhint="next"></div>
@@ -619,21 +620,23 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     </div>
     <div class="btnrow"><button type="button" onclick="calcExternal()">Calculate my external review deadline</button></div>
     <div id="x-result" class="result info"></div>
+    <p class="small">This calculator has its own page now: <a href="external-review-deadline.html">the external review deadline calculator</a>.</p>
     <p class="small">How to file and what to send: <a href="https://www.healthcare.gov/appeal-insurance-company-decision/external-review/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>HealthCare.gov external review guide</a>. Send the final denial letter, your internal appeal and everything you attached to it, and your medical records for the service. If your case is a hard medical necessity fight, a free human case manager may beat any template: the Patient Advocate Foundation, <a href="tel:+18005325274">1-800-532-5274</a>, takes denial cases for people with serious or chronic conditions.</p>
 
     <h3 style="margin-top:22px">Stuck because you only have a summary bill: request the itemized bill</h3>
-    <p>Steps 1 and 4 need the itemized bill with codes, and most people are only ever mailed a summary. You have the can always ask for the full itemized statement, and providers must give you one in most situations. Generate the request, then send it and keep proof.</p>
+    <p>Steps 1 and 4 need the itemized bill with codes, and most people are only ever mailed a summary. You can always ask for the full itemized statement, and providers must give you one in most situations. Generate the request, then send it and keep proof.</p>
     <div class="grid">
       <div><label for="w-name">Your full name</label><input id="w-name" autocomplete="name" placeholder="Your name" enterkeyhint="next"></div>
       <div><label for="w-provider">Hospital or provider billing office</label><input id="w-provider" placeholder="Example: St. Augustine Imaging" enterkeyhint="next"></div>
       <div><label for="w-account">Account or statement number (if you have it)</label><input id="w-account" placeholder="From the summary bill" enterkeyhint="next"></div>
     </div>
     <div class="btnrow"><button type="button" onclick="buildItemized()">Generate the request letter</button></div>
+    <p class="small">This letter has its own page too: <a href="itemized-bill-request.html">the itemized bill request generator</a>.</p>
     <pre id="itemized-out" tabindex="0">Your request letter will appear here.</pre>
     <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('itemized-out')">Copy letter</button></div>
 
     <h3 style="margin-top:22px">The bill is valid but you cannot pay it: negotiate it</h3>
-    <p>If you owe the money and assistance does not apply, the number is still often negotiable. On negotiable balances, advocates often aim for 30 to 40 percent off for a lump sum paid at once. Amounts set by an insurance contract, like an in network deductible, usually cannot move. Rules: never agree on the first call, ask for the hospital's own zero interest payment plan instead of a medical credit card, and get any agreement in writing before you pay a cent.</p>
+    <p>If you owe the money and assistance does not apply, the number is still often negotiable. On negotiable balances, a common opening ask is 30 to 40 percent off for a lump sum paid at once. Amounts set by an insurance contract, like an in network deductible, usually cannot move. Rules: never agree on the first call, ask for the hospital's own zero interest payment plan instead of a medical credit card, and get any agreement in writing before you pay a cent.</p>
     <div class="grid">
       <div><label for="w-kind">What kind of amount is this?</label><select id="w-kind"><option value="" selected>Choose one...</option><option value="negotiable">Self pay, out of network, or not set by a contract</option><option value="contract">In network deductible or coinsurance from my EOB</option><option value="medicare">Medicare, provider accepted assignment</option><option value="medicare-nonassign">Medicare, provider did NOT accept assignment</option></select></div>
       <div><label for="w-amount">Bill amount you are negotiating ($)</label><input id="w-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945" enterkeyhint="next"></div>

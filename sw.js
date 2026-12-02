@@ -3,8 +3,8 @@
    static files are stale-while-revalidate so a new release reaches
    returning visitors without a manual cache bump for every asset.
    Nothing about the visitor is stored or sent. */
-var CACHE = "dueeasy-v65";
-var CORE = ["/", "/index.html", "/app.js", "/es.html", "/app-es.js", "/count.js", "/manifest.webmanifest",
+var CACHE = "dueeasy-v66";
+var CORE = ["/", "/index.html", "/app.js", "/es.html","/external-review-deadline.html","/itemized-bill-request.html","/sued-for-a-medical-bill.html","/denial-code-decoder.html", "/app-es.js", "/count.js", "/manifest.webmanifest",
   "/favicon-192.png", "/favicon-512.png", "/favicon.ico", "/apple-touch-icon.png",
   "/icon-maskable-512.png"];
 var GUIDES = ["/appeal-letter-guide.html", "/hospital-financial-assistance.html",
