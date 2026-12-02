@@ -570,10 +570,10 @@ function addMatchRow(data){
   row.innerHTML=
     "<div><label for='match-"+rn+"-code'>Code</label><input id='match-"+rn+"-code' class='m-code' inputmode='numeric' enterkeyhint='next' placeholder='70551' value='"+(data.code||"")+"'></div>"+
     "<div><label for='match-"+rn+"-desc'>What the line says</label><input id='match-"+rn+"-desc' class='m-desc' enterkeyhint='next' placeholder='MRI brain' value='"+(data.desc||"")+"'></div>"+
-    "<div><label for='match-"+rn+"-date'>Date</label><input id='match-"+rn+"-date' class='m-date' type='date' value='"+(data.date||"")+"'></div>"+
-    "<div><label for='match-"+rn+"-billed'>Billed ($)</label><input id='match-"+rn+"-billed' class='m-billed' type='number' inputmode='decimal' min='0' step='0.01' value='"+(data.billed||"")+"'></div>"+
-    "<div><label for='match-"+rn+"-eob'>EOB: you owe ($)</label><input id='match-"+rn+"-eob' class='m-eob' type='number' inputmode='decimal' min='0' step='0.01' value='"+(data.eob||"")+"'></div>"+
-    "<div><label for='match-"+rn+"-bill'>Bill: you owe ($)</label><input id='match-"+rn+"-bill' class='m-bill' type='number' inputmode='decimal' min='0' step='0.01' value='"+(data.bill||"")+"'></div>"+
+    "<div><label for='match-"+rn+"-date'>Date</label><input id='match-"+rn+"-date' class='m-date' type='date' enterkeyhint='next' value='"+(data.date||"")+"'></div>"+
+    "<div><label for='match-"+rn+"-billed'>Billed ($)</label><input id='match-"+rn+"-billed' class='m-billed' type='number' enterkeyhint='next' inputmode='decimal' min='0' step='0.01' value='"+(data.billed||"")+"'></div>"+
+    "<div><label for='match-"+rn+"-eob'>EOB: you owe ($)</label><input id='match-"+rn+"-eob' class='m-eob' type='number' enterkeyhint='next' inputmode='decimal' min='0' step='0.01' value='"+(data.eob||"")+"'></div>"+
+    "<div><label for='match-"+rn+"-bill'>Bill: you owe ($)</label><input id='match-"+rn+"-bill' class='m-bill' type='number' enterkeyhint='next' inputmode='decimal' min='0' step='0.01' value='"+(data.bill||"")+"'></div>"+
     "<button type='button' class='rm' aria-label='Remove bill line "+rn+"' onclick='this.parentElement.remove()'>Remove</button>";
   wrap.appendChild(row);
 }
@@ -658,7 +658,7 @@ function addGFERow(){
   var d=document.createElement("div");
   d.className="grid gx-row";
   d.setAttribute("role","group"); d.setAttribute("aria-label","Provider "+n);
-  d.innerHTML="<div><label for='gx-"+seq+"-provider'>Provider "+n+"</label><input id='gx-"+seq+"-provider' class='gx-provider' enterkeyhint='next' placeholder='Example: Anesthesia group'></div><div><label for='gx-"+seq+"-est'>Their estimate ($)</label><input id='gx-"+seq+"-est' class='gx-est' type='number' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+seq+"-bill'>Their final bill ($)</label><input id='gx-"+seq+"-bill' class='gx-bill' type='number' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+seq+"-date'>Date of their first bill</label><input id='gx-"+seq+"-date' class='gx-date' type='date'></div>";
+  d.innerHTML="<div><label for='gx-"+seq+"-provider'>Provider "+n+"</label><input id='gx-"+seq+"-provider' class='gx-provider' enterkeyhint='next' placeholder='Example: Anesthesia group'></div><div><label for='gx-"+seq+"-est'>Their estimate ($)</label><input id='gx-"+seq+"-est' class='gx-est' type='number' enterkeyhint='next' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+seq+"-bill'>Their final bill ($)</label><input id='gx-"+seq+"-bill' class='gx-bill' type='number' enterkeyhint='next' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+seq+"-date'>Date of their first bill</label><input id='gx-"+seq+"-date' class='gx-date' type='date' enterkeyhint='next'></div>";
   d.innerHTML+="<div><label>&nbsp;</label><button type='button' class='ghost' aria-label='Remove provider "+n+" bill' onclick='this.parentNode.parentNode.remove()'>Remove this bill</button></div>";
   wrap.appendChild(d);
 }
