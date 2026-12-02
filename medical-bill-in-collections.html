@@ -77,6 +77,7 @@ strong{color:var(--ink)}
 .mrow .rm{background:#fff;color:#8a2b1d;border:1.5px solid #dfa294;box-shadow:none;padding:10px 12px;min-height:44px}
 @media(max-width:760px){.mrow{grid-template-columns:1fr 1fr}}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
 <header><div class="wrap">
@@ -88,7 +89,7 @@ strong{color:var(--ink)}
 <p>Your 30 day validation window runs from the day you received the collector's first written notice. Enter the bill here and it lands in the My Bills tracker on the DueEasy checker, marked In collections, with the validation deadline saved for the calendar reminders. It is stored only in this browser, on this device.</p>
 <div class="grid">
 <div><label for="c-provider">Collector or provider</label><input id="c-provider" placeholder="Example: ABC Collections for City Hospital"></div>
-<div><label for="c-amount">Amount they say you owe ($)</label><input id="c-amount" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
+<div><label for="c-amount">Amount they say you owe ($)</label><input id="c-amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Example: 2945"></div>
 <div><label for="c-letterdate">Date you received the first written notice</label><input id="c-letterdate" type="date"></div>
 </div>
 <div class="btnrow"><button type="button" onclick="saveCollectionBill()">Add this bill and its deadline to my tracker</button></div>
@@ -233,5 +234,7 @@ function shareGuide(btn){
   else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
 }
 </script>
+
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
 </body>
 </html>

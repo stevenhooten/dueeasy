@@ -81,6 +81,7 @@ else { var _gc=document.createElement("script"); _gc.async=true; _gc.src="count.
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DueEasy", "item": "https://dueeasy.com/"}, {"@type": "ListItem", "position": 2, "name": "Surprise bill rights", "item": "https://dueeasy.com/surprise-bill-rights.html"}]}
 </script>
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
 <header><div class="wrap">
@@ -186,5 +187,7 @@ function shareGuide(btn){
   else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
 }
 </script>
+
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
 </body>
 </html>

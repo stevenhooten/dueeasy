@@ -1,0 +1,20 @@
+{
+  "name": "DueEasy: Check a Medical Bill Before You Pay It",
+  "short_name": "DueEasy",
+  "description": "Free tools to check a medical bill before you pay it. Runs on your device, nothing you type is uploaded.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#063f3e",
+  "theme_color": "#063f3e",
+  "icons": [
+    {"src": "/favicon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/favicon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Appeal builder", "url": "/#appeal"},
+    {"name": "My bills tracker", "url": "/#bills"},
+    {"name": "Bill error scan", "url": "/#errorscan"}
+  ]
+}

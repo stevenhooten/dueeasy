@@ -36,6 +36,7 @@ footer{padding:10px 18px 38px;color:var(--muted);font-size:14px}
 footer a{color:var(--teal-dark)}
 strong{color:var(--ink)}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
 <header><div class="wrap">
@@ -52,5 +53,8 @@ strong{color:var(--ink)}
 <li><a href="bill-vs-eob.html">Bill vs. EOB matching</a></li>
 </ul></div>
 </div></main>
+
+
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
 </body>
 </html>

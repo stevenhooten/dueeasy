@@ -84,6 +84,7 @@ else { var _gc=document.createElement("script"); _gc.async=true; _gc.src="count.
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "HowTo", "name": "How to appeal a denied health insurance claim", "step": [{"@type": "HowToStep", "position": 1, "text": "Find the deadline on your denial letter and match it to your plan type (private 180 days, Medicare Advantage 60, Original Medicare 120, Medicaid 60)."}, {"@type": "HowToStep", "position": 2, "text": "Gather the denial letter, a supporting letter from the treating doctor, and the clinical records."}, {"@type": "HowToStep", "position": 3, "text": "Write the appeal identifying the claim, answering the denial reason with records, and asking for the criteria and reviewer credentials."}, {"@type": "HowToStep", "position": 4, "text": "Send it in writing before the deadline and keep copies. If the final denial stands, request external review within 4 months."}]}
 </script>
+<link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
 <header><div class="wrap">
@@ -348,5 +349,7 @@ function shareGuide(btn){
   else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
 }
 </script>
+
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script>
 </body>
 </html>
