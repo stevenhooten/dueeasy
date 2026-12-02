@@ -33,7 +33,8 @@ function fmtDate(iso){ if(!iso) return ""; var d=new Date(iso+"T12:00:00"); retu
 var QUICK_VERDICT="";
 var PACKET_DEADLINES={};
 function toISODate(d){ var m=("0"+(d.getMonth()+1)).slice(-2); var day=("0"+d.getDate()).slice(-2); return d.getFullYear()+"-"+m+"-"+day; }
-function setDeadline(d,label){ try{ PACKET_DEADLINES[label]={iso:toISODate(d), text:d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}; }catch(e){} }
+function setDeadline(d,label){ try{ PACKET_DEADLINES[label]={iso:toISODate(d), text:d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}; window.__lastDeadline={label:label, iso:toISODate(d)}; localStorage.setItem("dueeasyDeadlinesV1", JSON.stringify(PACKET_DEADLINES)); }catch(e){} }
+try{ var __savedDl=JSON.parse(localStorage.getItem("dueeasyDeadlinesV1")||"{}"); Object.keys(__savedDl).forEach(function(k){ PACKET_DEADLINES[k]=__savedDl[k]; }); }catch(e){}
 function announce(msg){
   var s=document.getElementById("sr-status"); if(!s) return;
   s.textContent=""; setTimeout(function(){ s.textContent=msg; },50);
@@ -506,6 +507,7 @@ function renderBills(){
   var ae=document.activeElement;
   if(ae&&list.contains(ae)){ var card=ae.closest("[data-bill-id]"); if(card){ activeId=card.getAttribute("data-bill-id"); activeKind=(ae.tagName==="SELECT")?"select":"button"; } }
   if(!b.length){ list.innerHTML='<div class="emptybox"><b>No bills saved yet</b><br><span class="small">Bills you add will show up here with their deadlines. Add the first one above.</span></div>'; sum.style.display="none"; return; }
+  b=b.slice().sort(function(x,y){ var xd=x.status.indexOf("Done:")===0, yd=y.status.indexOf("Done:")===0; if(xd!==yd) return xd?1:-1; if(x.deadline&&y.deadline) return x.deadline<y.deadline?-1:1; if(x.deadline) return -1; if(y.deadline) return 1; return 0; });
   var open=0, openCount=0;
   var html="";
   b.forEach(function(x){
@@ -514,7 +516,7 @@ function renderBills(){
     var opts=BILL_STATUSES.map(function(st){ return '<option'+(st===x.status?' selected':'')+'>'+st+'</option>'; }).join("");
     html+='<div class="card" data-bill-id="'+x.id+'" style="box-shadow:none;margin:10px 0;padding:14px 16px">'
       +'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><b style="font-size:17px">'+x.provider+'</b><span style="font-size:20px;font-weight:800">'+money(x.amount)+'</span></div>'
-      +(x.deadline?'<div class="small" style="margin-top:4px">Deadline to watch: <span style="background:#fff6e6;color:#5e3d05;padding:2px 8px;border-radius:6px;font-weight:700">'+fmtDate(x.deadline)+'</span></div>':'')
+      +(x.deadline?(function(){ var days=Math.round((new Date(x.deadline+"T12:00:00")-new Date(new Date().setHours(0,0,0,0)))/86400000); var chip=days<0?"background:#f6c9c0;color:#7a1f14":days<=14?"background:#ffe1a8;color:#5e3d05":"background:#fff6e6;color:#5e3d05"; var left=days<0?Math.abs(days)+" day"+(days===-1?"":"s")+" ago":days===0?"today":days===1?"1 day left":days+" days left"; return '<div class="small" style="margin-top:4px">Deadline to watch: <span style="'+chip+';padding:2px 8px;border-radius:6px;font-weight:700">'+fmtDate(x.deadline)+' ('+left+')</span></div>'; })():'')
       +(x.note?'<div class="small">'+x.note+'</div>':'')
       +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><label class="sr-only" for="bill-status-'+x.id+'">Status for '+x.provider+'</label><select id="bill-status-'+x.id+'" onchange="setBillStatus('+x.id+', this.value)">'+opts+'</select>'
       +'<button type="button" class="ghost" aria-label="Remove '+x.provider+', '+money(x.amount)+'" onclick="deleteBill('+x.id+')">Remove</button></div></div>';
@@ -805,7 +807,33 @@ function downloadICS(){
   var data=JSON.parse(raw);
   FIELDS.forEach(function(id){ if(data[id]) document.getElementById(id).value=data[id]; });
 })();
+function readRows(sel, fields){
+  return Array.prototype.map.call(document.querySelectorAll(sel), function(row){
+    var o={}; fields.forEach(function(f){ var el=row.querySelector("."+f); o[f.replace(/^[a-z]+-/,"")]=el?el.value:""; }); return o;
+  }).filter(function(o){ return Object.keys(o).some(function(k){ return o[k]; }); });
+}
+function saveToolRows(){
+  try{
+    var m=readRows("#match-rows .mrow", ["m-code","m-desc","m-date","m-billed","m-eob","m-bill"]);
+    if(m.length) localStorage.setItem("dueeasyMatchRows", JSON.stringify(m)); else localStorage.removeItem("dueeasyMatchRows");
+    var g=readRows("#gfe-extra .gx-row", ["gx-provider","gx-est","gx-bill","gx-date"]);
+    if(g.length) localStorage.setItem("dueeasyGfeRows", JSON.stringify(g)); else localStorage.removeItem("dueeasyGfeRows");
+    var main={provider:val("g-provider"), est:val("g-estimate"), bill:val("g-bill"), date:val("g-billdate")};
+    if(main.est||main.bill||main.date) localStorage.setItem("dueeasyGfeMain", JSON.stringify(main)); else localStorage.removeItem("dueeasyGfeMain");
+  }catch(e){}
+}
+document.addEventListener("input", function(e){ if(e.target.closest&&e.target.closest("#match-rows, #gfe")) saveToolRows(); });
+try{
+  var __mr=JSON.parse(localStorage.getItem("dueeasyMatchRows")||"[]");
+  if(__mr.length){ document.getElementById("match-rows").innerHTML=""; __mr.forEach(function(r){ addMatchRow({code:r.code,desc:r.desc,date:r.date,billed:r.billed,eob:r.eob,bill:r.bill}); }); }
+}catch(e){}
 if(document.querySelectorAll("#match-rows .mrow").length===0){ addMatchRow(); }
+try{
+  var __gm=JSON.parse(localStorage.getItem("dueeasyGfeMain")||"null");
+  if(__gm){ var s1=document.getElementById("g-estimate"), s2=document.getElementById("g-bill"), s3=document.getElementById("g-billdate"); if(s1&&__gm.est) s1.value=__gm.est; if(s2&&__gm.bill) s2.value=__gm.bill; if(s3&&__gm.date) s3.value=__gm.date; }
+  var __gr=JSON.parse(localStorage.getItem("dueeasyGfeRows")||"[]");
+  if(__gr.length){ document.getElementById("gfe-extra").innerHTML=""; __gr.forEach(function(r){ addGFERow(); var rows=document.querySelectorAll("#gfe-extra .gx-row"); var row=rows[rows.length-1]; if(row){ var p=row.querySelector(".gx-provider"), es=row.querySelector(".gx-est"), bi=row.querySelector(".gx-bill"), da=row.querySelector(".gx-date"); if(p) p.value=r.provider||""; if(es) es.value=r.est||""; if(bi) bi.value=r.bill||""; if(da) da.value=r.date||""; } }); }
+}catch(e){}
 
 var MED_ON=false, medOriginals=[];
 function medSwapIn(root){
@@ -861,11 +889,68 @@ runAssistance=function(){ runAssistanceCore(); var b=document.getElementById("as
 var runPayCalcCore=runPayCalc;
 runPayCalc=function(){ runPayCalcCore(); var b=document.getElementById("pay-result"); var o=document.getElementById("pay-out"); if(b&&o&&o.textContent.indexOf("will appear here")<0&&!b.querySelector(".nextstep")) b.innerHTML+="<br><a class='nextstep' href='#pay-out'>Read the call script</a>"; announceResult("pay-result"); };
 var runGFECore=runGFE;
-runGFE=function(){ runGFECore(); announceResult("gfe-result"); };
+runGFE=function(){ runGFECore(); if(Object.keys(PACKET_DEADLINES).some(function(k){ return k.indexOf("GFE dispute deadline: ")===0; })) deadlineButtons(document.getElementById("gfe-result"),"gfe"); announceResult("gfe-result"); };
 var buildNegotiationCore=buildNegotiation;
 buildNegotiation=function(){ buildNegotiationCore(); var o=document.getElementById("negotiation-out"); if(o&&o.textContent) announce("Your call script is ready below."); };
 var calcExternalCore=calcExternal;
-calcExternal=function(){ calcExternalCore(); var days=nearestDeadlineDays(); if(days!==null&&days<=14) humanHelp(document.getElementById("x-result"),"deadline"); announceResult("x-result"); };
+calcExternal=function(){ calcExternalCore(); var days=nearestDeadlineDays(); if(days!==null&&days<=14) humanHelp(document.getElementById("x-result"),"deadline"); deadlineButtons(document.getElementById("x-result"),"external"); announceResult("x-result"); };
+function saveDeadlineBillLatest(provider, status){
+  var last=window.__lastDeadline; if(!last){ announce("Calculate a deadline first."); return; }
+  var b=loadBills();
+  if(b.some(function(x){ return x.deadline===last.iso && x.note===last.label; })){ announce("That deadline is already in My Bills."); return; }
+  b.unshift({id:Date.now(), provider:provider||"Deadline", amount:0, status:status||"Checking the bill", deadline:last.iso, note:last.label});
+  storeBills(b); renderBills(); announce("Saved to My Bills: "+last.label+", "+last.iso+".");
+}
+function saveAllGFEBills(){
+  var b=loadBills(), added=0;
+  Object.keys(PACKET_DEADLINES).forEach(function(k){
+    if(k.indexOf("GFE dispute deadline: ")!==0) return;
+    var dl=PACKET_DEADLINES[k];
+    if(b.some(function(x){ return x.deadline===dl.iso && x.note===k; })) return;
+    b.unshift({id:Date.now()+added, provider:k.replace("GFE dispute deadline: ",""), amount:0, status:"Checking the bill", deadline:dl.iso, note:k}); added++;
+  });
+  if(added){ storeBills(b); renderBills(); }
+  announce(added?("Saved "+added+" estimate dispute deadline"+(added>1?"s":"")+" to My Bills."):"Those deadlines are already in My Bills.");
+}
+function downloadPlanICS(){
+  var last=window.__lastDeadline;
+  if(!last){ announce("Calculate a deadline first, then the reminder plan can be built."); return; }
+  function dstr(iso, add){ var d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+(add||0)); return toISODate(d); }
+  function ev(iso, summary, desc){ return ["BEGIN:VEVENT","UID:dueeasy-plan-"+iso+"-"+summary.replace(/\W+/g,"").slice(0,18)+"@dueeasy.com","DTSTAMP:"+dstr(toISODate(new Date())).replace(/-/g,""),"DTSTART;VALUE=DATE:"+iso.replace(/-/g,""),"DTEND;VALUE=DATE:"+dstr(iso,1).replace(/-/g,""),"SUMMARY:"+summary,"DESCRIPTION:"+desc,"END:VEVENT"].join("\r\n"); }
+  var today=toISODate(new Date()), evs=[];
+  var gather=dstr(today,2); evs.push(ev(gather,"DueEasy: gather your records","Start gathering what this deadline needs: your denial letter or estimate, your EOB or Summary Notice, and any records. Deadline ahead: "+last.label+" on "+last.iso+"."));
+  var mailby=dstr(last.iso,-10); if(mailby>today) evs.push(ev(mailby,"DueEasy: mail by today","Mail or send your filing by today so it arrives ahead of the deadline: "+last.label+" on "+last.iso+". Keep proof of sending."));
+  if(dstr(last.iso,-7)>today) evs.push(ev(dstr(last.iso,-7),"DueEasy: one week left","One week to your deadline: "+last.label+" on "+last.iso+"."));
+  if(dstr(last.iso,-1)>=today) evs.push(ev(dstr(last.iso,-1),"DueEasy: deadline tomorrow","Tomorrow is the deadline: "+last.label+"."));
+  evs.push(ev(last.iso,"DueEasy deadline: "+last.label,"Today is the deadline from dueeasy.com: "+last.label+". Your documents control your exact deadline; verify before relying on this date."));
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DueEasy//Reminder Plan//EN"].concat(evs).concat(["END:VCALENDAR"]).join("\r\n");
+  saveBlob(new Blob([ics],{type:"text/calendar"}),"dueeasy-reminder-plan.ics");
+  announce("Reminder plan downloaded: records, mail by date, and your deadline.");
+}
+function saveDeadlineFromResult(kind){
+  var prov=kind==="external"?"External review":((document.getElementById("f-provider")||{}).value||"Appeal");
+  saveDeadlineBillLatest(prov,"Appeal sent");
+}
+function deadlineButtons(box, kind){
+  if(!box||box.querySelector(".deadline-save")) return;
+  var save=kind==="gfe"
+    ? "<button type='button' class='secondary deadline-save' onclick='saveAllGFEBills()'>Save these deadlines to My Bills</button>"
+    : "<button type='button' class='secondary deadline-save' onclick='saveDeadlineFromResult(\""+kind+"\")'>Save this deadline to My Bills</button>";
+  box.innerHTML+="<div class='btnrow'>"+save+"<button type='button' class='ghost' onclick='downloadPlanICS()'>Add my reminder plan</button></div>";
+}
+function renderHomeBase(){
+  var el=document.getElementById("homebase"); if(!el) return;
+  var cands=[];
+  loadBills().forEach(function(x){ if(x.deadline && x.status.indexOf("Done:")!==0) cands.push({label:(x.provider||"A bill")+(x.note?": "+x.note:""), iso:x.deadline}); });
+  Object.keys(PACKET_DEADLINES).forEach(function(k){ cands.push({label:k, iso:PACKET_DEADLINES[k].iso}); });
+  if(!cands.length){ el.innerHTML=""; return; }
+  var now=new Date(); now.setHours(0,0,0,0);
+  cands.forEach(function(c){ c.days=Math.round((new Date(c.iso+"T12:00:00")-now)/86400000); });
+  cands.sort(function(a,b){ return a.days-b.days; });
+  var c=cands[0];
+  var when=c.days<0?("<b>That date has passed.</b> Open it anyway: late options and next doors are in the tools below."):c.days===0?"<b>It is today.</b>":c.days===1?"<b>1 day left.</b>":("<b>"+c.days+" days left.</b>");
+  el.innerHTML="<div class='result "+(c.days<=14?"warn":"info")+" show'><span class='result-tag'>Your nearest deadline</span><strong class='result-figure'>"+c.label+"</strong>"+fmtDate(c.iso)+". "+when+" <a class='nextstep' href='#bills'>Open My Bills</a></div>";
+}
 function humanHelp(box,kind){
   if(!box||box.querySelector(".humanhelp")) return;
   var msg="";
@@ -879,8 +964,8 @@ function nearestDeadlineDays(){
   return best;
 }
 var calcDeadlineCore=calcDeadline;
-calcDeadline=function(){ calcDeadlineCore(); var days=nearestDeadlineDays(); if(days!==null&&days<=14) humanHelp(document.getElementById("deadline-result"),"deadline"); announceResult("deadline-result"); };
+calcDeadline=function(){ calcDeadlineCore(); var days=nearestDeadlineDays(); if(days!==null&&days<=14) humanHelp(document.getElementById("deadline-result"),"deadline"); deadlineButtons(document.getElementById("deadline-result"),"appeal"); announceResult("deadline-result"); };
 var renderBillsCore=renderBills;
-renderBills=function(){ renderBillsCore(); var h=document.getElementById("bills-help"); if(!h) return; var hot=loadBills().some(function(x){ return x.status==="In collections"||x.status==="Lawsuit / court papers"; }); h.innerHTML=hot?"<div class='humanhelp'><b>One of your bills needs a human.</b> For collections or court papers, free help exists: dial <a href='tel:211'>211</a> for local help, and <a href='https://www.lawhelp.org' target='_blank' rel='noopener'>LawHelp.org</a> finds free legal aid by zip code. If you were served with court papers, filing your answer by the deadline on the summons comes first.</div>":""; };
+renderBills=function(){ renderBillsCore(); renderHomeBase(); var h=document.getElementById("bills-help"); if(!h) return; var hot=loadBills().some(function(x){ return x.status==="In collections"||x.status==="Lawsuit / court papers"; }); h.innerHTML=hot?"<div class='humanhelp'><b>One of your bills needs a human.</b> For collections or court papers, free help exists: dial <a href='tel:211'>211</a> for local help, and <a href='https://www.lawhelp.org' target='_blank' rel='noopener'>LawHelp.org</a> finds free legal aid by zip code. If you were served with court papers, filing your answer by the deadline on the summons comes first.</div>":""; };
 var runTriageCore=runTriage;
 runTriage=function(){ runTriageCore(); announceResult("triage-result"); };
