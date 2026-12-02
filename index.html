@@ -429,6 +429,7 @@
       <button type="button" class="secondary" onclick="window.print()">Print</button>
     </div>
     <p class="small" style="margin-top:12px">Privacy: this page stores information only in your own browser if you tap Save on this device. Nothing is uploaded. Erase everything removes the saved copy. If your insurer still says no after your internal appeal, you generally have the right to an external review by an independent reviewer, and the reviewer's decision binds the plan. Under the federal standard you have 4 months from the final denial notice to request it, and some states set shorter windows, so do not sit on a final denial. Your denial letter and your state department of insurance can tell you how to file. The No Surprises Help Desk is 1-800-985-3059.</p>
+    <p class="small"><b>Urgent case?</b> If waiting could seriously harm your health, ask for an expedited appeal and say why in writing. Private plans must decide urgent care appeals as soon as possible, no later than 72 hours, and expedited external review exists under the same federal rules (45 CFR 147.136). Medicare Advantage plans must decide expedited reconsiderations within 72 hours when a delay could jeopardize health.</p>
   </section>
 
   <section id="matcher">
@@ -898,18 +899,23 @@ function calcDeadline(){
   var target=null;
   var plan=document.getElementById("f-plan").value;
   var win=180, winNote=" This date uses the common 180 day internal appeal window for private and Marketplace plans. Your denial letter controls if it gives a different date.";
+  var dlLabel="Insurance appeal deadline";
   if(plan==="medicareadv"){ win=60; winNote=" This date uses the standard 60 day window to ask a Medicare Advantage plan for reconsideration. Your denial letter controls if it gives a different date."; }
-  else if(plan==="medicaidffs"){ win=90; winNote="That is the federal ceiling for fee for service Medicaid: the state must give you a reasonable time to request a fair hearing, not more than 90 days from the date the notice of action was mailed (42 CFR 431.221(d)). The exact deadline printed on your notice controls. There is no plan appeal first with fee for service."; deadlineNote="State fair hearing request deadline"; }
+  else if(plan==="medicaidffs"){ win=90; winNote="That is the federal ceiling for fee for service Medicaid: the state must give you a reasonable time to request a fair hearing, not more than 90 days from the date the notice of action was mailed (42 CFR 431.221(d)). The exact deadline printed on your notice controls. There is no plan appeal first with fee for service."; dlLabel="State fair hearing request deadline"; }
   else if(plan==="medicare"){ win=120; winNote=" This date uses the standard 120 day window to ask Original Medicare for a redetermination. Your denial notice controls if it gives a different date."; }
   else if(plan==="medicaid"){ win=60; winNote=" This date uses the federal standard 60 calendar day window to appeal to your Medicaid managed care plan (42 CFR 438.402(c)(2)(ii)). If the plan upholds its decision, your state must allow no less than 90 and no more than 120 calendar days from the plan's notice of resolution to request a state fair hearing (42 CFR 438.408(f)(2)), and that notice states your exact date. Your denial letter controls if it gives a different date."; }
   if(letterDate){ target=new Date(letterDate+"T12:00:00"); }
   else if(denialDate){ target=new Date(denialDate+"T12:00:00"); target.setDate(target.getDate()+win); }
   if(!target){ box.className="result warn"; box.innerHTML=""; return; }
-  setDeadline(target,"Insurance appeal deadline");
+  setDeadline(target,dlLabel);
   var today=new Date(); today.setHours(12,0,0,0);
   var days=Math.ceil((target-today)/86400000);
   box.className="result warn show";
-  if(days<0){ box.innerHTML="<b>That deadline has passed on paper.</b> Call the insurer and your state department of insurance today anyway. Late appeals are occasionally accepted, and external review rights may still be open."; }
+  if(days<0){
+    if(plan==="medicaidffs"){ box.innerHTML="<b>That deadline has passed on paper.</b> Contact your state Medicaid agency's fair hearings office today anyway. States set their own rules for late requests, and the hearings office can tell you whether yours can still be heard."; }
+    else if(plan==="medicare"||plan==="medicareadv"){ box.innerHTML="<b>That deadline has passed on paper.</b> Call 1-800-MEDICARE (1-800-633-4227) today anyway. Late appeals can be accepted for good cause under Medicare's rules, and further appeal levels may still be open."; }
+    else { box.innerHTML="<b>That deadline has passed on paper.</b> Call the insurer and your state department of insurance today anyway. Late appeals are occasionally accepted, and external review rights may still be open."; }
+  }
   else { box.innerHTML="<b>Your appeal deadline target: "+target.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+"</b>, about "+days+" days from today. File well before this date and keep proof of delivery."+(letterDate?"":winNote); }
 }
 
@@ -931,15 +937,15 @@ function buildLetter(){
   lines.push("");
   lines.push(val("f-plan")==="medicaidffs" ? "Subject: Request for a state fair hearing" : "Subject: Request for internal appeal and full and fair review");
   lines.push("");
-  lines.push("Dear Appeals Department,");
+  lines.push(val("f-plan")==="medicaidffs" ? "Dear Fair Hearings Officer," : "Dear Appeals Department,");
   lines.push("");
-  lines.push("I am appealing the denial listed above and asking for a full and fair review of this decision.");
+  lines.push(val("f-plan")==="medicaidffs" ? "I am requesting a state fair hearing on the denial listed above." : "I am appealing the denial listed above and asking for a full and fair review of this decision.");
   lines.push("");
   lines.push(r.para);
   if(val("f-plan")==="medicaidffs"){ lines.push(""); lines.push("My Medicaid is fee for service, so there is no plan appeal first. I am requesting a state fair hearing on this denial. Federal rules require the state to give me a reasonable time, not more than 90 days from the date the notice of action was mailed, to make this request (42 CFR 431.221(d)). The exact deadline printed on my notice controls."); }
   if(val("f-facts")){ lines.push(""); lines.push("Facts I want considered in this review: "+val("f-facts")); }
   lines.push("");
-  lines.push("Please send me, free of charge, a copy of the documents and criteria relied on in this denial, and written notice of your decision and of my external review rights if the denial stands.");
+  lines.push(val("f-plan")==="medicaidffs" ? "Please send me, free of charge, a copy of the documents and criteria relied on in this denial, and written notice of the hearing decision and of my further appeal rights (42 CFR 431.245 and 431.246)." : "Please send me, free of charge, a copy of the documents and criteria relied on in this denial, and written notice of your decision and of my external review rights if the denial stands.");
   lines.push("");
   lines.push("Thank you for your time. Please contact me if anything further is needed to process this appeal before my deadline.");
   lines.push("");
@@ -1020,7 +1026,7 @@ function buildNegotiation(){
   document.getElementById("negotiation-out").textContent=lines.join("\n");
 }
 var FIELDS=["f-name","f-insurer","f-member","f-claim","f-provider","f-service","f-dos","f-denial-date","f-plan","f-reason","f-facts","f-deadline","hh-size","hh-income"];
-var BILL_STATUSES=["Just got it","Checking the bill","Appeal sent","Waiting on a decision","Asked for financial assistance","Negotiating with billing","Done: paid","Done: not owed"];
+var BILL_STATUSES=["Just got it","Checking the bill","Appeal sent","Waiting on a decision","Asked for financial assistance","Negotiating with billing","In collections","Done: paid","Done: not owed"];
 function loadBills(){ try{ return JSON.parse(localStorage.getItem("dueeasyBillsV1")||"[]"); }catch(e){ return []; } }
 function storeBills(b){ try{ localStorage.setItem("dueeasyBillsV1", JSON.stringify(b)); }catch(e){} }
 function addBill(){
@@ -1285,6 +1291,7 @@ function buildPacket(){
     +"<h1>DueEasy Action Packet</h1><p class='small'>Built "+today+" at dueeasy.com. General information only, not legal or medical advice. Your denial letter and plan documents control your exact rights and deadlines. Keep a copy of everything you send, and send appeals in a way that gives you proof of delivery.</p>"
     +parts.join("")
     +"</body></html>";
+  if(window.MED_ON){ doc=doc.replace(/\bEOB\b/g,"Medicare Summary Notice"); }
   var w=window.open("","_blank");
   if(!w){
     var blob=new Blob([doc],{type:"text/html"});
@@ -1303,7 +1310,7 @@ function downloadICS(){
   var billDls=[]; try{ billDls=loadBills().filter(function(b){ return b.deadline; }); }catch(e){}
   if(!keys.length && !billDls.length){
     box.className="result warn show";
-    box.innerHTML="<b>No deadline found.</b> Deadlines come from Step 3 (appeal), Step 5 (Good Faith Estimate dispute), Step 6 (external review), or any deadline you saved in the My Bills tracker. Add or calculate one, then download the reminder.";
+    box.innerHTML="<b>No deadline found.</b> Deadlines come from Step 3 (appeal), the Good Faith Estimate checker, Step 6 (external review), or any deadline you saved in the My Bills tracker. Add or calculate one, then download the reminder.";
     return;
   }
   function dstr(iso, addDays){ var d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+(addDays||0)); return toISODate(d).replace(/-/g,""); }
@@ -1344,7 +1351,7 @@ function medSwapIn(root){
   var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:function(n){ if(!n.nodeValue||n.nodeValue.indexOf("EOB")===-1) return NodeFilter.FILTER_REJECT; var p=n.parentNode; if(!p||/SCRIPT|STYLE/.test(p.tagName)) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }});
   var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(function(n){ medOriginals.push({n:n,v:n.nodeValue}); n.nodeValue=n.nodeValue.replace(/\bEOB\b/g,"Medicare Summary Notice"); });
-  if(root.querySelectorAll){ root.querySelectorAll("textarea").forEach(function(t){ if(t.value&&t.value.indexOf("EOB")>=0){ medOriginals.push({t:t,v:t.value}); t.value=t.value.replace(/\bEOB\b/g,"Medicare Summary Notice"); } }); }
+  if(root.querySelectorAll){ root.querySelectorAll("textarea").forEach(function(t){ if(t.value&&t.value.indexOf("EOB")>=0){ medOriginals.push({t:t,v:t.value}); t.value=t.value.replace(/\bEOB\b/g,"Medicare Summary Notice"); } }); root.querySelectorAll("input[placeholder]").forEach(function(el){ if(el.placeholder&&el.placeholder.indexOf("EOB")>=0){ medOriginals.push({p:el,v:el.placeholder}); el.placeholder=el.placeholder.replace(/\bEOB\b/g,"Medicare Summary Notice"); } }); }
 }
 function medApply(){
   if(MED_ON) return; MED_ON=true;
@@ -1352,7 +1359,7 @@ function medApply(){
   var b=document.getElementById("med-toggle"); if(b) b.textContent="Medicare mode is on: tap to switch back to EOB wording";
 }
 function medRemove(){
-  medOriginals.forEach(function(o){ if(o.n) o.n.nodeValue=o.v; if(o.t) o.t.value=o.v; });
+  medOriginals.forEach(function(o){ if(o.n) o.n.nodeValue=o.v; if(o.t) o.t.value=o.v; if(o.p) o.p.placeholder=o.v; });
   medOriginals=[]; MED_ON=false;
   var b=document.getElementById("med-toggle"); if(b) b.textContent="These are Medicare bills: switch the wording to Medicare";
 }

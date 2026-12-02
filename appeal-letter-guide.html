@@ -69,7 +69,12 @@ strong{color:var(--ink)}
 .mrow .rm{background:#fff;color:#8a2b1d;border:1.5px solid #dfa294;box-shadow:none;padding:10px 12px;min-height:44px}
 @media(max-width:760px){.mrow{grid-template-columns:1fr 1fr}}
 </style>
-<script data-goatcounter="https://dueeasy.goatcounter.com/count" async src="count.js"></script>
+<script>
+window.__nocount=false;
+try{ window.__nocount=localStorage.getItem("dueeasy-nocount")==="1"; }catch(e){}
+if(window.__nocount){ window.goatcounter={count:function(){}}; }
+else { var _gc=document.createElement("script"); _gc.async=true; _gc.src="count.js"; _gc.setAttribute("data-goatcounter","https://dueeasy.goatcounter.com/count"); document.head.appendChild(_gc); }
+</script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long do I have to appeal a denied health insurance claim?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the plan: 180 days for most private, employer, and Marketplace plans, 60 days for Medicare Advantage, 120 days for Original Medicare, and 60 days for Medicaid, which also allows a state fair hearing request. Your denial letter states your exact deadline."}}, {"@type": "Question", "name": "What should I send with an appeal?", "acceptedAnswer": {"@type": "Answer", "text": "A copy of the denial letter, a letter from the treating doctor explaining why the care was needed, office notes and test results supporting the service, and the plan section that covers the care if you have it."}}]}
 </script>
@@ -198,7 +203,7 @@ strong{color:var(--ink)}
 <script>
 var PACKET_DEADLINES={};
 function val(id){return document.getElementById(id).value.trim();}
-function countEvent(n){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,event:true});}}catch(e){}}
+function countEvent(n){try{if(window.__nocount)return;if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,event:true});}}catch(e){}}
 function fmtDate(iso){ if(!iso) return ""; var d=new Date(iso+"T12:00:00"); return d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}); }
 function money(n){ return "$"+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function toISODate(d){ var m=("0"+(d.getMonth()+1)).slice(-2); var day=("0"+d.getDate()).slice(-2); return d.getFullYear()+"-"+m+"-"+day; }
