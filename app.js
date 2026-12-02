@@ -121,7 +121,7 @@ function renderPathControls(k){
   var h="<b>Your progress</b> (saved on this device):<br>";
   steps.forEach(function(s,i){ var dn=p.done.indexOf(i)>=0; h+="<button type='button' class='ghost' onclick='pathToggle(\""+k+"\","+i+")'>"+(dn?"&#9746;":"&#9744;")+" Step "+(i+1)+" done</button> "; });
   var next=-1; for(var i=0;i<steps.length;i++){ if(p.done.indexOf(i)<0){ next=i; break; } }
-  if(next>=0){ h+="<br><a href='"+steps[next]+"'>Continue: go to step "+(next+1)+"</a>"; }
+  if(next>=0){ h+="<br><a class='nextstep' href='"+steps[next]+"'>Continue: go to step "+(next+1)+"</a>"; }
   else { h+="<br><b>Path complete.</b> <a href='#packet'>Open your action packet</a> to print everything together."; }
   d.innerHTML=h;
   var dnList=(getPath()||{done:[]}).done||[];
@@ -213,7 +213,7 @@ function runErrorScan(){
   }
   var lis=hit.map(function(it){ return "<li><b>"+it[1]+".</b> "+it[2]+"</li>"; }).join("");
   box.className="result warn show";
-  box.innerHTML="<b>Do not pay this bill yet. The scan flagged "+hit.length+" of 8 possible problems.</b><div class='scorebar'><i style='width:"+(hit.length/8*100)+"%;background:#d99a26'></i></div>Your moves, in order:<ul>"+lis+"</ul>Then use the dispute summary below on your call or in your letter. Ask billing to put a hold on collections while the bill is under dispute, and write down the name of everyone you talk to. One distinction: some holds are your legal right and some are only requests. If you submitted a complete financial assistance application to a nonprofit hospital, it must suspend extraordinary collection actions while it decides. If you have initiated a federal Good Faith Estimate dispute, the provider cannot collect the disputed amount or charge late fees on it while the dispute is open. A No Surprises Act dispute between your plan and a provider carries no automatic collections hold for you; your protection there is the in network cost sharing cap, so ask billing for a hold in writing anyway. For a billing error dispute a hold is a request, so get the answer in writing.";
+  box.innerHTML="<div class='flagcount'><strong>"+hit.length+"</strong><span><b>possible problems flagged</b><br>of 8 checks. Do not pay this bill yet.</span></div><div class='scorebar'><i style='width:"+(hit.length/8*100)+"%;background:#d99a26'></i></div>Your moves, in order:<ul>"+lis+"</ul>Then use the dispute summary below on your call or in your letter. Ask billing to put a hold on collections while the bill is under dispute, and write down the name of everyone you talk to. One distinction: some holds are your legal right and some are only requests. If you submitted a complete financial assistance application to a nonprofit hospital, it must suspend extraordinary collection actions while it decides. If you have initiated a federal Good Faith Estimate dispute, the provider cannot collect the disputed amount or charge late fees on it while the dispute is open. A No Surprises Act dispute between your plan and a provider carries no automatic collections hold for you; your protection there is the in network cost sharing cap, so ask billing for a hold in writing anyway. For a billing error dispute a hold is a request, so get the answer in writing.";
   var lines=["MEDICAL BILL DISPUTE SUMMARY","","I am disputing the following on my bill. Please place a hold on collections while this dispute is reviewed:",""];
   hit.forEach(function(it,i){ lines.push((i+1)+". "+it[1]+"."); });
   lines.push("","Please send me a corrected, fully itemized bill, and confirm this dispute and the collections hold in writing.","Name: ______________________   Account: ______________________   Date: ____________");
@@ -504,7 +504,7 @@ function renderBills(){
   var activeId=null, activeKind=null;
   var ae=document.activeElement;
   if(ae&&list.contains(ae)){ var card=ae.closest("[data-bill-id]"); if(card){ activeId=card.getAttribute("data-bill-id"); activeKind=(ae.tagName==="SELECT")?"select":"button"; } }
-  if(!b.length){ list.innerHTML='<p class="small">No bills saved yet. Add the first one above.</p>'; sum.style.display="none"; return; }
+  if(!b.length){ list.innerHTML='<div class="emptybox"><b>No bills saved yet</b><br><span class="small">Bills you add will show up here with their deadlines. Add the first one above.</span></div>'; sum.style.display="none"; return; }
   var open=0, openCount=0;
   var html="";
   b.forEach(function(x){
@@ -512,8 +512,8 @@ function renderBills(){
     if(!done){ open+=Number(x.amount||0); openCount++; }
     var opts=BILL_STATUSES.map(function(st){ return '<option'+(st===x.status?' selected':'')+'>'+st+'</option>'; }).join("");
     html+='<div class="card" data-bill-id="'+x.id+'" style="box-shadow:none;margin:10px 0;padding:14px 16px">'
-      +'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+x.provider+'</b><span>'+money(x.amount)+'</span></div>'
-      +(x.deadline?'<div class="small">Deadline to watch: <b>'+fmtDate(x.deadline)+'</b></div>':'')
+      +'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><b style="font-size:17px">'+x.provider+'</b><span style="font-size:20px;font-weight:800">'+money(x.amount)+'</span></div>'
+      +(x.deadline?'<div class="small" style="margin-top:4px">Deadline to watch: <span style="background:#fff6e6;color:#5e3d05;padding:2px 8px;border-radius:6px;font-weight:700">'+fmtDate(x.deadline)+'</span></div>':'')
       +(x.note?'<div class="small">'+x.note+'</div>':'')
       +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><label class="sr-only" for="bill-status-'+x.id+'">Status for '+x.provider+'</label><select id="bill-status-'+x.id+'" onchange="setBillStatus('+x.id+', this.value)">'+opts+'</select>'
       +'<button type="button" class="ghost" aria-label="Remove '+x.provider+', '+money(x.amount)+'" onclick="deleteBill('+x.id+')">Remove</button></div></div>';
@@ -531,14 +531,14 @@ if(document.getElementById('bills-list')){ renderBills(); }
 prefillIdentity();
 function saveLocal(){
   var data={}; FIELDS.forEach(function(id){ data[id]=val(id); });
-  try{ localStorage.setItem("byp-appeal",JSON.stringify(data)); alert("Saved in this browser, on this device only."); }catch(e){ alert("Saving is not available in this browser."); }
+  try{ localStorage.setItem("byp-appeal",JSON.stringify(data)); announce("Saved in this browser, on this device only."); }catch(e){ announce("Saving is not available in this browser."); }
 }
 function clearLocal(){
   try{ localStorage.removeItem("byp-appeal"); localStorage.removeItem("dueeasyIdentity"); }catch(e){}
   FIELDS.forEach(function(id){ document.getElementById(id).value=""; });
   document.getElementById("letter").textContent="Your letter will appear here.";
   document.getElementById("checklist").textContent="Your checklist will appear here after you build your packet.";
-  alert("Erased.");
+  announce("Erased.");
 }
 function loadSample(){
   SAMPLE_DEMO=true;
@@ -568,8 +568,8 @@ function addMatchRow(data){
   var rn=(window.__mrowSeq=(window.__mrowSeq||0)+1);
   row.setAttribute("role","group"); row.setAttribute("aria-label","Bill line "+rn);
   row.innerHTML=
-    "<div><label for='match-"+rn+"-code'>Code</label><input id='match-"+rn+"-code' class='m-code' inputmode='numeric' placeholder='70551' value='"+(data.code||"")+"'></div>"+
-    "<div><label for='match-"+rn+"-desc'>What the line says</label><input id='match-"+rn+"-desc' class='m-desc' placeholder='MRI brain' value='"+(data.desc||"")+"'></div>"+
+    "<div><label for='match-"+rn+"-code'>Code</label><input id='match-"+rn+"-code' class='m-code' inputmode='numeric' enterkeyhint='next' placeholder='70551' value='"+(data.code||"")+"'></div>"+
+    "<div><label for='match-"+rn+"-desc'>What the line says</label><input id='match-"+rn+"-desc' class='m-desc' enterkeyhint='next' placeholder='MRI brain' value='"+(data.desc||"")+"'></div>"+
     "<div><label for='match-"+rn+"-date'>Date</label><input id='match-"+rn+"-date' class='m-date' type='date' value='"+(data.date||"")+"'></div>"+
     "<div><label for='match-"+rn+"-billed'>Billed ($)</label><input id='match-"+rn+"-billed' class='m-billed' type='number' inputmode='decimal' min='0' step='0.01' value='"+(data.billed||"")+"'></div>"+
     "<div><label for='match-"+rn+"-eob'>EOB: you owe ($)</label><input id='match-"+rn+"-eob' class='m-eob' type='number' inputmode='decimal' min='0' step='0.01' value='"+(data.eob||"")+"'></div>"+
@@ -658,7 +658,7 @@ function addGFERow(){
   var d=document.createElement("div");
   d.className="grid gx-row";
   d.setAttribute("role","group"); d.setAttribute("aria-label","Provider "+n);
-  d.innerHTML="<div><label for='gx-"+seq+"-provider'>Provider "+n+"</label><input id='gx-"+seq+"-provider' class='gx-provider' placeholder='Example: Anesthesia group'></div><div><label for='gx-"+seq+"-est'>Their estimate ($)</label><input id='gx-"+seq+"-est' class='gx-est' type='number' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+seq+"-bill'>Their final bill ($)</label><input id='gx-"+seq+"-bill' class='gx-bill' type='number' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+seq+"-date'>Date of their first bill</label><input id='gx-"+seq+"-date' class='gx-date' type='date'></div>";
+  d.innerHTML="<div><label for='gx-"+seq+"-provider'>Provider "+n+"</label><input id='gx-"+seq+"-provider' class='gx-provider' enterkeyhint='next' placeholder='Example: Anesthesia group'></div><div><label for='gx-"+seq+"-est'>Their estimate ($)</label><input id='gx-"+seq+"-est' class='gx-est' type='number' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+seq+"-bill'>Their final bill ($)</label><input id='gx-"+seq+"-bill' class='gx-bill' type='number' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+seq+"-date'>Date of their first bill</label><input id='gx-"+seq+"-date' class='gx-date' type='date'></div>";
   d.innerHTML+="<div><label>&nbsp;</label><button type='button' class='ghost' aria-label='Remove provider "+n+" bill' onclick='this.parentNode.parentNode.remove()'>Remove this bill</button></div>";
   wrap.appendChild(d);
 }
@@ -699,7 +699,7 @@ function runGFE(){
   outEl.value=letters.join(String.fromCharCode(10)+String.fromCharCode(10)+"----- NEXT PROVIDER -----"+String.fromCharCode(10)+String.fromCharCode(10));
   box.className="result good show";
   winners.forEach(function(r){ if(!r.date){ lines.push("<b>No deadline calculated for "+r.prov+":</b> no first bill date was entered. The 120 day clock runs from that bill's date, so enter it above and run the check again to get the deadline."); } });
-  box.innerHTML=lines.join("<br>")+"<br><br>Next steps: 1. Call the billing office and ask them to honor the estimate or explain the gap in writing. 2. If they will not fix it, file the federal patient provider dispute through HHS: <a href='https://www.cms.gov/nosurprises/consumers' target='_blank' rel='noopener'><b>Go to the HHS dispute page</b></a>. Filing opens a case with HHS, not with the provider. On that page, choose the dispute option for uninsured or self pay patients. Prefer the phone? The No Surprises Help Desk, 1-800-985-3059, can open it with you. Mailing the letter below does not file anything and does not stop the clock. 3. One letter per clearing provider is built below, each with its own date and deadline, ready to copy. Keep the Good Faith Estimate, the itemized bill, and the first bill date together. Filing costs a $25 federal fee. CMS calls it non refundable, but if the decision lowers your bill, the $25 comes off what you owe, so you get it back as a credit. Collections and late fees on the disputed amount must pause while the dispute is open. The rules: Good Faith Estimates at 45 CFR 149.610, the dispute process at 45 CFR 149.620.";
+  box.innerHTML=lines.join("<br>")+"<br><br>Next steps: 1. Call the billing office and ask them to honor the estimate or explain the gap in writing. 2. If they will not fix it, file the federal patient provider dispute through HHS: <a class='nextstep' href='https://www.cms.gov/nosurprises/consumers' target='_blank' rel='noopener'>Go to the HHS dispute page<span class='sr-only'> (opens in a new tab)</span></a>. Filing opens a case with HHS, not with the provider. On that page, choose the dispute option for uninsured or self pay patients. Prefer the phone? The No Surprises Help Desk, 1-800-985-3059, can open it with you. Mailing the letter below does not file anything and does not stop the clock. 3. One letter per clearing provider is built below, each with its own date and deadline, ready to copy. Keep the Good Faith Estimate, the itemized bill, and the first bill date together. Filing costs a $25 federal fee. CMS calls it non refundable, but if the decision lowers your bill, the $25 comes off what you owe, so you get it back as a credit. Collections and late fees on the disputed amount must pause while the dispute is open. The rules: Good Faith Estimates at 45 CFR 149.610, the dispute process at 45 CFR 149.620.";
 }
 
 function packetPart(title, text){
@@ -838,7 +838,7 @@ var medObserver=new MutationObserver(function(muts){
 });
 medObserver.observe(document.body,{childList:true,subtree:true});
 try{ if(localStorage.getItem("dueeasyMedMode")==="1"){ medApply(); var mb=document.getElementById("med-toggle"); if(mb) mb.setAttribute("aria-pressed","true"); } }catch(e){}
-try{ if(localStorage.getItem("dueeasy-nocount")==="1"){ var cb=document.getElementById("count-toggle"); if(cb){ cb.setAttribute("aria-pressed","true"); cb.textContent="Counting off from your next page load. Tap to turn it back on"; } } }catch(e){}
+try{ if(localStorage.getItem("dueeasy-nocount")==="1"){ var cb=document.getElementById("count-toggle"); if(cb){ cb.setAttribute("aria-pressed","true"); cb.textContent="Counting is off. Tap to turn it back on"; } } }catch(e){}
 try{ if(localStorage.getItem("dueeasy-nocount")==="1"){ var _ct=document.getElementById("count-toggle"); if(_ct) _ct.textContent="Counting is off. Tap to turn it back on"; } }catch(e){}
 renderResume();
 
@@ -848,7 +848,11 @@ function announceResult(boxId){
   if(t) announce(t.slice(0,140));
 }
 var runQuickCheckCore=runQuickCheck;
-runQuickCheck=function(){ runQuickCheckCore(); announceResult("q-result"); };
+runQuickCheck=function(){ runQuickCheckCore(); var b=document.getElementById("q-result"); if(b&&!b.querySelector(".nextstep")){ if(b.textContent.indexOf("more than your EOB says you owe")>=0) b.innerHTML+="<br><a class='nextstep' href='#matcher'>Match the lines behind the gap</a>"; else if(b.textContent.indexOf("The amounts line up")>=0) b.innerHTML+="<br><a class='nextstep' href='#assistance'>Check whether some can be written off</a>"; } announceResult("q-result"); };
+var runMatcherCore=runMatcher;
+runMatcher=function(){ runMatcherCore(); var s=document.getElementById("match-script"); var b=document.getElementById("match-result"); if(b&&s&&s.textContent.trim()&&!b.querySelector(".nextstep")) b.innerHTML+="<br><a class='nextstep' href='#match-script'>Read the call script</a>"; announceResult("match-result"); };
+var showPathCore=showPath;
+showPath=function(k){ showPathCore(k); var b=document.getElementById("path-result"); if(b){ var a=b.querySelector("a"); if(a) a.classList.add("nextstep"); } };
 var runErrorScanCore=runErrorScan;
 runErrorScan=function(){ runErrorScanCore(); announceResult("scan-result"); };
 var runAssistanceCore=runAssistance;

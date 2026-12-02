@@ -27,8 +27,8 @@
 <style>
   :root{
     --teal:#0e7c7b;--teal-dark:#0a5e5d;--teal-deep:#063f3e;--ink:#12212b;--muted:#5c6f7d;
-    --line:#e2eaee;--bg:#f2f6f7;--card:#ffffff;
-    --warn:#8a5200;--warnbg:#fff6e6;--warnline:#eccd8f;
+    --line:#e2eaee;--action:#ffd166;--action-ink:#3d2b00;--mint:#7ef0d4;--font-ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-display:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--bg:#f2f6f7;--card:#ffffff;
+    --warn:#8a5200;--warnbg:#fff6e6;--warnline:#b57e14;
     --good:#116138;--goodbg:#e8f6ee;--goodline:#a9d8bc;
     --infobg:#eef6f9;--infoline:#c3dde6;--infotx:#14424e;
     --radius:20px;--shadow:0 1px 2px rgba(10,40,40,.06);
@@ -36,7 +36,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  body{margin:0;font-family:var(--font-ui);
     background:
       radial-gradient(900px 480px at 85% -80px, rgba(14,124,123,.08), transparent 60%),
       var(--bg);
@@ -105,7 +105,7 @@
   .check input{width:21px;height:21px;margin-top:1px;flex:none;accent-color:var(--teal);box-shadow:none}
   
   /* ---------- buttons ---------- */
-  button{background:linear-gradient(180deg,#11998f,var(--teal-dark));color:#fff;border:0;border-radius:13px;
+  button{background:linear-gradient(180deg,#0b6e6d,var(--teal-dark));color:#fff;border:0;border-radius:13px;
     padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;min-height:50px;font-family:inherit;
     box-shadow:0 10px 22px -10px rgba(10,94,93,.55),inset 0 1px 0 rgba(255,255,255,.25);
     transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
@@ -225,6 +225,60 @@
   }
   @media print{section.cv{content-visibility:visible}}
 
+
+/* v5.2 design pass */
+h1,h2,.wordmark{font-family:var(--font-display)}
+.chapter{display:flex;align-items:center;gap:12px;margin:38px 0 4px;color:var(--teal-deep)}
+.chapter b{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.chapter span{font-size:14px;color:var(--muted)}
+.chapter::after{content:"";flex:1;height:1px;background:#c8dcd8}
+section.stepsec{box-shadow:inset 5px 0 0 var(--teal),var(--shadow)}
+.herobtn.action,.stickynav a.hot{background:var(--action);color:var(--action-ink);border-color:var(--action)}
+.herostats{gap:0;margin-top:18px}
+.hstat{background:transparent;border:0;border-left:1px solid rgba(255,255,255,.28);border-radius:0;padding:2px 14px;box-shadow:none}
+.hstat:first-child{border-left:0;padding-left:0}
+.hstat b,.hstat span{display:inline;font-size:14px}
+.hstat span{margin-left:5px}
+.samplelink{background:transparent;color:#eafffa;box-shadow:none;border:0;padding:8px 0;min-height:44px;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer}
+#start .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#start .btnrow button{background:#fff;color:var(--teal-dark);border:1.5px solid #679e98;box-shadow:none;text-align:left;justify-content:flex-start}
+#start .btnrow button:hover{background:#f0f8f7;filter:none;transform:none;box-shadow:none}
+#start .btnrow button[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+@media(max-width:640px){#start .btnrow{grid-template-columns:1fr}}
+.nextstep{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;padding:11px 18px;border-radius:11px;background:var(--teal-dark);color:#fff !important;font-weight:800;text-decoration:none}
+.result{border:1.5px solid transparent;border-left:5px solid transparent;padding:18px 20px}
+.result>:is(b,strong):first-child{font-size:19px;line-height:1.35}
+.flagcount{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.flagcount strong{font-size:42px;line-height:1;color:#8a5200}
+.flagcount span{line-height:1.35}
+button.danger{background:#fff;color:#8a2b1d;border:1.5px solid #dfa294;box-shadow:none}
+button.danger:hover{background:#fdf1ef;filter:none;transform:none;box-shadow:none}
+.callout{background:#fff8df;border:1.5px solid #eccd8f;border-radius:14px;padding:16px 18px;margin-top:16px}
+#packet{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+#packet h2,#packet h3{color:#fff}
+#packet .sub,#packet .small{color:#cfe8e4}
+#packet .ghost{color:#fff;border-color:rgba(255,255,255,.65);background:transparent}
+#packet .result{color:var(--infotx)}
+#packet .backpath a{color:var(--mint)}
+#packet button.action{background:var(--action);color:var(--action-ink);border-color:var(--action)}
+#tools h2,#allsteps h2{font-size:22px}
+#tools .step,#allsteps .step{box-shadow:none}
+#quickcheck{border:2px solid var(--teal)}
+#quickcheck h2{font-size:28px}
+.horrorcard{background:#fff;border:1.5px solid var(--line);color:var(--ink);padding:20px}
+.horrorcard .bignum{font-size:46px;margin-bottom:8px}
+.horrorcard .lesson{display:block;background:#f4faf9;border-left:4px solid var(--teal);padding:10px 12px;margin-top:10px}
+.horrorcard .src{color:var(--muted)}
+#horror{box-shadow:inset 0 5px 0 #d99a26,var(--shadow)}
+#horror .herobtn{background:var(--action);color:var(--action-ink);border-color:var(--action);box-shadow:0 10px 22px -12px rgba(90,60,0,.55)}
+@media(max-width:640px){.horrorcard .bignum{font-size:38px}}
+a.btnlink{display:inline-flex;align-items:center;min-height:48px;padding:11px 18px;border-radius:11px;background:linear-gradient(180deg,#0b6e6d,var(--teal-dark));color:#fff;font-weight:700;text-decoration:none}
+a.btnlink-ghost{display:inline-flex;align-items:center;min-height:48px;padding:11px 18px;border-radius:11px;background:#fff;color:var(--teal-dark);border:1.5px solid #679e98;font-weight:700;text-decoration:none}
+.endmatter{padding:22px;box-shadow:none}
+.endmatter h2{font-size:21px}
+.emptybox{border:1.5px dashed #9fc6c1;border-radius:14px;padding:18px;background:#f7fbfa}
+.emptybox b{font-size:16px;color:var(--teal-deep)}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e97}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"DueEasy","url":"https://dueeasy.com/","applicationCategory":"HealthApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser based tools to check a medical bill before paying it: insurance appeal letters with plan specific deadlines, hospital financial assistance screening against the 2026 federal poverty guidelines, bill versus EOB matching, Good Faith Estimate dispute checks, external review deadlines, and a bill tracker. No account; all processing happens on the visitor device."}
@@ -233,7 +287,7 @@
 <body>
 <a class="skip" href="#start">Skip to the tools</a>
 <div class="stickynav no-print" role="navigation" aria-label="Shortcuts"><div class="inner">
-  <a class="hot" href="#errorscan">Bill Error Scan</a>
+  <a class="hot" href="#errorscan">Scan my bill</a>
   <a href="#quickcheck">60 Second Check</a>
   <a href="#assistance">Get It Written Off</a>
   <a href="#bills">My Bills</a>
@@ -253,36 +307,26 @@
       <span class="badge"><span class="badge-extra">Free tool. </span>What you type never leaves your device.</span>
     </div>
     <h1>Check that medical bill <span class="hl">before you pay it.</span></h1>
-    <p>Denied, overcharged, billed by a doctor you never chose, or just staring at a bill you cannot pay. Before you pay it or give up, run the checks below. Everything runs on your device. Nothing you type is sent anywhere.</p>
-    <div class="herostats">
-      <div class="hstat"><b>9 tools</b><span>error scan to endgame, in order</span></div>
-      <div class="hstat"><b>No account</b><span>no signup, no upload, ever</span></div>
-      <div class="hstat"><b>$0 to run</b><span>free, in your browser</span></div>
-    </div>
+    <p>Denied, overcharged, or staring at a bill you cannot pay? Run the free checks before you pay. Everything stays on your device.</p>
     <div class="herocta">
-      <a href="#errorscan" class="herobtn">Scan my bill for errors, free</a>
+      <a href="#errorscan" class="herobtn action">Scan my bill for errors, free</a>
       <a href="#gfe" class="herobtn ghosty">No insurance? Bill over your estimate?</a>
-      <button type="button" class="herobtn ghosty" onclick="loadSample()">Watch a sample bill get checked</button>
       <a class="herolink" href="#quickcheck">or run the 60 second check on your own bill</a>
-      <span class="heronote">The sample is Jordan Smith, a denied MRI claim. One tap runs the whole appeal flow, nothing to type.</span>
-
-    <p class="small" style="margin:16px 0 0;max-width:640px">One anonymous counter counts page views and feature clicks only. It never receives anything you type. <button type="button" class="ghost" id="count-toggle" aria-pressed="false" onclick="toggleCount()">Do not count me</button></p>
     </div>
-    <nav aria-label="Sections">
-      <a href="#errorscan">Error scan</a>
-      <a href="#horror">Horror stories</a>
-      <a href="#quickcheck">Quick check</a>
-      <a href="#tools">Find your tool</a>
-      <a href="#allsteps">How it works</a>
-      <a href="#guides">Guides</a>
-      <a href="#bills">My bills</a>
-      <a href="#packet">Action packet</a>
-    </nav>
+    <button type="button" class="samplelink" onclick="loadSample()">See a sample bill checked first</button>
+    <span class="heronote">The sample is Jordan Smith, a denied MRI claim. One tap runs the whole appeal flow, nothing to type.</span>
+    <div class="herostats">
+      <div class="hstat"><b>$0</b><span>to run</span></div>
+      <div class="hstat"><b>No account</b><span>or upload</span></div>
+      <div class="hstat"><b>Private</b><span>stays on your device</span></div>
+    </div>
+    <p class="small" style="margin:16px 0 0;max-width:640px">One anonymous counter counts page views and feature clicks only. It never receives anything you type. <button type="button" class="ghost" id="count-toggle" onclick="toggleCount()" aria-pressed="false" style="min-height:44px;padding:6px 14px">Do not count me</button></p>
   </div>
 </header>
 
 <main class="wrap">
 
+      <div class="chapter" aria-hidden="true"><b>Start</b><span>pick your situation, scan for errors</span></div>
   <section id="start" tabindex="-1">
     <h2>Start here: what are you dealing with?</h2>
     <p class="sub">Pick your situation. You get one short path, in order, instead of nine tools at once. Everything else stays on the page below for when you want it.</p>
@@ -305,7 +349,7 @@
   <section id="errorscan">
     <h2>Bill Error Scan: is this bill even right?</h2>
     <p class="sub">Grab the itemized bill (the long one with line items, not the summary) and check anything you see. No itemized bill yet? Use step zero right below. This scan runs on your device. Nothing is uploaded.</p>
-    <div class="result info show"><b>Step zero: only have the summary bill?</b> Most people do, and the scan needs the itemized bill to work well. <button type="button" onclick="showPath('summary');document.getElementById('start').scrollIntoView({behavior:'smooth'})">Get the itemized bill request letter</button></div>
+    <div class="callout"><b>Step zero: only have the summary bill?</b> Most people do, and the scan needs the itemized bill to work well. <button type="button" onclick="showPath('summary');document.getElementById('start').scrollIntoView({behavior:'smooth'})">Get the itemized bill request letter</button></div>
     <p class="small">New to this: an EOB is the statement your insurer sends after a claim, by mail or in their app, listing what they paid and what they say you owe. On Medicare the same document is called a Medicare Summary Notice.</p>
     <label class="check"><input type="checkbox" id="e-dup"> The same service, test, or item appears more than once</label>
     <label class="check"><input type="checkbox" id="e-never"> There is a service, test, or supply on the bill that I never received</label>
@@ -352,6 +396,7 @@
     <p class="small" style="margin-top:14px">This tool gives general information and document help. It is not legal advice and not medical advice. Your denial letter and your plan documents control your exact rights and deadlines.</p>
   </section>
 
+      <div class="chapter" aria-hidden="true"><b>Check</b><span>does the math on your bill hold up</span></div>
   <section class="cv" id="quickcheck">
     <h2>The 60 second check</h2>
     <p class="sub">Before any long form, answer this with two numbers. The amount the bill says you owe, and the amount your Explanation of Benefits (EOB) says you owe. If those two numbers do not match, the gap is the first thing to fight, and you should not pay it yet. New to this: an EOB is the statement your insurer sends after a claim, by mail or in their app, listing what they paid and what they say you owe. On Medicare the same document is called a Medicare Summary Notice, and it works here too.</p>
@@ -376,7 +421,7 @@
     </div>
   </section>
 
-  <section class="cv" id="triage">
+  <section class="stepsec cv" id="triage">
     <h2>Step 1: Do you owe this bill at all?</h2>
     <p class="small backpath"><a href="#start">Back to my path</a></p>
     <p class="sub">Check anything that sounds like your situation.</p>
@@ -389,6 +434,7 @@
     <div id="triage-result" class="result info"></div>
   </section>
 
+      <div class="chapter" aria-hidden="true"><b>Fix</b><span>the working tools, in order</span></div>
   <section class="stepsec cv" id="assistance">
     <h2>Step 2: Could the hospital write some of this off?</h2>
     <p class="sub">Nonprofit hospitals must have a financial assistance policy, and this check is built for nonprofit hospital bills. For profit hospitals and separate doctor groups are not required to have one, but many still give discounts if you ask, so the ask is worth making either way. Many patients who qualify never apply. This check uses the 2026 federal poverty guidelines for the 48 contiguous states and DC. Each hospital sets its own income limits, often between 200 and 300 percent of the poverty level, so treat this as a strong signal, not a guarantee.</p>
@@ -417,9 +463,9 @@
     <h3 style="margin:22px 0 6px">Then draft the request, in writing</h3>
     <p class="sub">Hospitals take written applications seriously. Fill this in after the check above and print or copy the letter.</p>
     <div class="grid">
-      <div><label for="a-name">Your full name</label><input id="a-name" autocomplete="name" placeholder="Jordan Smith"></div>
-      <div><label for="a-hospital">Hospital name</label><input id="a-hospital" placeholder="Example: St. Augustine General"></div>
-      <div><label for="a-account">Account or statement number (if you have it)</label><input id="a-account" placeholder="From the bill"></div>
+      <div><label for="a-name">Your full name</label><input id="a-name" autocomplete="name" placeholder="Jordan Smith" enterkeyhint="next"></div>
+      <div><label for="a-hospital">Hospital name</label><input id="a-hospital" placeholder="Example: St. Augustine General" enterkeyhint="next"></div>
+      <div><label for="a-account">Account or statement number (if you have it)</label><input id="a-account" placeholder="From the bill" enterkeyhint="next"></div>
       <div><label for="a-amount">Bill amount ($)</label><input id="a-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945" enterkeyhint="next"></div>
     </div>
     <div class="btnrow"><button type="button" onclick="buildAssistLetter()">Draft my assistance request</button> <button type="button" class="secondary" onclick="copyPre('assist-out')">Copy letter</button></div>
@@ -432,11 +478,11 @@
     <p class="sub">Copy the facts from your denial letter. For most private and Marketplace plans you have 180 days from the denial notice to file an internal appeal. Medicare and Medicaid use shorter windows, and the deadline calculator below adjusts for your plan type. Your letter is still the source that counts, so enter the deadline your letter gives you if it lists one.</p>
     <div class="btnrow" style="margin:0 0 8px"><button type="button" class="secondary" onclick="loadSample()">Load the sample case (Jordan Smith)</button></div>
     <div class="grid">
-      <div><label for="f-name">Your full name</label><input id="f-name" autocomplete="name" placeholder="Jordan Smith"></div>
-      <div><label for="f-insurer">Insurance company</label><input id="f-insurer" placeholder="Example: Blue Cross"></div>
-      <div><label for="f-claim">Claim number or denial reference</label><input id="f-claim" placeholder="From the denial letter"></div>
-      <div><label for="f-provider">Doctor or facility</label><input id="f-provider" placeholder="Who provided or ordered the care"></div>
-      <div><label for="f-service">Service or treatment denied</label><input id="f-service" placeholder="Example: MRI of the lower back"></div>
+      <div><label for="f-name">Your full name</label><input id="f-name" autocomplete="name" placeholder="Jordan Smith" enterkeyhint="next"></div>
+      <div><label for="f-insurer">Insurance company</label><input id="f-insurer" placeholder="Example: Blue Cross" enterkeyhint="next"></div>
+      <div><label for="f-claim">Claim number or denial reference</label><input id="f-claim" placeholder="From the denial letter" enterkeyhint="next"></div>
+      <div><label for="f-provider">Doctor or facility</label><input id="f-provider" placeholder="Who provided or ordered the care" enterkeyhint="next"></div>
+      <div><label for="f-service">Service or treatment denied</label><input id="f-service" placeholder="Example: MRI of the lower back" enterkeyhint="next"></div>
       <div><label for="f-dos">Date of service, or date care was requested</label><input id="f-dos" type="date" enterkeyhint="next"></div>
       <div><label for="f-denial-date">Date on the denial letter</label><input id="f-denial-date" type="date" onchange="calcDeadline()" enterkeyhint="next"></div>
       <div>
@@ -466,7 +512,7 @@
     </div>
     <details class="optdetails"><summary>Details that sharpen the letter (optional)</summary>
     <div class="grid" style="margin-top:10px">
-      <div><label for="f-member">Member ID (optional)</label><input id="f-member" placeholder="From your insurance card"></div>
+      <div><label for="f-member">Member ID (optional)</label><input id="f-member" placeholder="From your insurance card" enterkeyhint="next"></div>
     </div>
     <label for="f-facts">Anything specific that supports your case, in your own words (optional)</label>
     <textarea id="f-facts" placeholder="Example: I already tried 8 weeks of physical therapy and my symptoms got worse. My doctor documented this on March 3."></textarea>
@@ -477,7 +523,7 @@
     <div class="btnrow">
       <button type="button" onclick="buildLetter()">Build my appeal packet</button>
       <button type="button" class="secondary" onclick="saveLocal()">Save on this device</button>
-      <button type="button" class="secondary" onclick="clearLocal()">Erase everything</button>
+      <button type="button" class="danger" onclick="clearLocal()">Erase everything</button>
     </div>
     <h3>Your appeal letter</h3>
     <pre id="letter" tabindex="0">Your letter will appear here.</pre>
@@ -509,13 +555,13 @@
   </section>
 
   <section class="stepsec cv" id="gfe">
-    <h2>Bill higher than your estimate? (Good Faith Estimate check)</h2>
+    <h2>Step 5: Bill higher than your estimate? (Good Faith Estimate check)</h2>
     <p class="small backpath"><a href="#start">Back to my path</a></p>
     <p class="sub">For patients with no insurance, or who chose to pay for themselves. If your final bill from a provider is at least $400 more than that provider's written Good Faith Estimate, federal rules generally let you dispute the bill through the patient provider dispute process, within 120 days of the first bill. Keep both documents, they are the whole case. The $400 test applies per provider, against that provider's own estimate. If your care came on separate facility, surgeon, and anesthesia bills, use Add Another Provider Bill below and enter each one with its own estimate, bill, and first bill date. Each gets its own deadline and its own letter.</p>
     <div class="grid">
-      <div><label for="g-name">Your name (goes on the letter)</label><input id="g-name" autocomplete="name" placeholder="Your full name"></div>
-      <div><label for="g-account">Account number from the bill (optional)</label><input id="g-account" placeholder="From the bill"></div>
-      <div><label for="g-provider">Provider or facility</label><input id="g-provider" placeholder="Example: North Florida Surgery Center"></div>
+      <div><label for="g-name">Your name (goes on the letter)</label><input id="g-name" autocomplete="name" placeholder="Your full name" enterkeyhint="next"></div>
+      <div><label for="g-account">Account number from the bill (optional)</label><input id="g-account" placeholder="From the bill" enterkeyhint="next"></div>
+      <div><label for="g-provider">Provider or facility</label><input id="g-provider" placeholder="Example: North Florida Surgery Center" enterkeyhint="next"></div>
       <div><label for="g-estimate">Good Faith Estimate amount ($)</label><input id="g-estimate" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 1800" enterkeyhint="next"></div>
       <div><label for="g-bill">Final bill amount ($)</label><input id="g-bill" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2650" enterkeyhint="next"></div>
       <div><label for="g-billdate">Date of the first bill</label><input id="g-billdate" type="date" enterkeyhint="next"></div>
@@ -552,9 +598,9 @@
     <h3 style="margin-top:22px">Stuck because you only have a summary bill: request the itemized bill</h3>
     <p>Steps 1 and 4 need the itemized bill with codes, and most people are only ever mailed a summary. You have the right to the full itemized statement. Generate the request, then send it and keep proof.</p>
     <div class="grid">
-      <div><label for="w-name">Your full name</label><input id="w-name" autocomplete="name" placeholder="Your name"></div>
-      <div><label for="w-provider">Hospital or provider billing office</label><input id="w-provider" placeholder="Example: St. Augustine Imaging"></div>
-      <div><label for="w-account">Account or statement number (if you have it)</label><input id="w-account" placeholder="From the summary bill"></div>
+      <div><label for="w-name">Your full name</label><input id="w-name" autocomplete="name" placeholder="Your name" enterkeyhint="next"></div>
+      <div><label for="w-provider">Hospital or provider billing office</label><input id="w-provider" placeholder="Example: St. Augustine Imaging" enterkeyhint="next"></div>
+      <div><label for="w-account">Account or statement number (if you have it)</label><input id="w-account" placeholder="From the summary bill" enterkeyhint="next"></div>
     </div>
     <div class="btnrow"><button type="button" onclick="buildItemized()">Generate the request letter</button> <button type="button" class="ghost" onclick="copyPre('itemized-out')">Copy letter</button></div>
     <pre id="itemized-out" tabindex="0">Your request letter will appear here.</pre>
@@ -578,7 +624,7 @@
   </section>
 
   <section class="cv" id="paycalc">
-    <h2>What should I actually pay?</h2>
+    <h2>Final step: What should I actually pay?</h2>
     <p class="small backpath"><a href="#start">Back to my path</a></p>
     <p class="sub">Run this after the error scan and the assistance check, on whatever amount is left. It gives you an opening offer for a lump sum, a sane monthly number for a payment plan, and the exact call script, including what to say when billing pushes back. One gate first: if this amount is your in network deductible or coinsurance straight off an EOB, that number is set by your insurance contract and the hospital usually cannot discount it. This calculator is for self pay balances, out of network bills, and other amounts not fixed by a contract.</p>
     <div class="grid">
@@ -592,23 +638,25 @@
     <p class="small">Ground rules baked into the script: never agree on the first call, ask for the hospital's own zero interest plan instead of a medical credit card, and get any deal in writing before you pay anything.</p>
   </section>
 
+      <div class="chapter" aria-hidden="true"><b>Proof</b><span>what happens when nobody checks</span></div>
   <section class="tint cv" id="horror">
     <h2>Real bills. Real horror stories.</h2>
-    <p class="sub">Every one of these was reported by a major news outlet, and in each one the first bill turned out not to be the final word. Read them, then run the free scan on your own bill below. It takes about a minute.</p>
+    <p class="sub">Every one of these was reported by a major news outlet, and in each one the first bill turned out not to be the final word. Read them, then run the free scan on your own bill. It takes about a minute.</p>
     <div class="steps">
-      <div class="horrorcard"><span class="bignum">$540,842</span><b>Fourteen weeks of dialysis.</b><br>Sov Valentine of Montana needed dialysis three days a week. The clinic charged $13,868 per session. Medicare pays about $235 for the same session. His insurer paid $16,242 and the clinic billed him $524,600 for the rest, due in 10 days, with collection notices already going out. After NPR and Kaiser Health News reported the story, the clinic waived the $524,600.<span class="src">Source: <a href="https://www.cfpublic.org/2019-07-22/first-came-kidney-failure-then-there-was-the-540-842-bill-for-dialysis" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>NPR and Kaiser Health News, Bill of the Month, July 2019</a>.</span><span class="lesson">The move: never treat a balance bill as final. Push the insurer in writing on why no in network clinic was available, dispute the balance, and escalate. What ended this one was outside pressure once the story went public.</span></div>
-      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. This is the exact setup the federal No Surprises Act now targets for emergency care and for providers you did not choose at an in network facility. One thing has changed since his case: assistant surgeons count as ancillary under the No Surprises rules, and notice and consent can never waive protection for ancillary services. Today, no form could sign away his protection against this bill.<span class="src">Source: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>The New York Times, September 2014 (republished by PNHP)</a>.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan below flags it.</span></div>
+      <div class="horrorcard"><span class="bignum">$540,842</span><b>Fourteen weeks of dialysis.</b><br>Sov Valentine of Montana needed dialysis three days a week. The clinic charged $13,868 per session. Medicare pays about $235 for the same session. His insurer paid $16,242 and the clinic billed him $524,600 for the rest, due in 10 days. After NPR and Kaiser Health News reported the story, the clinic waived the $524,600.<span class="src">Source: <a href="https://www.cfpublic.org/2019-07-22/first-came-kidney-failure-then-there-was-the-540-842-bill-for-dialysis" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>NPR and Kaiser Health News, Bill of the Month, July 2019</a>.</span><span class="lesson">The move: never treat a balance bill as final. Push the insurer in writing on why no in network clinic was available, dispute the balance, and escalate. What ended this one was outside pressure once the story went public.</span></div>
+      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. Federal law now targets exactly this setup: assistant surgeons count as ancillary under the No Surprises rules, and notice and consent can never waive protection for ancillary services. Today, no form could sign away his protection against this bill.<span class="src">Source: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>The New York Times, September 2014 (republished by PNHP)</a>.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan flags it.</span></div>
       <div class="horrorcard"><span class="bignum">$629</span><b>For one Band-Aid.</b><br>A dad in Connecticut took his one year old daughter to the ER after her fingernail was nicked during a trim at home. Staff put on a Band-Aid and sent them home. The bill was $629: $7 for the Band-Aid and $622 for a facility fee, the charge for walking into the ER at all. That one bill pushed Vox to collect more than 1,600 ER bills from readers and publish what hospitals actually charge.<span class="src">Source: <a href="https://www.cjr.org/q_and_a/sarah-kliff-vox.php" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>Vox ER bills investigation, 2016 to 2018, via Columbia Journalism Review</a>.</span><span class="lesson">The move: ask for the itemized bill. The summary hides where the money is.</span></div>
     </div>
     <div class="btnrow"><a href="#errorscan" class="herobtn">Now scan my bill for these errors</a></div>
     <p class="small">Stories are summarized from the reporting linked in each source line. Amounts are the billed amounts reported by those outlets, not amounts the patients ultimately paid.</p>
   </section>
+      <div class="chapter" aria-hidden="true"><b>Finish</b><span>track it, then pack it up</span></div>
   <section class="card cv" id="bills">
     <h2>My bills tracker</h2>
     <p class="small backpath"><a href="#start">Back to my path</a></p>
     <p class="sub">Save each bill here and mark where it stands, so nothing sits in a drawer forgotten. The list lives only in this browser on this device, the same as everything else on this page. Nothing is uploaded.</p>
     <div class="grid">
-      <div><label for="b-provider">Hospital or provider</label><input id="b-provider" placeholder="Example: St. Augustine Imaging"></div>
+      <div><label for="b-provider">Hospital or provider</label><input id="b-provider" placeholder="Example: St. Augustine Imaging" enterkeyhint="next"></div>
       <div><label for="b-amount">Amount the bill asks for ($)</label><input id="b-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945" enterkeyhint="next"></div>
       <div><label for="b-status">Where this bill stands</label>
         <select id="b-status">
@@ -623,24 +671,25 @@
           <option>Done: not owed</option>
         </select></div>
       <div><label for="b-deadline">Deadline to watch (if any)</label><input id="b-deadline" type="date" enterkeyhint="next"></div>
-      <div><label for="b-note">Note to yourself (optional)</label><input id="b-note" placeholder="Example: EOB says patient owes 492"></div>
+      <div><label for="b-note">Note to yourself (optional)</label><input id="b-note" placeholder="Example: EOB says patient owes 492" enterkeyhint="next"></div>
     </div>
     <div class="btnrow"><button type="button" onclick="addBill()">Save this bill</button></div>
     <div id="bills-summary" class="result info" style="display:none"></div>
     <div id="bills-list"></div>
     <p class="small"><b>Your bills are stored only in this browser, on this device. DueEasy has no copy.</b> If this browser's data is cleared, the list is gone, so download a backup and keep it with your paperwork. Tip: when a step on this page gives you a deadline, copy that date into the bill here. Deadlines you save here are included in the action packet calendar download below, with the same 7 day and 1 day reminders.</p>
-    <div class="btnrow"><button type="button" class="ghost" onclick="exportBills()">Download a backup of my bills</button> <button type="button" class="ghost" onclick="document.getElementById('bills-import').click()">Restore from a backup</button> <button type="button" class="secondary" onclick="eraseBills()">Erase my saved bills</button><input type="file" id="bills-import" accept=".json,application/json" style="display:none" onchange="importBills(this)"></div>
+    <div class="btnrow"><button type="button" class="ghost" onclick="exportBills()">Download a backup of my bills</button> <button type="button" class="ghost" onclick="document.getElementById('bills-import').click()">Restore from a backup</button> <button type="button" class="danger" onclick="eraseBills()">Erase my saved bills</button><input type="file" id="bills-import" accept=".json,application/json" style="display:none" onchange="importBills(this)"></div>
   </section>
 
   <section class="card cv" id="packet">
     <h2>Your action packet</h2>
     <p class="small backpath"><a href="#start">Back to my path</a></p>
-    <p class="sub">When you have run the checks you need, this gathers everything you built on this page into one printable packet: your quick check verdict, your appeal letter and records checklist, your bill matching results and call script, any request letter or negotiation script, your deadlines, and your saved bills. Print it, or save it as a PDF from the print screen. It is assembled on your device, nothing is uploaded.</p>
+    <p class="sub">When you have run the checks you need, this gathers everything you built on this page into one printable packet: your quick check verdict, your letters, your scripts, and your deadlines, in the order a billing office reads them.</p>
     <div class="btnrow">
-      <button type="button" onclick="buildPacket()">Build my action packet</button>
-    <div class="btnrow no-print"><button type="button" class="secondary" onclick="shareSite(this)">Share this free tool with someone who needs it</button></div>
+      <button type="button" class="action" onclick="buildPacket()">Build my action packet</button>
+    </div>
+    <div id="packet-result" class="result info"></div>
     <h3>Did DueEasy help? One tap, anonymous</h3>
-    <p class="small">No amount is tied to you. These counts are how we learn whether this works, and the only numbers we can show the libraries and nonprofits we ask to list this site.</p>
+    <p class="small">No amount is tied to you. These counts are how we learn whether this works, and the only numbers we can show the libraries and nonprofits who might point people here.</p>
     <div class="btnrow" id="outcome-row">
       <button type="button" class="ghost" onclick="reportOutcome('none',this)">Still working on it</button>
       <button type="button" class="ghost" onclick="reportOutcome('under100',this)">Bill dropped under $100</button>
@@ -650,27 +699,28 @@
     </div>
     <p class="small" id="outcome-thanks"></p>
     <button type="button" class="ghost" id="outcome-share" style="display:none" onclick="shareOutcome()">Share your result (no details, just the range)</button>
+    <div class="btnrow">
       <button type="button" class="secondary" onclick="downloadICS()">Download my deadline reminder (.ics)</button>
     </div>
-    <div id="packet-result" class="result info"></div>
-    <p class="small">The calendar file adds each deadline you calculated on this visit as an all day event, with reminders 7 days and 1 day before. Import it into Google Calendar, Apple Calendar, or Outlook and the date cannot sit in a drawer forgotten.</p>
+    <p class="small">The calendar file adds each deadline you calculated on this visit as an all day event, with reminders 7 days and 1 day before. Import it in Google Calendar, Apple Calendar, or Outlook.</p>
   </section>
 
-  <section class="card tint cv" id="about">
+      <div class="chapter" aria-hidden="true"><b>Trust and share</b><span>who made this, and passing it on</span></div>
+  <section class="card cv endmatter" id="about">
     <h2>Who runs DueEasy</h2>
     <p class="sub">DueEasy is run by a person, not a company. Steve Hooten built it through PlannedAndPaid, his small online shop. His day job is managing a clinical bill review team in healthcare payment integrity, which means reading hospital bills line by line and arguing about what should actually be owed. He built the tool he wished patients had on the other side of those calls.</p>
     <p class="sub">Why is it free? The tools cost almost nothing to run, they hold no data to sell, and there are no ads. This information should not sit behind a paywall.</p>
     <p class="sub">Found a wrong deadline or a stale rule? That matters more than anything else here. Report it through the feedback form below and it gets fixed first.</p>
   </section>
 
-  <section class="card tint cv" id="feedback">
+  <section class="card cv endmatter" id="feedback">
     <h2>Tell us what worked</h2>
     <p class="sub">DueEasy is new and free. Two minutes of feedback shapes what gets fixed next.</p>
     <p><b>Important:</b> the feedback form is run by Google, not by this page. Never type real medical details into it. No names, no claim numbers, no member IDs, no dates of service, no diagnoses, and no copies of bills or letters. General comments only, like which step you used and whether it helped.</p>
-    <div class="btnrow"><a class="btnlink" href="https://docs.google.com/forms/d/e/1FAIpQLSesPrEIKbRcGJW8n59pe1u9hTYBMyBblXIOQ5w26iFNPdKM2g/viewform" target="_blank" rel="noopener" style="background:var(--teal);color:#fff;padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:600">Open the feedback form</a></div>
+    <div class="btnrow"><a class="btnlink" href="https://docs.google.com/forms/d/e/1FAIpQLSesPrEIKbRcGJW8n59pe1u9hTYBMyBblXIOQ5w26iFNPdKM2g/viewform" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>Open the feedback form</a></div>
   </section>
 
-<section class="card cv" id="about-checks">
+<section class="card cv endmatter" id="about-checks">
 <h2>What DueEasy checks, in plain terms</h2>
 <p><strong>A denied claim is not final.</strong> Most denials can be appealed, and the deadline depends on your plan type: 180 days for most private and Marketplace plans, 60 for Medicare Advantage, 120 for Original Medicare. DueEasy calculates your date and drafts the appeal letter. <a href="appeal-letter-guide.html">Read the appeal guide</a>.</p>
 <p><strong>A hospital bill may qualify for financial assistance.</strong> Nonprofit hospitals must run assistance programs, free care is common at or below 200 percent of the federal poverty level, and you generally have 240 days from the first bill to apply. The screener shows where your household lands. <a href="hospital-financial-assistance.html">Read the assistance guide</a>.</p>
@@ -679,14 +729,14 @@
 <p><strong>Surprise bills have their own rules.</strong> The No Surprises Act caps many emergency and out of network charges at your in network rate, with one big exception: ground ambulances. <a href="surprise-bill-rights.html">Read the surprise bill guide</a>.</p>
 <p><strong>What is left can often be negotiated.</strong> After errors and assistance, a specific reduction request works better than a payment plan at the full amount. <a href="medical-bill-negotiation.html">Read the negotiation guide</a>.</p>
 </section>
-<section class="card tint cv" id="install" style="display:none">
+<section class="card cv endmatter" id="install" style="display:none">
 <h2>Keep DueEasy on your home screen</h2>
 <p class="sub">A bill fight runs for weeks. Add DueEasy to your home screen and it opens like an app, works even with no signal, and your saved bills and paths stay right where you left them. Nothing is uploaded, installed or not.</p>
 <div class="btnrow"><button type="button" id="install-btn" onclick="installApp()">Add to home screen</button>
 <button type="button" class="ghost" onclick="dismissInstall()">No thanks</button></div>
 <p class="small" id="install-ios" style="display:none">On iPhone: open this page in Safari, tap the Share button, then tap "Add to Home Screen."</p>
 </section>
-<section class="card tint cv" id="share">
+<section class="card cv endmatter" id="share">
 <h2>Know someone staring at a medical bill?</h2>
 <p class="sub">Send them the checker before they pay it. That is how this spreads, and it costs them nothing.</p>
 <div class="btnrow"><button type="button" onclick="copyDueEasyLink(this)">Copy the link: dueeasy.com</button>
@@ -700,7 +750,7 @@ function copyDueEasyLink(btn){
   else { window.prompt("Copy this link:", "https://dueeasy.com/"); }
 }
 </script>
-<section class="card tint cv" id="guides">
+<section class="card cv endmatter" id="guides">
 <h2>Plain language guides</h2>
 <p class="sub">The short written version of each check, for reading and sharing.</p>
 <ul>
@@ -731,7 +781,7 @@ function toggleCount(){
   var off=false;
   try{ off=localStorage.getItem("dueeasy-nocount")==="1"; if(off){ localStorage.removeItem("dueeasy-nocount"); } else { localStorage.setItem("dueeasy-nocount","1"); } }catch(e){}
   var b=document.getElementById("count-toggle");
-  if(b){ b.textContent=off?"Do not count me":"Counting off from your next page load. Tap to turn it back on"; b.setAttribute("aria-pressed", off?"false":"true"); }
+  if(b){ b.textContent=off?"Do not count me":"Counting is off. Tap to turn it back on"; b.setAttribute("aria-pressed", off?"false":"true"); }
 }
 </script>
 
