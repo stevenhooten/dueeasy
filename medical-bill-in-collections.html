@@ -21,7 +21,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DueEasy", "item": "https://dueeasy.com/"}, {"@type": "ListItem", "position": 2, "name": "Medical bill in collections", "item": "https://dueeasy.com/medical-bill-in-collections.html"}]}
 </script>
-<script data-goatcounter="https://dueeasy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://dueeasy.goatcounter.com/count" async src="count.js"></script>
 <style>
 :root{--teal:#0e7c7b;--teal-dark:#0a5e5d;--teal-deep:#063f3e;--ink:#12212b;--muted:#5c6f7d;
 --line:#e2eaee;--bg:#f2f6f7;--card:#fff;--radius:20px;
@@ -81,6 +81,16 @@ strong{color:var(--ink)}
 <main><div class="wrap"><div class="card">
 <h2>The letter from a collector is not the end of the story</h2><p>A collection notice means the hospital or a collection agency believes you owe the amount on the page. It does not prove the amount is right, that the debt is yours in the legal sense, or that help is closed off. Bills get sent to collections with the wrong amounts, after insurance already paid, and while financial assistance applications were still possible. The first moves are about proof and paper, not payment.</p>
 <h2>Step 1: Ask for validation, in writing, within 30 days</h2><p>Under the Fair Debt Collection Practices Act, once a collector contacts you, you have 30 days to dispute the debt and request validation in writing. Sending that letter inside the window forces the collector to pause collection until they mail you proof: the itemized bill, the provider, the dates, and the amount. Keep the letter short and factual, and mail it certified with return receipt requested so you can prove it arrived. Do not acknowledge the debt as yours before validation, and do not make a partial payment to buy time: in some states a payment can restart the clock on an old debt.</p>
+<div class="card toolcard"><h2>Put this bill and its deadline in your tracker</h2>
+<p>Your 30 day validation window runs from the day you received the collector's first written notice. Enter the bill here and it lands in the My Bills tracker on the DueEasy checker, marked In collections, with the validation deadline saved for the calendar reminders. It is stored only in this browser, on this device.</p>
+<div class="grid">
+<div><label for="c-provider">Collector or provider</label><input id="c-provider" placeholder="Example: ABC Collections for City Hospital"></div>
+<div><label for="c-amount">Amount they say you owe ($)</label><input id="c-amount" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
+<div><label for="c-letterdate">Date you received the first written notice</label><input id="c-letterdate" type="date"></div>
+</div>
+<div class="btnrow"><button type="button" onclick="saveCollectionBill()">Add this bill and its deadline to my tracker</button></div>
+<div id="c-saved" class="result info"></div>
+</div>
 <h2>Step 2: Check the validated amount against your EOB</h2><p>When proof arrives, compare it to the explanation of benefits from your insurer for the same visit. The patient responsibility line on the EOB is the amount that counts. Collectors regularly work from the chargemaster total instead of the allowed amount, or from an account that never reflected an assistance approval. If the numbers disagree, dispute again in writing with the EOB attached. The matcher in the DueEasy checker walks the bill against the EOB line by line, including duplicate charges.</p>
 <h2>Step 3: Ask the hospital to recall the account</h2><p>Call the hospital directly and ask for the financial assistance department by name. Ask them to recall the account from collections while your assistance application is processed. Nonprofit hospitals operate under federal rules that give patients 240 days from the first post discharge bill to apply for financial assistance, and while a complete application is pending the hospital is supposed to pause extraordinary collection actions such as lawsuits, liens, and credit reporting. Accounts do get recalled; it happens often enough that the ask should always be made, politely and in writing after the call.</p>
 <h2>What about your credit report</h2><p>Do not rely on a federal ban on medical debt reporting: the CFPB rule that would have removed medical bills from credit reports was vacated by a federal court in July 2025, so reporting rules currently come from the bureaus and state law. The three bureaus voluntarily leave paid medical collections off reports and apply a one year waiting period before unpaid medical collections appear. The practical order stands: validate, verify the amount, apply for assistance, then deal with whatever balance survives, and get any settlement or pay for delete agreement in writing before paying.</p>
@@ -190,6 +200,22 @@ function copyPre(id){
   var t=document.getElementById(id).textContent;
   if(navigator.clipboard){ navigator.clipboard.writeText(t).then(function(){ alert("Copied."); }); }
   else { alert("Copy is not available in this browser. Select the text and copy it manually."); }
+}
+</script>
+<script>
+function saveCollectionBill(){
+  var prov=document.getElementById("c-provider").value.trim()||"Collector";
+  var amt=parseFloat(document.getElementById("c-amount").value)||0;
+  var ld=document.getElementById("c-letterdate").value;
+  var box=document.getElementById("c-saved");
+  if(!ld){ box.className="result warn show"; box.innerHTML="Enter the date you received the collector's first written notice. Your 30 day window runs from that date."; return; }
+  var d=new Date(ld+"T12:00:00"); d.setDate(d.getDate()+30);
+  var iso=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+  var bills=[]; try{ bills=JSON.parse(localStorage.getItem("dueeasyBillsV1")||"[]"); }catch(e){}
+  bills.unshift({id:Date.now(), provider:prov, amount:amt, status:"In collections", deadline:iso, note:"Debt validation window"});
+  try{ localStorage.setItem("dueeasyBillsV1", JSON.stringify(bills)); }catch(e){}
+  box.className="result good show";
+  box.innerHTML="Saved. <b>"+prov+"</b> is in your tracker as In collections, with a validation deadline of <b>"+d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+"</b>. Open the <a href='index.html#bills'>DueEasy checker</a> to see it in your list and download calendar reminders with 7 day and 1 day warnings.";
 }
 </script>
 </body>
