@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DueEasy: Revisar una factura médica antes de pagarla</title>
+<meta name="description" content="DueEasy checks a medical factura before you pay it: appeal a denial with a deadlínea calculator, screen for hospital financial assistance, match a factura frente a your EOB, and check a Good Faith Estimate. Free, no account, nothing you type leaves your device.">
+<link rel="canonical" href="https://dueeasy.com/es.html">
+<link rel="alternate" hreflang="en" href="https://dueeasy.com/">
+<link rel="alternate" hreflang="es" href="https://dueeasy.com/es.html">
+<link rel="alternate" hreflang="x-default" href="https://dueeasy.com/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#063f3e">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="/manifest.webmanifest">
+
+<meta property="og:title" content="DueEasy: Revisar una factura médica antes de pagarla">
+<meta property="og:description" content="Free factura error scan, horror stories, assistance screening, appeal letters and a what should I pay calculator. Nothing you type leaves your device.">
+<meta property="og:url" content="https://dueeasy.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dueeasy.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dueeasy.com/og-image.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto tiempo hay para apelar una reclamación negada?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de su plan, y su carta de negación es la que manda. La tabla de arriba muestra los plazos normales. El Paso 3, el Creador de Apelaciones, calcula su fecha exacta según su tipo de plan y la fecha de negación."}}, {"@type": "Question", "name": "Mi factura es mucho más alta que mi estimado. ¿Qué se puede hacer?", "acceptedAnswer": {"@type": "Answer", "text": "Si no tenía seguro, o no lo usó, y la factura final supera su Estimado de Buena Fe por $400 o más, se puede abrir una disputa federal dentro de los 120 días de la primera factura. El Paso 5 revisa cada proveedor y prepara la carta."}}, {"@type": "Question", "name": "¿Un hospital realmente puede perdonar mi factura?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los hospitales sin fines de lucro deben ofrecer ayuda financiera según las reglas federales, y muchas facturas se reducen o se perdonan para hogares con ingresos muy por encima de la línea de pobreza. El Paso 2 evalúa su situación y prepara la carta de solicitud. La organización sin fines de lucro Dollar For incluso hace el papeleo con usted, gratis."}}, {"@type": "Question", "name": "Una factura médica pasó a cobros. ¿Qué hacer primero?", "acceptedAnswer": {"@type": "Answer", "text": "Pedir la validación, por escrito, dentro de los 30 días de la primera carta de la agencia de cobros, y no pagar ni decir que la deuda es suya antes de que llegue la prueba. La guía de cobros explica todo el orden: validar, revisar la cantidad, preguntar por ayuda financiera y luego ocuparse de lo que queda."}}, {"@type": "Question", "name": "Me demandaron por una factura médica. ¿Y ahora qué?", "acceptedAnswer": {"@type": "Answer", "text": "Eso es distinto a una carta de cobros, y es urgente. La citación judicial trae una fecha límite para responder, por lo general de unos 20 a 30 días. Hay que presentar una respuesta por escrito ante el tribunal antes de esa fecha, o la otra parte puede ganar por no presentarse. Elegir la ruta de documentos judiciales al principio de esta página y pedir una evaluación gratuita de ayuda legal a través de LawHelp.org."}}, {"@type": "Question", "name": "¿DueEasy es gratis? ¿A dónde va mi información?", "acceptedAnswer": {"@type": "Answer", "text": "Gratis, sin cuenta, y nada de lo que escribe sale de su dispositivo. Las herramientas funcionan en su navegador, sus facturas y cartas se guardan solo en este dispositivo, y el conteo anónimo de visitas se puede desactivar al principio de la página. La política de privacidad detalla exactamente qué se cuenta."}}]}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"DueEasy","url":"https://dueeasy.com/","description":"Free tools to check a medical factura before you pay it: appeal letters with plan specific deadlines, hospital financial assistance screening, factura versus EOB matching, Good Faith Estimate checks, and a factura tracker. Runs entirely in the browser."}
+</script>
+<style>
+  :root{
+    --teal:#0e7c7b;--teal-dark:#0a5e5d;--teal-deep:#063f3e;--ink:#12212b;--muted:#5c6f7d;
+    --line:#e2eaee;--action:#ffd166;--action-ink:#3d2b00;--mint:#7ef0d4;--font-ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-display:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--bg:#f2f6f7;--card:#ffffff;
+    --warn:#8a5200;--warnbg:#fff6e6;--warnline:#b57e14;
+    --good:#116138;--goodbg:#e8f6ee;--goodline:#a9d8bc;
+    --infobg:#eef6f9;--infoline:#c3dde6;--infotx:#14424e;
+    --radius:20px;--shadow:0 1px 2px rgba(10,40,40,.06);
+    --ring:0 0 0 4px rgba(14,124,123,.18)
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font-ui);
+    background:
+      ramarcar-gradient(900px 480px at 85% -80px, rgba(14,124,123,.08), transparent 60%),
+      var(--bg);
+    color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:rgba(14,124,123,.25)}
+
+  /* ---------- header / hero ---------- */
+  header{position:relative;overflow:hidden;color:#fff;
+    background:
+      ramarcar-gradient(720px 380px at 88% -40px, rgba(64,224,208,.28), transparent 60%),
+      linear-gradient(135deg,#052e2d 0%, var(--teal-deep) 42%, var(--teal-dark) 78%, var(--teal-dark) 115%);
+    padding:26px 18px 44px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+  .brandrow{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+  .logo{width:42px;height:42px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,#17a398,#0a5e5d);color:#fff;font-weight:800;font-size:22px;letter-spacing:-.5px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -6px rgba(0,0,0,.45)}
+  .wordmark{font-size:21px;font-weight:800;letter-spacing:-.4px}
+  .brandrow .badge{margin:0 0 0 auto}
+  .badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);color:#eafffa;
+    border:1px solid rgba(255,255,255,.28);
+    padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600}
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.22)}
+  header h1{margin:0 0 14px;font-size:clamp(34px,6vw,54px);line-height:1.04;font-weight:800;letter-spacing:-1.6px;max-width:640px}
+  header h1 .hl{color:var(--mint)}
+  header p{margin:0;max-width:620px;color:#cfe8e4;font-size:18px;line-height:1.6}
+  .herostats{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .hstat{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px;}
+  .hstat b{display:block;font-size:17px;letter-spacing:-.3px}
+  .hstat span{font-size:14px;color:#eafffa}
+  .herocta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:24px}
+  .herobtn{display:inline-block;text-decoration:none;text-align:center;background:#ffffff;color:#0a5e5d;border:none;padding:15px 24px;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .herobtn:hover{background:#e7f6f2}
+  .herolink{color:#bfe0da;font-size:16px;text-decoration:underline}
+  .heronote{color:#bfe0da;font-size:14px;width:100%}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+  nav a{color:#eafffa;text-decoration:none;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.06);
+    padding:8px 15px;border-radius:999px;font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;
+    transition:background .18s ease,transform .18s ease}
+  nav a:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+
+  /* ---------- layout / cards ---------- */
+  main{padding:30px 0 12px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 26px;margin:0 0 22px;box-shadow:var(--shadow);scroll-margin-top:68px}
+  h2{margin:0 0 8px;font-size:25px;font-weight:800;letter-spacing:-.6px;color:var(--ink);line-height:1.2}
+  section.stepsec h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;margin-top:10px;
+    background:linear-gradient(90deg,var(--teal),#3ddc97)}
+  h3{margin:20px 0 6px;font-size:17px;font-weight:700;letter-spacing:-.2px;color:var(--ink)}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:16px}
+
+  /* ---------- forms ---------- */
+  label{display:block;font-weight:600;font-size:14px;margin:13px 0 5px;color:#24333d}
+  input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;
+    font-size:16px;background:#fbfdfd;color:var(--ink);transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+    font-family:inherit}
+  input:hover,select:hover,textarea:hover{border-color:#c9d8dd}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:var(--ring)}
+  textarea{min-height:88px;resize:vertical}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .check{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border:1.5px solid #718e97;
+    border-radius:14px;margin:0 0 10px;font-weight:500;font-size:15px;cursor:pointer;background:#fbfdfd;
+    transition:border-color .15s ease,background .15s ease}
+  .check:hover{border-color:#bcd6d4;background:#f4faf9}
+  .check input{width:21px;height:21px;margin-top:1px;flex:none;accent-color:var(--teal);box-shadow:none}
+  
+  /* ---------- buttons ---------- */
+  button{background:linear-gradient(180deg,#0b6e6d,var(--teal-dark));color:#fff;border:0;border-radius:13px;
+    padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;min-height:50px;font-family:inherit;
+    box-shadow:0 10px 22px -10px rgba(10,94,93,.55),inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+  button:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 14px 26px -10px rgba(10,94,93,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+  button:active{transform:translateY(0)}
+  button.secondary{background:#fff;color:var(--teal-dark);border:1.5px solid #679e98;box-shadow:none}
+  button.secondary:hover{background:#f0f8f7;filter:none}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+  /* ---------- results ---------- */
+  .result{border-radius:14px;padding:16px 18px;margin-top:16px;display:none;font-size:16px;
+    border-left:5px solid transparent;animation:rise .25s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .result.show{display:block}
+  .result.warn{background:var(--warnbg);border-color:var(--warnline);border-left-color:var(--warnline);color:#5e3d05}
+  .result.good{background:var(--goodbg);border-color:var(--goodline);border-left-color:#2e9e5b;color:#0d4023}
+  .result.info{background:var(--infobg);border-color:var(--infoline);border-left-color:var(--teal);color:var(--infotx)}
+  .result ul{margin:8px 0 0;padding-left:20px}
+  .result a{color:var(--teal-dark);font-weight:700}
+  pre{white-space:pre-wrap;word-wrap:break-word;background:#fbfdfe;border:1.5px solid var(--line);
+    border-radius:14px;padding:18px;font-size:16px;line-height:1.65;min-height:120px;
+    font-family:Georgia,'Times New Roman',serif}
+  .small{font-size:14px;color:var(--muted)}
+  .small a,footer a{color:var(--teal-dark);font-weight:600}
+
+  /* ---------- how it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+  @media(max-width:640px){.steps{grid-template-columns:1fr}}
+  .step{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(180deg,#fbfefd,#f4faf9);
+    font-size:15px;color:#33454f;transition:transform .15s ease,border-color .15s ease}
+  .step:hover{transform:translateY(-2px);border-color:#bcd6d4}
+  .step b{color:var(--teal-dark);font-size:15px}
+
+  /* ---------- footer / misc ---------- */
+  footer{padding:10px 0 44px;color:var(--muted);font-size:14px}
+  .pill{display:inline-block;background:var(--infobg);color:var(--teal-dark);border:1px solid var(--infoline);
+    border-radius:999px;padding:2px 11px;font-size:14px;font-weight:700;margin-right:6px}
+  .mrow{display:grid;grid-template-columns:0.8fr 1.4fr 1fr 1fr 1fr 1fr auto;gap:8px;align-items:end;
+    border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fbfdfd}
+  .mrow label{margin:0 0 4px;font-size:14px}
+  .mrow .rm{background:#fff;color:#8a2b1d;border:1.5px solid #dfa294;border-radius:10px;padding:10px 12px;
+    font-size:14px;min-height:44px;box-shadow:none}
+  .mrow .rm:hover{background:#fdf1ef;filter:none}
+  @media(max-width:760px){.mrow{grid-template-columns:1fr 1fr}section{padding:22px 18px}}
+  @media print{header,nav,.btnrow,.no-print{display:none!important}body{background:#fff}section{box-shadow:none;border:0}}
+
+  /* ---------- v3: sticky nav, horror stories, scan ---------- */
+  .stickynav{position:sticky;top:0;z-index:60;background:rgba(6,63,62,.98);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+  .stickynav .inner{max-width:960px;margin:0 auto;padding:9px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .stickynav .inner::-webkit-scrollbar{display:none}
+  .stickynav a{color:#eafffa;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.30);
+    padding:7px 13px;border-radius:999px;font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+  .stickynav a:hover{background:rgba(255,255,255,.16)}
+  
+  
+  .horrorcard .bignum{display:block;font-size:32px;font-weight:800;letter-spacing:-1px;color:#8a2b1d;line-height:1.05;margin-bottom:6px}
+  .horrorcard b{color:#6d1f14}
+  
+  .horrorcard .lesson{display:block;margin-top:8px;font-weight:700;color:#0a5e5d}
+  .scorebar{height:14px;border-radius:999px;background:#e8eef0;overflow:hidden;margin:10px 0 4px}
+  .scorebar i{display:block;height:100%;border-radius:999px}
+  a.step{display:block;color:inherit;text-decoration:none}
+  .step .go{color:var(--teal-dark);font-weight:700}
+
+  /* ---------- v4.3 design pass ---------- */
+  header .wrap{padding-left:0;padding-right:0}
+  header .small{color:#bfe0da}
+  header .small a{color:var(--mint)}
+  .herobtn.ghosty{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65);box-shadow:none}
+  .herobtn.ghosty:hover{background:rgba(255,255,255,.12)}
+  section p{max-width:68ch}
+  section.tint{background:linear-gradient(180deg,#fbfefd,#f1f8f6)}
+  .ghost{background:transparent;color:var(--teal-dark);border:1.5px solid #679e98;box-shadow:none;min-height:44px;padding:10px 16px;font-size:14px}
+  .ghost:hover{background:#f0f8f7;filter:none;transform:none;box-shadow:none}
+  header .ghost{background:transparent;border:none;box-shadow:none;min-height:40px;padding:10px 8px;font-size:13px;color:var(--mint);text-decoration:underline}
+  header .ghost:hover{background:transparent;filter:none;transform:none;box-shadow:none}
+  a:focus-visible,button:focus-visible{outline:3px solid rgba(14,124,123,.55);outline-offset:2px}
+  header :focus-visible,.stickynav :focus-visible{outline-color:var(--mint)}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+
+  /* ---------- v5.1: grouping, hover completion, hero tail ---------- */
+  details.optdetails{margin:14px 0;border:1.5px solid var(--line);border-radius:12px;padding:6px 16px 12px;background:#fbfefd}
+  details.optdetails summary{cursor:pointer;font-weight:700;color:var(--teal-dark);padding:12px 0;min-height:24px}
+  details.optdetails summary:hover{text-decoration:underline}
+  @media (hover:none){button:hover{box-shadow:var(--shadow);filter:none}}
+  @media(max-width:640px){
+    header{padding-bottom:18px}
+    .herocta{gap:10px}
+    .herobtn{padding:13px 18px}
+  }
+  /* ---------- v5: mobile, performance, accessibility, platform ---------- */
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+  .skip{position:absolute;left:12px;top:-60px;z-index:200;background:#fff;color:var(--teal-dark);font-weight:700;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);transition:top .15s ease}
+  .skip:focus{top:10px}
+  .stickynav::after{content:"";position:absolute;top:0;right:0;width:36px;height:100%;background:linear-gradient(90deg,rgba(6,63,62,0),rgba(6,63,62,.98));pointer-events:none}
+  section.cv{content-visibility:auto;contain-intrinsic-size:auto 700px}
+  .check input:focus-visible{outline:3px solid var(--teal-dark);outline-offset:3px;box-shadow:0 0 0 5px rgba(14,124,123,.25)}
+  .check:focus-within{border-color:var(--teal-dark);background:#eef6f9;box-shadow:var(--ring)}
+  .check:has(input:checked){border-color:var(--teal);background:#eef6f9}
+  .backpath a{display:inline-block;padding:10px 6px}
+  pre[tabindex]{outline-offset:2px}
+  pre[tabindex]:focus-visible{outline:3px solid rgba(14,124,123,.55)}
+  @media (hover:none){button:hover{transform:none}.step:hover{transform:none}nav a:hover{transform:none}}
+  @media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}
+  @media(max-width:640px){
+    header{padding:18px 18px 26px}
+    .brandrow{margin-bottom:18px}
+    .badge .badge-extra{display:none}
+    header p{font-size:16px}
+    .herostats{margin-top:16px;gap:8px}
+    .hstat{padding:8px 10px}
+    .herocta{margin-top:18px}
+    header nav{display:none}
+    .stickynav a.nav-extra{display:none}
+    .mrow{grid-template-columns:1fr}
+    .mrow .rm{width:100%}
+  }
+  @media print{section.cv{content-visibility:visible}}
+
+
+/* v5.2 design pass */
+h1,h2,.wordmark{font-family:var(--font-display)}
+.chapter{display:flex;align-items:center;gap:12px;margin:38px 0 4px;color:var(--teal-deep)}
+.chapter b{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.chapter span{font-size:14px;color:var(--muted)}
+.chapter::after{content:"";flex:1;height:1px;background:#c8dcd8}
+section.stepsec{box-shadow:inset 5px 0 0 var(--teal),var(--shadow)}
+.herobtn.action,.stickynav a.hot{background:var(--action);color:var(--action-ink);border-color:var(--action)}
+.herostats{gap:0;margin-top:18px}
+.hstat{background:transparent;border:0;border-left:1px solid rgba(255,255,255,.28);border-radius:0;padding:2px 14px;box-shadow:none}
+.hstat:first-child{border-left:0;padding-left:0}
+.hstat b,.hstat span{display:inline;font-size:14px}
+.hstat span{margin-left:5px}
+.samplelink{background:transparent;color:#eafffa;box-shadow:none;border:0;padding:8px 0;min-height:44px;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer}
+#start .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#start .btnrow button{background:#fff;color:var(--teal-dark);border:1.5px solid #679e98;box-shadow:none;text-align:left;justify-content:flex-start}
+#start .btnrow button:hover{background:#f0f8f7;filter:none;transform:none;box-shadow:none}
+#start .btnrow button[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+@media(max-width:640px){#start .btnrow{grid-template-columns:1fr}}
+.nextstep{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;padding:11px 18px;border-radius:11px;background:var(--teal-dark);color:#fff !important;font-weight:800;text-decoration:none}
+.result{border:1.5px solid transparent;border-left:5px solid transparent;padding:18px 20px}
+.result>:is(b,strong):first-child{font-size:19px;line-height:1.35}
+.result-tag{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.result-figure{display:block;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.8px;margin-bottom:8px}
+.humanhelp{margin-top:10px;padding:10px 12px;border:1.5px solid var(--warnline);border-radius:10px;background:#fff8ea;font-size:15px}
+.flagcount{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.flagcount strong{font-size:42px;line-height:1;color:#8a5200}
+.flagcount span{line-height:1.35}
+button.danger{background:#fff;color:#8a2b1d;border:1.5px solid #dfa294;box-shadow:none}
+button.danger:hover{background:#fdf1ef;filter:none;transform:none;box-shadow:none}
+.callout{background:#fff8df;border:1.5px solid #eccd8f;border-radius:14px;padding:16px 18px;margin-top:16px}
+#packet{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+#packet h2,#packet h3{color:#fff}
+#packet .sub,#packet .small{color:#cfe8e4}
+#packet .ghost{color:#fff;border-color:rgba(255,255,255,.65);background:transparent}
+#packet .result{color:var(--infotx)}
+#packet .backpath a{color:var(--mint)}
+#packet button.action{background:var(--action);color:var(--action-ink);border-color:var(--action)}
+#tools h2,#allsteps h2{font-size:22px}
+#tools .step,#allsteps .step{box-shadow:none}
+#quickcheck{border:2px solid var(--teal)}
+#quickcheck h2{font-size:28px}
+.horrorcard{background:#fff;border:1.5px solid var(--line);color:var(--ink);padding:20px;border-radius:16px;font-size:15px}
+.horrorcard .bignum{font-size:46px;margin-bottom:8px}
+.horrorcard .lesson{display:block;background:#f4faf9;border-left:4px solid var(--teal);padding:10px 12px;margin-top:10px}
+.horrorcard .src{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+#horror{box-shadow:inset 0 5px 0 var(--teal),var(--shadow)}
+#horror .herobtn{background:var(--action);color:var(--action-ink);border-color:var(--action);box-shadow:0 10px 22px -12px rgba(90,60,0,.55)}
+@media(max-width:640px){.horrorcard .bignum{font-size:38px}}
+a.btnlink{display:inline-flex;align-items:center;min-height:48px;padding:11px 18px;border-radius:11px;background:linear-gradient(180deg,#0b6e6d,var(--teal-dark));color:#fff;font-weight:700;text-decoration:none}
+a.btnlink-ghost{display:inline-flex;align-items:center;min-height:48px;padding:11px 18px;border-radius:11px;background:#fff;color:var(--teal-dark);border:1.5px solid #679e98;font-weight:700;text-decoration:none}
+.endmatter{padding:22px;box-shadow:none}
+.endmatter h2{font-size:21px}
+.emptybox{border:1.5px dashed #9fc6c1;border-radius:14px;padding:18px;background:#f7fbfa}
+.emptybox b{font-size:16px;color:var(--teal-deep)}
+input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e97}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"DueEasy","author":{"@type":"Person","name":"Steve Hooten","jobTitle":"Clinical factura review manager","url":"https://dueeasy.com/#about"},"publisher":{"@type":"Organization","name":"PlannedAndPaid","url":"https://dueeasy.com/"},"url":"https://dueeasy.com/","applicationCategory":"HealthApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser based tools to check a medical factura before paying it: insurance appeal letters with plan specific deadlines, hospital financial assistance screening frente a the 2026 federal poverty guidelines, factura versus EOB matching, Disputa del Estimado de Buena Fe checks, external review deadlines, and a factura tracker. Sin cuenta; all processing happens on the visitor device."}
+</script>
+</head>
+<body>
+<a class="skip" href="#start">Ir directo a las herramientas</a>
+<div class="stickynav no-print" role="navigation" aria-label="Atajos"><div class="inner">
+  <a class="hot" href="#errorscan">Revisar mi factura</a>
+  <a href="#quickcheck">Revisión de 60 segundos</a>
+  <a href="#assistance">Lograr la cancelación de la deuda</a>
+  <a href="#bills">Mis facturas</a>
+  <a href="index.html" hreflang="en">English</a>
+  <a href="#paycalc">¿Cuánto debería pagar?</a>
+  <a href="#gfe">¿Sin seguro? ¿Más que el estimado?</a>
+  <a href="#appeal">Crear una apelación</a>
+  <a href="#matcher">Factura y resumen del seguro</a>
+  <a href="medical-bill-in-collections.html">Cobranzas</a>
+  <a class="nav-extra" href="#horror">Historias de terror</a>
+  <a class="nav-extra" href="#guides">Guías</a>
+</div></div>
+<header>
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="logo">D</div>
+      <div class="wordmark">DueEasy</div>
+      <span class="badge"><span class="badge-extra">Herramienta gratuita. </span>Lo que se escribe nunca sale de su dispositivo.</span>
+    </div>
+    <h1>Revisar esa factura médica <span class="hl">antes de pagarla.</span></h1>
+    <p>¿Le negaron un reclamo, le cobraron de más o tiene una factura que no puede pagar? Hacer las revisiones gratuitas antes de pagar. Todo queda en su dispositivo.</p>
+    <div class="herocta">
+      <a href="#errorscan" class="herobtn action">Revisar mi factura en busca de errores, gratis</a>
+      <a href="#gfe" class="herobtn ghosty">¿Sin seguro? ¿La factura supera su estimado?</a>
+      <a class="herolink" href="#quickcheck">o hacer la revisión de 60 segundos con su propia factura</a>
+    </div>
+    <button type="button" class="samplelink" onclick="loadSample()">Ver primero un ejemplo de factura revisada</button>
+    <span class="heronote">El ejemplo es Jordan Smith, un reclamo negado por una resonancia magnética (MRI). Con un solo toque se ejecuta todo el proceso de apelación, sin escribir nada.</span>
+    <div class="herostats">
+      <div class="hstat"><b>$0</b><span>para usar</span></div>
+      <div class="hstat"><b>Sin cuenta</b><span>ni carga de archivos</span></div>
+      <div class="hstat"><b>Privado</b><span>queda en su dispositivo</span></div>
+    </div>
+    <p class="small" style="margin:16px 0 0;max-width:640px">Un contador anónimo cuenta solo las visitas a páginas y los clics en funciones. Nunca recibe nada de lo que se escribe. <button type="button" class="ghost" id="count-toggle" onclick="toggleCount()" aria-pressed="false" style="min-height:44px;padding:6px 14px">No contar mis visitas</button></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+      <div class="chapter" aria-hidden="true"><b>Empezar</b><span>elegir su situación, buscar errores</span></div>
+  <section id="start" tabindex="-1">
+    <p class="small" style="max-width:640px;margin:10px auto 0">Esta versión en español está en revisión. Los plazos y los montos se calculan con las mismas reglas verificadas de la versión en inglés. Las cartas y los guiones de llamada se generan en inglés, porque las oficinas de facturación los procesan en inglés.</p>
+    <h2>Empezar aquí: ¿qué situación tiene?</h2>
+    <p class="sub">Elegir su situación. Recibe un camino corto, en orden, en lugar de nueve herramientas a la vez. Todo lo demás queda en la página, más abajo, para cuando lo necesite.</p>
+    <div class="btnrow">
+      <button type="button" data-path="afford" aria-pressed="false" onclick="showPath('afford')">No puedo pagar esta factura</button>
+      <button type="button" data-path="denied" aria-pressed="false" onclick="showPath('denied')">Mi reclamo fue negado</button>
+      <button type="button" data-path="estimate" aria-pressed="false" onclick="showPath('estimate')">Sin seguro, la factura supera mi estimado</button>
+      <button type="button" data-path="collections" aria-pressed="false" onclick="showPath('collections')">Una factura está en cobranzas</button>
+      <button type="button" data-path="sued" aria-pressed="false" onclick="showPath('sued')">Recibí documentos de la corte o me demandaron</button>
+      <button type="button" data-path="mismatch" aria-pressed="false" onclick="showPath('mismatch')">La factura y el resumen no coinciden</button>
+      <button type="button" data-path="medicare" aria-pressed="false" onclick="showPath('medicare')">Estas son facturas de Medicare</button>
+        <button type="button" data-path="summary" aria-pressed="false" onclick="showPath('summary')">Solo tengo la factura resumida</button>
+    </div>
+    <div id="path-result" class="result info"></div>
+    <div id="path-resume"></div>
+    <div id="homebase"></div>
+    <p style="margin-top:12px"><button type="button" class="ghost" id="med-toggle" aria-pressed="false" onclick="toggleMedMode()">Estas son facturas de Medicare: cambiar el texto a Medicare</button></p>
+    <p class="small">El modo Medicare cambia cada mención de EOB en la página por Aviso Resumen de Medicare (Medicare Summary Notice), también en las cartas y guiones a medida que se generan, y queda activo entre visitas.</p>
+  </section>
+
+
+  <section id="errorscan">
+    <h2>Revisión de errores en la factura: ¿esta factura es correcta?</h2>
+    <p class="sub">Tomar la factura detallada (la larga, con cada cargo por línea, no la resumida) y marcar todo lo que se vea. ¿Todavía no tiene la factura detallada? Usar el paso cero, justo abajo. Esta revisión se hace en su dispositivo. No se carga nada.</p>
+    <div class="callout"><b>Paso cero: ¿solo tiene la factura resumida?</b> Es lo que tiene la mayoría de las personas, y la revisión necesita la factura detallada para funcionar bien. <button type="button" class="secondary" onclick="showPath('summary');document.getElementById('start').scrollIntoView({behavior:'smooth'})">Obtener la carta para pedir la factura detallada</button></div>
+    <p class="small">Si es nuevo en esto: un EOB es el resumen que su aseguradora envía después de un reclamo, por correo o en su aplicación, con lo que pagó y lo que dice que usted debe. En Medicare, el mismo documento se llama Aviso Resumen de Medicare (Medicare Summary Notice).</p>
+    <label class="check"><input type="checkbox" id="e-dup"> El mismo servicio, examen o artículo aparece más de una vez</label>
+    <label class="check"><input type="checkbox" id="e-never"> Hay un servicio, examen o suministro en la factura que nunca recibí</label>
+    <label class="check"><input type="checkbox" id="e-qty"> Una cantidad parece incorrecta, como 10 de algo cuando recibí 1</label>
+    <label class="check"><input type="checkbox" id="e-visit"> La visita se factura como larga o compleja, pero fue corta y simple</label>
+    <label class="check"><input type="checkbox" id="e-facility"> Hay un cargo por uso de instalaciones (facility fee), o un cargo de sala de emergencias totalmente fuera de proporción con la atención recibida</label>
+    <p class="small" style="margin:2px 0 8px 26px">Regla práctica: si el cargo por uso de instalaciones es mayor que todo el resto de la factura junto, marcar esta casilla. Ese cargo es lo que cobran por entrar al lugar, y es uno de los cargos más negociables en una factura de emergencias.</p>
+    <label class="check"><input type="checkbox" id="e-oon"> Un médico o proveedor que no elegí me atendió, y está fuera de la red</label>
+    <label class="check"><input type="checkbox" id="e-eob"> La factura dice que debo más de lo que mi EOB (Explanation of Benefits) dice que debo</label>
+    <label class="check"><input type="checkbox" id="e-gfe"> No tenía seguro o pagué por mi cuenta, y la factura supera en $400 o más el estimado escrito que recibí antes</label>
+    <div class="btnrow"><button type="button" onclick="runErrorScan()">Ejecutar la revisión</button></div>
+    <div id="scan-result" class="result info"></div>
+    <pre id="scan-out" style="display:none" tabindex="0">Su resumen de disputa aparecerá aquí después de ejecutar la revisión.</pre>
+    <div class="btnrow" id="scan-copyrow" style="display:none"><button type="button" class="ghost" onclick="copyPre('scan-out')">Copiar mi resumen de disputa</button></div>
+  </section>
+
+
+
+  <section id="tools">
+    <h2>Encontrar su herramienta</h2>
+    <p class="sub">Elegir su problema. Cada uno abre la herramienta creada para ese problema, en su propia página, con la guía en lenguaje simple debajo. La revisión rápida de abajo sigue reuniendo todo en una sola página, si se prefiere así.</p>
+    <div class="steps">
+      <a class="step" href="appeal-letter-guide.html"><b>Mi reclamo fue negado</b><br>Crear la carta de apelación y obtener su fecha límite exacta.<br><span class="go">Abrir el generador de apelaciones</span></a>
+      <a class="step" href="bill-vs-eob.html"><b>La factura y mi EOB no coinciden</b><br>Comparar cada línea, encontrar duplicados y diferencias, y obtener el guion para la llamada.<br><span class="go">Abrir la herramienta de comparación</span></a>
+      <a class="step" href="hospital-financial-assistance.html"><b>No puedo pagar esta factura</b><br>Revisar si el hospital puede cancelar parte o la totalidad de la deuda.<br><span class="go">Abrir el verificador de ayuda financiera</span></a>
+      <a class="step" href="good-faith-estimate-dispute.html"><b>La factura supera por mucho el estimado</b><br>Revisar la regla de disputa de $400 y su fecha límite de 120 días.<br><span class="go">Abrir el verificador de disputas</span></a>
+      <a class="step" href="surprise-bill-rights.html"><b>Fue una factura sorpresa</b><br>Atención de emergencia o un médico que no eligió: sus derechos bajo la ley No Surprises Act, más la revisión de 60 segundos.<br><span class="go">Revisar sus derechos</span></a>
+      <a class="step" href="medical-bill-in-collections.html"><b>Ya pasó a cobranzas</b><br>Validar la deuda y obtener la factura detallada antes de pagar algo.<br><span class="go">Empezar aquí</span></a>
+    </div>
+  </section>
+
+
+
+  <section id="allsteps">
+    <h2>Cómo funciona</h2>
+    <div class="steps">
+      <div class="step"><b>0. Revisión rápida.</b><br>Tres números de su factura y su EOB. Una respuesta directa en cerca de un minuto: ¿los montos coinciden o hay una diferencia que vale la pena disputar?</div>
+      <div class="step"><b>1. Evaluación inicial.</b><br>Responder cinco preguntas. Obtener el primer paso correcto para su situación, en el orden correcto.</div>
+      <div class="step"><b>2. Revisión de ayuda financiera.</b><br>Ver si su ingreso puede calificar para ayuda financiera del hospital antes de pagar algo.</div>
+      <div class="step"><b>3. Creador de apelaciones.</b><br>Ingresar los datos de su carta de negación. Obtener una carta de apelación terminada, una lista de documentos y su fecha límite.</div>
+      <div class="step"><b>4. Comparación de factura y EOB.</b><br>Alinear cada cargo de la factura con el EOB. Marca duplicados y montos que no coinciden, y luego prepara el guion para la llamada.</div>
+      <div class="step"><b>5. Verificador de estimados.</b><br>¿Sin seguro o pagando por su cuenta? Comparar su factura final con su Estimado de Buena Fe (Good Faith Estimate) y ver si se puede disputar la diferencia.</div>
+    </div>
+    <p class="small" style="margin-top:14px">Esta herramienta ofrece información general y ayuda con documentos. No es asesoría legal ni asesoría médica. Su carta de negación y los documentos de su plan son los que determinan sus derechos y fechas límite exactos.</p>
+  </section>
+
+      <div class="chapter" aria-hidden="true"><b>Revisar</b><span>si las cuentas de su factura son correctas</span></div>
+  <section class="cv" id="quickcheck">
+    <h2>La revisión de 60 segundos</h2>
+    <p class="sub">Antes de cualquier formulario largo, responder con dos números. El monto que la factura dice que usted debe, y el monto que su Explicación de Beneficios (EOB) dice que usted debe. Si esos dos números no coinciden, esa diferencia es lo primero que hay que disputar, y todavía no debería pagarse. Si es nuevo en esto: un EOB es el resumen que su aseguradora envía después de un reclamo, por correo o en su aplicación, con lo que pagó y lo que dice que usted debe. En Medicare, el mismo documento se llama Aviso Resumen de Medicare (Medicare Summary Notice), y también funciona aquí.</p>
+    <div class="grid">
+    <label class="check"><input type="checkbox" id="q-noeob"> Todavía no tengo mi EOB, o no encuentro ese número</label>
+      <div><label for="q-bill">Monto que la factura dice que usted debe ($)</label><input id="q-bill" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Ejemplo: 2945" enterkeyhint="next"></div>
+      <div><label for="q-eob">Monto que su EOB dice que usted debe ($)</label><input id="q-eob" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Ejemplo: 492" enterkeyhint="next"></div>
+      <div><label for="q-billed">Monto total facturado, si lo sabe ($, opcional)</label><input id="q-billed" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Ejemplo: 5110" enterkeyhint="next"></div>
+    </div>
+    <div class="btnrow"><button type="button" onclick="runQuickRevisar()">Ejecutar la revisión rápida</button></div>
+    <div id="q-result" class="result info"></div>
+    <p class="small">No se carga nada. Esto funciona en su navegador, como todo lo demás en esta página.</p>
+  </section>
+
+  <section class="tint cv" id="examples">
+    <h2>Lo que una revisión puede encontrar</h2>
+    <p class="sub">Números de ejemplo, patrones reales. Estos son los hallazgos que hacen que el esfuerzo valga la pena.</p>
+    <div class="steps">
+      <div class="step"><b>Un duplicado de $2,400.</b><br>Una resonancia magnética (MRI) facturada dos veces el mismo día, con el mismo código. El EOB dice $0 de deuda en la segunda línea, pero la factura sigue pidiendo los $2,400 completos. Una llamada telefónica con el guion de comparación de abajo es toda la disputa.<br><button type="button" class="secondary" style="margin-top:10px" onclick="runExampleMatch()">Ver estas líneas en la herramienta de comparación</button></div>
+      <div class="step"><b>Una fecha límite de la que casi nadie se entera.</b><br>A Jordan Smith le negaron una resonancia magnética (MRI) el 1 de octubre. Un plan privado permite 180 días para apelar, así que la fecha límite es el 30 de marzo de 2027. Si se pasa esa fecha, la negación queda firme, aunque haya sido incorrecta.<br><button type="button" class="secondary" style="margin-top:10px" onclick="loadSample()">Cargar esta apelación de ejemplo</button></div>
+      <div class="step"><b>Una cancelación de deuda escondida a plena vista.</b><br>Un hogar de 4 personas que gana $52,000 al año está en cerca del 158 por ciento del nivel federal de pobreza de 2026. Muchos hospitales sin fines de lucro ofrecen ayuda financiera completa al 200 por ciento o menos. La mayoría de las personas que califican nunca la solicitan.<br><button type="button" class="secondary" style="margin-top:10px" onclick="runExampleAssistance()">Ejecutar este ejemplo de ayuda financiera</button></div>
+    </div>
+  </section>
+
+  <section class="stepsec cv" id="triage">
+    <h2>Paso 1: ¿Realmente debe esta factura?</h2>
+    <p class="small backpath"><a href="#start">Volver a mi camino</a></p>
+    <p class="sub">Marcar todo lo que se parezca a su situación.</p>
+    <label class="check"><input type="checkbox" id="t-denied"> El seguro negó mi reclamo, o negó un tratamiento que mi médico ordenó</label>
+    <label class="check"><input type="checkbox" id="t-er"> Fue atención de emergencia, o un médico que no elegí me atendió en un hospital de mi red</label>
+    <label class="check"><input type="checkbox" id="t-gfe"> No tenía seguro o pagué por mi cuenta, y recibí un estimado de costo por escrito antes de la atención</label>
+    <label class="check"><input type="checkbox" id="t-mismatch"> La factura dice que debo más de lo que mi Explicación de Beneficios dice que debo</label>
+    <label class="check"><input type="checkbox" id="t-hardship"> Pagar esta factura sería una verdadera dificultad económica para mi hogar</label>
+    <div class="btnrow"><button type="button" onclick="runTriage()">Ver mis primeros pasos</button></div>
+    <div id="triage-result" class="result info"></div>
+  </section>
+
+      <div class="chapter" aria-hidden="true"><b>Corregir</b><span>las herramientas, en orden</span></div>
+  <section class="stepsec cv" id="assistance">
+    <h2>Paso 2: ¿Podría el hospital cancelar parte de esta deuda?</h2>
+    <p class="sub">Los hospitales sin fines de lucro deben tener una política de ayuda financiera, y esta revisión está hecha para facturas de hospitales sin fines de lucro. Los hospitales con fines de lucro y los grupos de médicos independientes no están obligados a tener una, pero muchos dan descuentos si se les pide, así que vale la pena pedir de cualquier forma. Muchos pacientes que califican nunca la solicitan. Esta revisión usa las guías federales de pobreza de 2026 para los 48 estados contiguos y DC. Cada hospital fija sus propios límites de ingreso, a menudo entre el 200 y el 300 por ciento del nivel de pobreza, así que esto debe tomarse como una señal fuerte, no como una garantía.</p>
+    <div class="grid">
+      <div>
+        <label for="hh-org">¿Quién envió esta factura?</label>
+        <select id="hh-org"><option value="nonprofit">Hospital sin fines de lucro</option><option value="forprofit">Hospital con fines de lucro o un grupo de médicos</option><option value="unsure">No estoy seguro</option></select>
+      </div>
+      <div>
+        <label for="hh-size">Personas en el hogar del paciente</label>
+        <select id="hh-size">
+          <option value="1" seleccionado>1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+          <option value="7">7</option><option value="8">8</option><option value="9">9 o más</option>
+        </select>
+      </div>
+      <div>
+        <label for="hh-income">Ingreso anual del hogar del paciente, antes de impuestos</label>
+        <input id="hh-income" inputmode="decimal" type="number" min="0" step="100" placeholder="Ejemplo: 52000" enterkeyhint="next">
+        <p class="small">Este número nunca sale de su dispositivo. Solo se compara con la tabla federal de pobreza. Si se está completando esto por un padre, una madre u otra persona, usar el hogar y el ingreso de esa persona, no los suyos.</p>
+      </div>
+    </div>
+    <div class="btnrow"><button type="button" onclick="runAssistance()">Revisar mi rango</button></div>
+    <div id="assistance-result" class="result info"></div>
+
+    <h3 style="margin:22px 0 6px" id="assist-letter">Luego preparar la solicitud, por escrito</h3>
+    <p class="sub">Los hospitales toman en serio las solicitudes escritas. Completar esto después de la revisión de arriba e imprimir o copiar la carta.</p>
+    <div class="grid">
+      <div><label for="a-name">Su nombre completo</label><input id="a-name" autocomplete="name" placeholder="Jordan Smith" enterkeyhint="next"></div>
+      <div><label for="a-hospital">Nombre del hospital</label><input id="a-hospital" placeholder="Ejemplo: St. Augustine General" enterkeyhint="next"></div>
+      <div><label for="a-account">Número de cuenta o de estado de cuenta (si lo tiene)</label><input id="a-account" placeholder="De la factura" enterkeyhint="next"></div>
+      <div><label for="a-amount">Monto de la factura ($)</label><input id="a-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Ejemplo: 2945" enterkeyhint="next"></div>
+    </div>
+    <div class="btnrow"><button type="button" onclick="buildAssistLetter()">Preparar mi solicitud de ayuda</button></div>
+    <pre id="assist-out" tabindex="0">Su carta de solicitud de ayuda aparecerá aquí.</pre>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('assist-out')">Copiar la carta</button></div>
+  </section>
+
+  <section class="stepsec cv" id="decoder">
+    <h2>Leer mi carta de negación</h2>
+    <p class="sub">Parece que las cartas de negación están escritas en códigos a propósito. Pegar la carta, o el texto del portal de su aseguradora o de su EOB, y esta herramienta explica los códigos en palabras simples y señala el paso correcto. La carta queda en su dispositivo. No se carga nada, y nunca se adivina una fecha límite ni un monto: las fechas y los montos de abajo se copian de su propio texto para que los pueda revisar.</p>
+    <label for="deny-text">Pegar aquí la carta de negación o el texto del EOB</label>
+    <textarea id="deny-text" rows="6" placeholder="Pegar aquí el texto de la carta. Los códigos pequeños junto a las cantidades, como CO-50 o PR-1, son la parte que más importa."></textarea>
+    <div class="btnrow"><button type="button" onclick="runDecoder()">Leer mi carta</button> <button type="button" class="ghost" onclick="loadSampleDenial()">Ver una carta de ejemplo</button></div>
+    <div id="decoder-result" class="result info"></div>
+    <h3 style="margin:20px 0 6px">¿Solo tiene un código?</h3>
+    <div class="grid">
+      <div><label for="code-input">Código de su carta (como CO-50 o PR-1)</label><input id="code-input" placeholder="Ejemplo: CO-197" enterkeyhint="next"></div>
+    </div>
+    <div class="btnrow"><button type="button" class="ghost" onclick="lookupCode()">Buscar este código</button></div>
+    <div id="code-result" class="result info"></div>
+  </section>
+  <section class="stepsec cv" id="appeal">
+    <h2>Paso 3: Crear su apelación</h2>
+    <p class="small backpath"><a href="#start">Volver a mi camino</a></p>
+    <p class="sub">Copiar los datos de su carta de negación. En la mayoría de los planes privados y del Mercado (Marketplace), hay 180 días desde el aviso de negación para presentar una apelación interna. Medicare y Medicaid usan plazos más cortos, y la calculadora de fechas límite de abajo se ajusta a su tipo de plan. Su carta sigue siendo la fuente que cuenta, así que ingresar la fecha límite que indique su carta, si trae una.</p>
+    <div class="btnrow" style="margin:0 0 8px"><button type="button" class="secondary" onclick="loadSample()">Cargar el caso de ejemplo (Jordan Smith)</button></div>
+    <div class="grid">
+      <div><label for="f-name">Su nombre completo</label><input id="f-name" autocomplete="name" placeholder="Jordan Smith" enterkeyhint="next"></div>
+      <div><label for="f-insurer">Compañía de seguros</label><input id="f-insurer" placeholder="Ejemplo: Blue Cross" enterkeyhint="next"></div>
+      <div><label for="f-claim">Número de reclamo o referencia de la negación</label><input id="f-claim" placeholder="De la carta de negación" enterkeyhint="next"></div>
+      <div><label for="f-provider">Médico o centro de atención</label><input id="f-provider" placeholder="Quién brindó u ordenó la atención" enterkeyhint="next"></div>
+      <div><label for="f-service">Servicio o tratamiento denegado</label><input id="f-service" placeholder="Ejemplo: MRI de la parte baja de la espalda" enterkeyhint="next"></div>
+      <div><label for="f-dos">Fecha del servicio, o fecha en que se pidió la atención</label><input id="f-dos" type="date" enterkeyhint="next"></div>
+      <div><label for="f-denial-date">Fecha de la carta de denegación</label><input id="f-denial-date" type="date" onchange="calcDeadline()" enterkeyhint="next"></div>
+      <div>
+        <label for="f-plan">Tipo de plan</label>
+        <select id="f-plan">
+          <option value="private">Plan privado o del trabajo</option>
+          <option value="marketplace">Plan del Mercado de seguros</option>
+          <option value="medicareadv">Medicare Advantage</option>
+          <option value="medicare">Medicare Original</option>
+          <option value="medicaid">Medicaid de atención administrada</option>
+          <option value="medicaidffs">Medicaid de pago por servicio (sin plan)</option>
+          <option value="other">Otro, o no está seguro</option>
+        </select>
+        <p class="small">La opción de Medicaid de arriba es la de atención administrada. Medicaid de pago por servicio no pasa por la apelación del plan y va directo a una audiencia imparcial del estado, por lo general dentro de los 90 días del aviso (42 CFR 431.221(d)).</p>
+      </div>
+      <div>
+        <label for="f-reason">¿Por qué dijeron que no?</label>
+        <select id="f-reason">
+          <option value="mednec">No es médicamente necesario</option>
+          <option value="noauth">Sin autorización previa</option>
+          <option value="coding">Error de códigos o de facturación</option>
+          <option value="notcovered">Servicio no cubierto por mi plan</option>
+          <option value="oon">Fuera de la red</option>
+          <option value="other">Otra razón</option>
+        </select>
+      </div>
+    </div>
+    <details class="optdetails"><summary>Detalles que fortalecen la carta (opcional)</summary>
+    <div class="grid" style="margin-top:10px">
+      <div><label for="f-member">Número de miembro (opcional)</label><input id="f-member" placeholder="De su tarjeta del seguro" enterkeyhint="next"></div>
+    </div>
+    <label for="f-facts">Algo específico que apoye su caso, en sus propias palabras (opcional)</label>
+    <textarea id="f-facts" placeholder="Ejemplo: Ya probé 8 semanas de terapia física y mis síntomas empeoraron. Mi médico lo documentó el 3 de marzo."></textarea>
+    <label for="f-deadline">Fecha límite en su carta de denegación (opcional)</label>
+    <input id="f-deadline" type="date" onchange="calcDeadline()" enterkeyhint="next">
+    </details>
+    <div id="deadline-result" class="result warn"></div>
+    <div class="btnrow">
+      <button type="button" onclick="buildLetter()">Armar mi paquete de apelación</button>
+      <button type="button" class="secondary" onclick="saveLocal()">Guardar en este dispositivo</button>
+      <button type="button" class="danger" onclick="clearLocal()">Borrar todo</button>
+    </div>
+    <h3>Su carta de apelación</h3>
+    <pre id="letter" tabindex="0">Su carta aparecerá aquí.</pre>
+    <h3>Lista de documentos: enviar estos con la apelación</h3>
+    <div id="checklist" class="small">Su lista aparecerá aquí después de armar su paquete.</div>
+    <div class="btnrow">
+      <button type="button" class="ghost" onclick="copyLetter()">Copiar la carta</button>
+      <button type="button" class="secondary" onclick="downloadLetter()">Descargar la carta (.txt)</button>
+      <button type="button" class="ghost" onclick="window.print()">Imprimir</button>
+    </div>
+    <p class="small" style="margin-top:12px">Privacidad: esta página guarda información solo en su propio navegador si toca Guardar en este dispositivo. No se sube nada. Borrar todo elimina la copia guardada. Si su aseguradora sigue diciendo que no después de su apelación interna, por lo general tiene derecho a una revisión externa por parte de un revisor independiente, y la decisión del revisor obliga al plan. Según la norma federal, tiene 4 meses desde el aviso de denegación final para pedirla, y algunos estados tienen plazos más cortos, así que no conviene dejar pasar una denegación final. Su carta de denegación y el departamento de seguros de su estado pueden indicarle cómo presentarla. La línea de ayuda No Surprises Help Desk es <a href="tel:+18009853059">1-800-985-3059</a>.</p>
+    <p class="small"><b>¿Caso urgente?</b> Si esperar pudiera dañar gravemente su salud, pida una apelación acelerada y explique por qué por escrito. Los planes privados deben decidir las apelaciones urgentes lo antes posible, a más tardar en 72 horas, y la revisión externa acelerada existe bajo las mismas normas federales (45 CFR 147.136). Los planes Medicare Advantage deben decidir las reconsideraciones aceleradas dentro de 72 horas cuando una demora pudiera poner en peligro la salud.</p>
+  </section>
+
+  <section class="stepsec cv" id="matcher">
+    <h2>Paso 4: Comparar la factura con el EOB</h2>
+    <p class="small backpath"><a href="#start">Volver a mi camino</a></p>
+    <p class="sub">Agregar una fila por cada línea de la factura. El monto del EOB es lo que su seguro dice que debe por esa línea. Si la factura pide más, esa diferencia es su primera disputa. En Medicare, usar el Resumen de Medicare (Medicare Summary Notice) donde esta página dice EOB. Es la misma idea: lo que el programa dice que debe, línea por línea. Las filas con el mismo código, la misma fecha y el mismo monto facturado se marcan como posibles duplicados. ¿Poco tiempo? Ingresar solo las tres líneas más grandes de la factura y los montos de sus avisos. La herramienta compara línea por línea, así que una entrada parcial igual detecta los errores más grandes.</p>
+    <div id="match-rows"></div>
+    <div class="btnrow">
+      <button type="button" class="secondary" onclick="addMatchRow()">Agregar una línea de la factura</button>
+      <button type="button" class="secondary" onclick="loadMatchSample()">Cargar líneas de ejemplo</button>
+      <button type="button" onclick="runMatcher()">Revisar mi factura</button>
+    </div>
+    <div id="match-result" class="result info"></div>
+    <h3>Guion de llamada al proveedor</h3>
+    <pre id="match-script" tabindex="0">Su guion de llamada aparecerá aquí después de revisar la factura.</pre>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyScript()">Copiar el guion</button></div>
+  </section>
+
+  <section class="stepsec cv" id="gfe">
+    <h2>Paso 5: ¿Factura más alta que su estimado? (Revisión del estimado de buena fe, Good Faith Estimate)</h2>
+    <p class="small backpath"><a href="#start">Volver a mi camino</a></p>
+    <p class="sub">Para pacientes sin seguro, o que eligieron pagar por su cuenta. Si su factura final de un proveedor es al menos $400 más que el estimado de buena fe (Good Faith Estimate) por escrito de ese proveedor, las normas federales por lo general le permiten disputar la factura mediante el proceso de disputa entre paciente y proveedor, dentro de los 120 días de la primera factura. Guardar ambos documentos, son todo el caso. La prueba de los $400 se aplica por proveedor, contra el estimado de ese mismo proveedor. Si su atención llegó en facturas separadas del centro, el cirujano y la anestesia, usar Agregar otra factura de proveedor abajo e ingresar cada una con su propio estimado, factura y fecha de primera factura. Cada una tiene su propio plazo y su propia carta.</p>
+    <div class="grid">
+      <div><label for="g-name">Su nombre (va en la carta)</label><input id="g-name" autocomplete="name" placeholder="Su nombre completo" enterkeyhint="next"></div>
+      <div><label for="g-account">Número de cuenta de la factura (opcional)</label><input id="g-account" placeholder="De la factura" enterkeyhint="next"></div>
+      <div><label for="g-provider">Proveedor o centro de atención</label><input id="g-provider" placeholder="Ejemplo: North Florida Surgery Center" enterkeyhint="next"></div>
+      <div><label for="g-estimate">Monto del estimado de buena fe (Good Faith Estimate) ($)</label><input id="g-estimate" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Ejemplo: 1800" enterkeyhint="next"></div>
+      <div><label for="g-bill">Monto de la factura final ($)</label><input id="g-bill" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Ejemplo: 2650" enterkeyhint="next"></div>
+      <div><label for="g-billdate">Fecha de la primera factura</label><input id="g-billdate" type="date" enterkeyhint="next"></div>
+    </div>
+    <details class="optdetails"><summary>Facturas de otros proveedores de la misma visita (opcional)</summary>
+    <div id="gfe-extra"></div>
+    <div class="btnrow"><button type="button" class="secondary" onclick="addGFERow()">Agregar otra factura de proveedor</button></div>
+    </details>
+    <div class="btnrow"><button type="button" onclick="runGFE()">Revisar la diferencia</button></div>
+    <div id="gfe-result" class="result info"></div>
+    <label for="gfe-out" style="margin-top:14px">Su carta de disputa (se crea cuando una factura pasa la prueba de los $400)</label>
+    <textarea id="gfe-out" readonly placeholder="Hacer la revisión de arriba. Si la factura de un proveedor supera su estimado por $400 o más, su carta de disputa aparece aquí."></textarea>
+    <h3>Antes de presentarla, tener estas cuatro cosas</h3>
+    <label class="check"><input type="checkbox" id="gfc-1"> El estimado de buena fe (Good Faith Estimate) por escrito</label>
+    <label class="check"><input type="checkbox" id="gfc-2"> La factura final detallada</label>
+    <label class="check"><input type="checkbox" id="gfc-3"> La primera factura, con su fecha (sus 120 días corren desde esa fecha)</label>
+    <label class="check"><input type="checkbox" id="gfc-4"> Una nota de cuándo se llamó al proveedor por la factura y con quién se habló</label>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('gfe-out')">Copiar la carta</button></div>
+  </section>
+
+  <section class="card stepsec cv" id="wall">
+    <h2>Paso 6: Si llega a un punto sin salida</h2>
+    <p class="sub">Tres salidas para cuando los primeros pasos no funcionan, más la ayuda humana gratuita que existe para cada una. DueEasy no puede presentar nada por usted, así que este paso le da la puerta exacta a la que tocar.</p>
+
+    <h3 style="margin-top:18px">Su apelación fue denegada otra vez: pedir una revisión externa</h3>
+    <p>Después de una denegación interna final, la mayoría de los miembros de planes privados y del Mercado de seguros pueden pedir una revisión externa: un revisor independiente que no trabaja para su plan lee el caso, y la decisión obliga al plan. En un estudio de cuatro estados sobre estas revisiones, cerca del 46 por ciento de las denegaciones fueron revocadas. Casi nadie la pide, en gran parte porque nadie les dice que ese derecho existe. Según la norma federal, tiene 4 meses desde el aviso de denegación final para pedirla, y algunos estados tienen plazos más cortos.</p>
+    <div class="grid">
+      <div><label for="x-final-date">Fecha de la carta de denegación final</label><input id="x-final-date" type="date" enterkeyhint="next"></div>
+    </div>
+    <div class="btnrow"><button type="button" onclick="calcExternal()">Calcular mi fecha límite de revisión externa</button></div>
+    <div id="x-result" class="result info"></div>
+    <p class="small">Cómo presentarla y qué enviar: <a href="https://www.healthcare.gov/appeal-insurance-company-decision/external-review/" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>Guía de revisión externa de HealthCare.gov</a>. Enviar la carta de denegación final, su apelación interna y todo lo que adjuntó, y sus registros médicos del servicio. Si su caso es una pelea difícil por necesidad médica, un administrador de casos humano y gratuito puede ser mejor que cualquier plantilla: la Patient Advocate Foundation, <a href="tel:+18005325274">1-800-532-5274</a>, acepta casos de denegación de personas con condiciones graves o crónicas.</p>
+
+    <h3 style="margin-top:22px">Atascado porque solo tiene una factura resumida: pedir la factura detallada</h3>
+    <p>Los pasos 1 y 4 necesitan la factura detallada con códigos, y a la mayoría de las personas solo le envían un resumen. Tiene derecho a la factura detallada completa. Generar la solicitud, luego enviarla y guardar la prueba.</p>
+    <div class="grid">
+      <div><label for="w-name">Su nombre completo</label><input id="w-name" autocomplete="name" placeholder="Su nombre" enterkeyhint="next"></div>
+      <div><label for="w-provider">Oficina de facturación del hospital o proveedor</label><input id="w-provider" placeholder="Ejemplo: St. Augustine Imaging" enterkeyhint="next"></div>
+      <div><label for="w-account">Número de cuenta o de estado de cuenta (si lo tiene)</label><input id="w-account" placeholder="De la factura resumida" enterkeyhint="next"></div>
+    </div>
+    <div class="btnrow"><button type="button" onclick="buildItemized()">Generar la carta de solicitud</button></div>
+    <pre id="itemized-out" tabindex="0">Su carta de solicitud aparecerá aquí.</pre>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('itemized-out')">Copiar la carta</button></div>
+
+    <h3 style="margin-top:22px">La factura es válida pero no puede pagarla: negociarla</h3>
+    <p>Si debe el dinero y la ayuda financiera no aplica, el monto todavía suele ser negociable. En saldos negociables, los defensores suelen buscar un 30 a 40 por ciento de descuento por un pago único completo. Los montos fijados por un contrato de seguro, como un deducible dentro de la red, por lo general no se pueden mover. Reglas: nunca aceptar en la primera llamada, pedir el plan de pagos sin intereses del propio hospital en vez de una tarjeta de crédito médica, y obtener cualquier acuerdo por escrito antes de pagar un centavo.</p>
+    <div class="grid">
+      <div><label for="w-kind">¿Qué tipo de monto es este?</label><select id="w-kind"><option value="" seleccionado>Elegir una opción...</option><option value="negotiable">Pago por cuenta propia, fuera de la red, o no fijado por un contrato</option><option value="contract">Deducible o coseguro dentro de la red, según mi EOB</option><option value="medicare">Medicare, el proveedor aceptó la asignación</option><option value="medicare-nonassign">Medicare, el proveedor NO aceptó la asignación</option></select></div>
+      <div><label for="w-amount">Monto de la factura que está negociando ($)</label><input id="w-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Ejemplo: 2945" enterkeyhint="next"></div>
+    </div>
+    <div class="btnrow"><button type="button" onclick="buildNegotiation()">Generar el guion de llamada</button></div>
+    <pre id="negotiation-out" tabindex="0">Su guion de llamada aparecerá aquí.</pre>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('negotiation-out')">Copiar el guion</button></div>
+
+    <h3 style="margin-top:22px">Ayuda humana gratuita, según el problema</h3>
+    <ul style="margin:6px 0;padding-left:20px;line-height:1.7">
+      <li><b>No sabe por dónde empezar, o no tiene computadora:</b> marcar <a href="tel:211">211</a>. Es gratis y confidencial, y una persona real puede repasar estos mismos pasos con usted y encontrar ayuda local cerca de usted.</li>
+      <li><b>Demanda, embargo de sueldo, o un cobrador que rompió las reglas:</b> <a href="https://www.lawhelp.org" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>LawHelp.org</a> encuentra ayuda legal gratuita por código postal. La defensa contra deudas médicas es un caso típico de ayuda legal.</li>
+      <li><b>Trámites de ayuda financiera del hospital:</b> <a href="https://dollarfor.org/what-we-do/" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>Dollar For</a>, una organización sin fines de lucro gratuita, completa la solicitud del hospital, la presenta y hace el seguimiento por usted después de una breve evaluación.</li>
+      <li><b>Copago de medicamentos que no puede pagar:</b> <a href="https://totalassist.org/how-totalassist-helps-you/" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>TotalAssist</a> ofrece ayuda económica para copagos, primas y cargos del día del tratamiento en muchas condiciones.</li>
+      <li><b>La aseguradora ignora los plazos o actúa de mala fe:</b> presentar una queja gratuita ante el departamento de seguros de su estado a través del <a href="https://content.naic.org/state-insurance-departments" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>directorio de la NAIC</a>. Los problemas con planes del trabajo también pueden ir a los asesores de beneficios del Departamento de Trabajo de EE. UU. al <a href="tel:+18664443272">1-866-444-3272</a>.</li>
+      <li><b>Factura sorpresa que nadie arregla:</b> la línea de ayuda No Surprises Help Desk, <a href="tel:+18009853059">1-800-985-3059</a>, or <a href="https://www.cms.gov/nosurprises/consumers" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>cms.gov/nosurprises</a>.</li>
+    </ul>
+  </section>
+
+  <section class="cv" id="paycalc">
+    <h2>Paso final: ¿Cuánto debería pagar en realidad?</h2>
+    <p class="small backpath"><a href="#start">Volver a mi camino</a></p>
+    <p class="sub">Hacer esto después de la revisión de errores y la revisión de ayuda financiera, sobre el monto que quede. Le da una oferta inicial para un pago único, un monto mensual razonable para un plan de pagos y el guion de llamada exacto, incluido qué decir cuando facturación presiona. Una condición primero: si este monto es su deducible o coseguro dentro de la red, directo de un EOB, ese número lo fija su contrato de seguro y el hospital por lo general no puede descontarlo. Esta calculadora es para saldos de pago por cuenta propia, facturas fuera de la red y otros montos no fijados por un contrato.</p>
+    <div class="grid">
+      <div><label for="p-kind">¿Qué tipo de monto es este?</label><select id="p-kind"><option value="" seleccionado>Elegir una opción...</option><option value="negotiable">Pago por cuenta propia, fuera de la red, o no fijado por un contrato</option><option value="contract">Deducible o coseguro dentro de la red, según mi EOB</option><option value="medicare">Medicare, y el proveedor aceptó la asignación</option><option value="medicare-nonassign">Medicare, y el proveedor NO aceptó la asignación</option></select></div>
+      <div><label for="p-amount">Monto que queda en la factura ($)</label><input id="p-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Ejemplo: 2945" enterkeyhint="next"></div>
+      <div><label for="p-monthly">Lo máximo que puede pagar por mes ($)</label><input id="p-monthly" inputmode="decimal" type="number" min="0" step="1" placeholder="Ejemplo: 75" enterkeyhint="next"></div>
+    </div>
+    <div class="btnrow"><button type="button" onclick="runPayCalc()">Ver mis números y mi guion</button></div>
+    <div id="pay-result" class="result info"></div>
+    <pre id="pay-out" tabindex="0">Sus números y su guion de llamada aparecerán aquí.</pre>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('pay-out')">Copiar el guion</button></div>
+    <p class="small">Reglas básicas incluidas en el guion: nunca aceptar en la primera llamada, pedir el plan sin intereses del propio hospital en vez de una tarjeta de crédito médica, y obtener cualquier acuerdo por escrito antes de pagar algo.</p>
+  </section>
+
+      <div class="chapter" aria-hidden="true"><b>Pruebas</b><span>lo que pasa cuando nadie revisa</span></div>
+  <section class="tint cv" id="horror">
+    <h2>Facturas reales. Historias reales de terror.</h2>
+    <p class="sub">Cada una de estas fue reportada por un medio de noticias importante, y en cada una la primera factura resultó no ser la última palabra. Leerlas, y luego hacer la revisión gratuita de su propia factura. Toma cerca de un minuto.</p>
+    <div class="steps">
+      <div class="horrorcard"><span class="bignum">$540,842</span><b>Catorce semanas de diálisis.</b><br>Sov Valentine, de Montana, necesitaba diálisis tres días por semana. La clínica cobró $13,868 por sesión. Medicare paga cerca de $235 por la misma sesión. Su aseguradora pagó $16,242 y la clínica le facturó $524,600 por el resto, con vencimiento en 10 días. Después de que NPR y Kaiser Health News reportaron la historia, la clínica perdonó los $524,600.<span class="src">Fuente: <a href="https://www.cfpublic.org/2019-07-22/first-came-kidney-failure-then-there-was-the-540-842-bill-for-marcarysis" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>NPR y Kaiser Health News, Bill of the Month, julio de 2019</a>.</span><span class="lesson">La jugada: nunca tratar una factura de saldo como final. Presionar a la aseguradora por escrito sobre por qué no había una clínica dentro de la red disponible, disputar el saldo y escalar. Lo que terminó esto fue la presión externa una vez que la historia se hizo pública.</span></div>
+      <div class="horrorcard"><span class="bignum">$117,000</span><b>De un cirujano que nunca conoció.</b><br>Peter Drier tuvo una cirugía de cuello en Nueva York. Su propio cirujano aceptó cerca de $6,200 del seguro. Luego llegó una segunda factura: cerca de $117,000 de un cirujano asistente que no recordaba haber conocido, que estaba fuera de la red. No tuvo opción sobre quién lo asistía. La ley federal ahora apunta exactamente a esto: los cirujanos asistentes son servicios auxiliares, y ningún formulario de consentimiento puede renunciar a esa protección.<span class="src">Fuente: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>The New York Times, septiembre de 2014 (republicado por PNHP)</a>.</span><span class="lesson">La jugada: un proveedor que usted no eligió es una señal de alerta. La revisión lo marca.</span></div>
+      <div class="horrorcard"><span class="bignum">$629</span><b>Por una sola curita (Band-Aid).</b><br>Un papá en Connecticut llevó a su hija de un año a la sala de emergencias después de que se cortara una uña durante un corte en casa. El personal le puso una curita (Band-Aid) y los envió a casa. La factura fue de $629: $7 por la curita y $622 por una tarifa del centro, el cargo por entrar a la sala de emergencias. Esa sola factura llevó a Vox a reunir más de 1,600 facturas de salas de emergencias de lectores y publicar lo que los hospitales cobran en realidad.<span class="src">Fuente: <a href="https://www.cjr.org/q_and_a/sarah-kliff-vox.php" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>Investigación de facturas de salas de emergencias de Vox, 2016 a 2018, vía Columbia Journalism Review</a>.</span><span class="lesson">La jugada: pedir la factura detallada. El resumen esconde dónde está el dinero.</span></div>
+    </div>
+    <div class="btnrow"><a href="#errorscan" class="herobtn">Revisar ahora mi factura por estos errores</a></div>
+    <p class="small">Las historias son resúmenes de los reportajes enlazados en cada línea de fuente. Los montos son los montos facturados reportados por esos medios, no los montos que los pacientes pagaron al final.</p>
+  </section>
+      <div class="chapter" aria-hidden="true"><b>Terminar</b><span>llevar el control, y luego armar el paquete</span></div>
+  <section class="card cv" id="bills">
+    <h2>Mi registro de facturas</h2>
+    <p class="small backpath"><a href="#start">Volver a mi camino</a></p>
+    <p class="sub">Guardar cada factura aquí y marcar en qué punto está, para que nada quede olvidado en un cajón. La lista vive solo en este navegador en este dispositivo, igual que todo lo demás en esta página. No se sube nada.</p>
+    <div class="grid">
+      <div><label for="b-provider">Hospital o proveedor</label><input id="b-provider" placeholder="Ejemplo: St. Augustine Imaging" enterkeyhint="next"></div>
+      <div><label for="b-amount">Monto que pide la factura ($)</label><input id="b-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Ejemplo: 2945" enterkeyhint="next"></div>
+      <div><label for="b-status">En qué punto está esta factura</label>
+        <select id="b-status">
+          <option>Recién llegó</option>
+          <option>Revisando la factura</option>
+          <option>Apelación enviada</option>
+          <option>Esperando una decisión</option>
+          <option>Ayuda financiera solicitada</option>
+          <option>Negociando con facturación</option>
+          <option>En cobranzas</option>
+          <option>Demanda / papeles de la corte</option>
+          <option>Terminado: pagada</option>
+          <option>Terminado: no se debe</option>
+        </select></div>
+      <div><label for="b-deadline">Fecha límite a vigilar (si hay alguna)</label><input id="b-deadline" type="date" enterkeyhint="next"></div>
+      <div><label for="b-note">Nota para usted (opcional)</label><input id="b-note" placeholder="Ejemplo: el EOB dice que el paciente debe 492" enterkeyhint="next"></div>
+    </div>
+    <div class="btnrow"><button type="button" onclick="addBill()">Guardar esta factura</button></div>
+    <div id="bills-summary" class="result info" style="display:none"></div>
+    <div id="bills-list"></div>
+    <div id="bills-help"></div>
+    <p class="small"><b>Sus facturas se guardan solo en este navegador, en este dispositivo. DueEasy no tiene ninguna copia.</b> Si se borran los datos de este navegador, la lista se pierde, así que conviene descargar una copia de seguridad y guardarla con sus papeles. Consejo: cuando un paso de esta página le dé una fecha límite, copiar esa fecha en la factura aquí. Las fechas límite que guarde aquí se incluyen en la descarga del calendario del paquete de acción de abajo, con los mismos recordatorios de 7 días y 1 día.</p>
+    <div class="btnrow"><button type="button" class="ghost" onclick="exportBills()">Descargar una copia de seguridad de mis facturas</button> <button type="button" class="ghost" onclick="document.getElementById('bills-import').click()">Restaurar desde una copia de seguridad</button> <button type="button" class="danger" onclick="eraseBills()">Borrar mis facturas guardadas</button><input type="file" id="bills-import" accept=".json,application/json" style="display:none" onchange="importBills(this)"></div>
+  </section>
+
+  <section class="card cv" id="packet">
+    <h2>Su paquete de acción</h2>
+    <p class="small backpath"><a href="#start">Volver a mi camino</a></p>
+    <p class="sub">Cuando haya hecho las revisiones que necesita, esto reúne todo lo que preparó en esta página en un solo paquete para imprimir: el resultado de su revisión rápida, sus cartas, sus guiones y sus fechas límite, en el orden en que los lee una oficina de facturación.</p>
+    <div class="btnrow">
+      <button type="button" class="action" onclick="buildPacket()">Crear mi paquete de acción</button>
+    </div>
+    <div id="packet-result" class="result info"></div>
+    <h3>¿DueEasy le ayudó? Un solo toque, anónimo</h3>
+    <p class="small">Ninguna cantidad está ligada a usted. Estos conteos son la forma en que aprendemos si esto funciona, y los únicos números que podemos mostrar a las bibliotecas y organizaciones sin fines de lucro que podrían recomendar este sitio.</p>
+    <div class="btnrow" id="outcome-row">
+      <button type="button" class="ghost" onclick="reportOutcome('none',this)">Todavía sigo en eso</button>
+      <button type="button" class="ghost" onclick="reportOutcome('under100',this)">La factura bajó a menos de $100</button>
+      <button type="button" class="ghost" onclick="reportOutcome('100-500',this)">La factura bajó entre $100 y $500</button>
+      <button type="button" class="ghost" onclick="reportOutcome('500-2000',this)">La factura bajó entre $500 y $2,000</button>
+      <button type="button" class="ghost" onclick="reportOutcome('over2000',this)">La factura bajó más de $2,000</button>
+    </div>
+    <p class="small" id="outcome-thanks"></p>
+    <button type="button" class="ghost" id="outcome-share" style="display:none" onclick="shareOutcome()">Compartir su resultado (sin detalles, solo el rango)</button>
+    <div class="btnrow">
+      <button type="button" class="secondary" onclick="downloadICS()">Descargar mi recordatorio de fechas límite (.ics)</button>
+    </div>
+    <p class="small">El archivo de calendario agrega cada fecha límite que calculó en esta visita como un evento de todo el día, con recordatorios 7 días y 1 día antes. Se puede importar en Google Calendar, Apple Calendar u Outlook.</p>
+  </section>
+
+      <div class="chapter" aria-hidden="true"><b>Confianza y compartir</b><span>quién hizo esto, y cómo compartirlo</span></div>
+  <section class="card cv endmatter" id="about">
+    <h2>Quién está detrás de DueEasy</h2>
+    <p class="sub">DueEasy lo lleva una persona, no una empresa. Steve Hooten lo creó a través de PlannedAndPaid, su pequeña tienda en línea. Su trabajo diario es dirigir un equipo de revisión clínica de facturas en el área de integridad de pagos de salud, lo que significa leer facturas de hospital línea por línea y discutir qué se debería deber en realidad. Creó la herramienta que le hubiera gustado que los pacientes tuvieran al otro lado de esas llamadas.</p>
+    <p class="sub">¿Por qué es gratis? Las herramientas cuestan casi nada de mantener, no guardan datos para vender y no hay anuncios. Esta información no debería estar detrás de un pago.</p>
+    <p class="sub">¿Encontró una fecha límite incorrecta o una regla desactualizada? Eso importa más que cualquier otra cosa aquí. Se puede reportar con el formulario de comentarios de abajo y se corrige primero.</p>
+  </section>
+
+  <section class="card cv endmatter" id="feedback">
+    <h2>Cuéntenos qué funcionó</h2>
+    <p class="sub">DueEasy es nuevo y gratis. Dos minutos de comentarios ayudan a decidir qué se corrige después.</p>
+    <p><b>Importante:</b> el formulario de comentarios lo maneja Google, no esta página. Nunca escriba datos médicos reales en él. Sin nombres, sin números de reclamación, sin números de miembro, sin fechas de servicio, sin diagnósticos y sin copias de facturas o cartas. Solo comentarios generales, como qué paso usó y si le ayudó.</p>
+    <div class="btnrow"><a class="btnlink" href="https://docs.google.com/forms/d/e/1FAIpQLSesPrEIKbRcGJW8n59pe1u9hTYBMyBblXIOQ5w26iFNPdKM2g/viewform" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>Abrir el formulario de comentarios</a></div>
+  </section>
+
+<section class="card cv endmatter" id="about-checks">
+<h2>Lo que DueEasy revisa, en palabras simples</h2>
+<p><strong>Una reclamación negada no es el final.</strong> La mayoría de las negaciones se pueden apelar, y la fecha límite depende de su tipo de plan: 180 días para la mayoría de los planes privados y del Mercado, 60 para Medicare Advantage, 120 para Medicare Original. DueEasy calcula su fecha y prepara la carta de apelación. <a href="appeal-letter-guide.html">Leer la guía de apelaciones</a>.</p>
+<p><strong>Una factura de hospital puede calificar para ayuda financiera.</strong> Los hospitales sin fines de lucro deben tener programas de ayuda. La atención gratuita es común con ingresos iguales o menores al 200 por ciento del nivel federal de pobreza, y por lo general hay 240 días desde la primera factura para solicitarla. La herramienta de evaluación muestra dónde queda su hogar. <a href="hospital-financial-assistance.html">Leer la guía de ayuda financiera</a>.</p>
+<p><strong>La factura y el EOB deben coincidir.</strong> Cuando no coinciden, la diferencia suele ser una línea duplicada o una cantidad que su aseguradora ya dijo que usted no debe. La herramienta de comparación marca ambas cosas y suma la diferencia. <a href="bill-vs-eob.html">Leer la guía de comparación</a>.</p>
+<p><strong>Una factura de pago directo muy por encima de su estimado se puede disputar.</strong> Si la factura supera su Estimado de Buena Fe por $400 o más, se puede abrir una disputa federal dentro de 120 días. <a href="good-faith-estimate-dispute.html">Leer la guía de disputas</a>.</p>
+<p><strong>Las facturas sorpresa tienen sus propias reglas.</strong> La Ley Sin Sorpresas (No Surprises Act) limita muchos cargos de emergencia y fuera de la red a su tarifa dentro de la red, con una gran excepción: las ambulancias terrestres. <a href="surprise-bill-rights.html">Leer la guía de facturas sorpresa</a>.</p>
+<p><strong>Lo que queda a menudo se puede negociar.</strong> Después de los errores y la ayuda financiera, pedir una reducción específica funciona mejor que un plan de pagos por la cantidad completa. <a href="medical-bill-negotiation.html">Leer la guía de negociación</a>.</p>
+</section>
+<section class="card cv endmatter" id="install" style="display:none">
+<h2>Mantener DueEasy en su pantalla de inicio</h2>
+<p class="sub">Una disputa de factura dura semanas. Al agregar DueEasy a su pantalla de inicio, se abre como una aplicación, funciona incluso sin señal, y sus facturas y rutas guardadas quedan justo donde las dejó. Nada se sube a ningún servidor, lo instale o no.</p>
+<div class="btnrow"><button type="button" id="install-btn" onclick="installApp()">Agregar a la pantalla de inicio</button>
+<button type="button" class="ghost" onclick="dismissInstall()">No, gracias</button></div>
+<p class="small" id="install-ios" style="display:none">En iPhone: abrir esta página en Safari, tocar el botón Compartir y luego tocar "Agregar a la pantalla de inicio".</p>
+</section>
+<section class="card cv endmatter" id="share">
+<h2>¿Conoce a alguien con una factura médica que no sabe cómo pagar?</h2>
+<p class="sub">Envíele esta herramienta antes de que la pague. Así se corre la voz, y no le cuesta nada.</p>
+<div class="btnrow"><button type="button" onclick="copyDueEasyLink(this)">Copiar el enlace: dueeasy.com</button>
+<button type="button" class="secondary" onclick="shareSite(this)">Compartir DueEasy</button>
+<a style="display:inline-flex;align-items:center;background:#fff;color:var(--teal-dark);border:1.5px solid #bcd6d4;border-radius:12px;padding:12px 20px;font-weight:700;font-size:16px;text-decoration:none" href="mailto:?subject=Revisar%20that%20medical%20bill%20before%20you%20pay%20it&body=This%20free%20site%20checks%20a%20medical%20bill%20before%20you%20pay%20it.%20Appeal%20letters%2C%20hospital%20assistance%20screening%2C%20bill%20matching.%20Nothing%20you%20type%20leaves%20your%20device%3A%20https%3A%2F%2Fdueeasy.com%2F">Enviarlo por correo electrónico</a></div>
+</section>
+<script>
+function copyDueEasyLink(btn){
+  var done = function(){ var t = btn.textContent; btn.textContent = "Copied. Send it to them."; setTimeout(function(){ btn.textContent = t; }, 2600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText("https://dueeasy.com/").then(done, done); }
+  else { window.prompt("Copy this link:", "https://dueeasy.com/"); }
+}
+</script>
+<section class="cv endmatter" id="faq">
+    <h2>Las fechas límite y las respuestas, en letra clara</h2>
+<p class="sub">Los números que calculan las herramientas, en la página donde cualquiera puede leerlos, con la regla detrás de cada uno.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px;margin:10px 0">
+<tr style="text-align:left;border-bottom:2px solid var(--line)"><th style="padding:8px 6px">Su plan o problema</th><th style="padding:8px 6px">Su plazo</th><th style="padding:8px 6px">La regla</th></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px">Apelación de plan privado o del empleador</td><td style="padding:8px 6px">Su carta de negación es la que manda. Muchos planes permiten 180 días.</td><td style="padding:8px 6px"><a href="https://www.healthcare.gov/appeal-insurance-company-decision/" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>HealthCare.gov: cómo apelar una decisión</a></td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px">Apelación de Medicare</td><td style="padding:8px 6px">120 días desde la fecha de su Medicare Summary Notice</td><td style="padding:8px 6px"><a href="https://www.law.cornell.edu/cfr/text/42/405.942" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>42 CFR 405.942</a></td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px">Apelación de Medicare Advantage</td><td style="padding:8px 6px">60 días</td><td style="padding:8px 6px"><a href="https://www.law.cornell.edu/cfr/text/42/422.582" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>42 CFR 422.582</a></td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px">Apelación de atención administrada de Medicaid</td><td style="padding:8px 6px">60 días para apelar ante su plan</td><td style="padding:8px 6px"><a href="https://www.law.cornell.edu/cfr/text/42/438.402" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>42 CFR 438.402</a></td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px">Audiencia imparcial estatal de Medicaid</td><td style="padding:8px 6px">90 a 120 días, según su estado</td><td style="padding:8px 6px"><a href="https://www.law.cornell.edu/cfr/text/42/438.408" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>42 CFR 438.408</a></td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px">Revisión externa después de una negación final</td><td style="padding:8px 6px">4 meses desde el aviso de negación final</td><td style="padding:8px 6px"><a href="https://www.law.cornell.edu/cfr/text/45/147.136" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>45 CFR 147.136</a></td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px">Disputa del Estimado de Buena Fe</td><td style="padding:8px 6px">120 días desde la primera factura, y la factura debe superar el estimado por $400 o más</td><td style="padding:8px 6px"><a href="https://www.law.cornell.edu/cfr/text/45/149.620" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>45 CFR 149.620</a></td></tr>
+<tr><td style="padding:8px 6px">Validación de una deuda en cobro</td><td style="padding:8px 6px">30 días desde el primer aviso por escrito de la agencia de cobros</td><td style="padding:8px 6px"><a href="https://consumer.ftc.gov/articles/debt-collection-faqs" target="_blank" rel="noopener"><span class="sr-only"> (se abre en una pestaña nueva)</span>FTC: preguntas frecuentes sobre cobro de deudas</a></td></tr>
+</table></div><h3 style="margin:16px 0 4px">¿Cuánto tiempo hay para apelar una reclamación negada?</h3><p style="margin:0">Depende de su plan, y su carta de negación es la que manda. La tabla de arriba muestra los plazos normales. El Paso 3, el Creador de Apelaciones, calcula su fecha exacta según su tipo de plan y la fecha de negación.</p><h3 style="margin:16px 0 4px">Mi factura es mucho más alta que mi estimado. ¿Qué se puede hacer?</h3><p style="margin:0">Si no tenía seguro, o no lo usó, y la factura final supera su Estimado de Buena Fe por $400 o más, se puede abrir una disputa federal dentro de los 120 días de la primera factura. El Paso 5 revisa cada proveedor y prepara la carta.</p><h3 style="margin:16px 0 4px">¿Un hospital realmente puede perdonar mi factura?</h3><p style="margin:0">Sí. Los hospitales sin fines de lucro deben ofrecer ayuda financiera según las reglas federales, y muchas facturas se reducen o se perdonan para hogares con ingresos muy por encima de la línea de pobreza. El Paso 2 evalúa su situación y prepara la carta de solicitud. La organización sin fines de lucro Dollar For incluso hace el papeleo con usted, gratis.</p><h3 style="margin:16px 0 4px">Una factura médica pasó a cobros. ¿Qué hacer primero?</h3><p style="margin:0">Pedir la validación, por escrito, dentro de los 30 días de la primera carta de la agencia de cobros, y no pagar ni decir que la deuda es suya antes de que llegue la prueba. La guía de cobros explica todo el orden: validar, revisar la cantidad, preguntar por ayuda financiera y luego ocuparse de lo que queda.</p><h3 style="margin:16px 0 4px">Me demandaron por una factura médica. ¿Y ahora qué?</h3><p style="margin:0">Eso es distinto a una carta de cobros, y es urgente. La citación judicial trae una fecha límite para responder, por lo general de unos 20 a 30 días. Hay que presentar una respuesta por escrito ante el tribunal antes de esa fecha, o la otra parte puede ganar por no presentarse. Elegir la ruta de documentos judiciales al principio de esta página y pedir una evaluación gratuita de ayuda legal a través de LawHelp.org.</p><h3 style="margin:16px 0 4px">¿DueEasy es gratis? ¿A dónde va mi información?</h3><p style="margin:0">Gratis, sin cuenta, y nada de lo que escribe sale de su dispositivo. Las herramientas funcionan en su navegador, sus facturas y cartas se guardan solo en este dispositivo, y el conteo anónimo de visitas se puede desactivar al principio de la página. La política de privacidad detalla exactamente qué se cuenta.</p>
+    <p class="small" style="margin-top:14px">DueEasy es una herramienta educativa gratuita, no es asesoría legal ni médica, y no es un sitio web del gobierno. Las reglas de arriba son los estándares federales; los documentos de su plan y su estado pueden fijar plazos distintos, y sus propias cartas son las que mandan.</p>
+  </section>
+  <section class="card cv endmatter" id="guides">
+<h2>Guías en lenguaje simple</h2>
+<p class="sub">La versión escrita y breve de cada revisión, para leer y compartir.</p>
+<ul>
+<li><a href="appeal-letter-guide.html">Cómo apelar una reclamación de seguro de salud negada</a>: fechas límite por tipo de plan y qué enviar.</li>
+<li><a href="hospital-financial-assistance.html">Ayuda financiera de hospital</a>: la tabla de ingresos de 2026, el plazo de 240 días y cómo solicitarla.</li>
+<li><a href="good-faith-estimate-dispute.html">Disputas del Estimado de Buena Fe</a>: la regla de los $400 y la fecha límite de 120 días.</li>
+<li><a href="surprise-bill-rights.html">Derechos ante facturas sorpresa</a>: qué cubre la Ley Sin Sorpresas (No Surprises Act) y el vacío de las ambulancias terrestres.</li>
+<li><a href="medical-bill-negotiation.html">Cómo negociar una factura médica</a>: el orden que funciona y qué decir en la llamada.</li>
+<li><a href="bill-vs-eob.html">Factura vs. EOB</a>: cómo comparar una factura con su estado de cuenta del seguro y encontrar los errores.</li>
+<li><a href="medical-bill-in-collections.html">Factura médica en cobros</a>: validar la deuda por escrito, revisar la cantidad y pedir al hospital que la retire de cobros.</li>
+<li><a href="how-to-fight-a-medical-bill.html">Cómo disputar una factura médica</a>: los cinco pasos en el orden que funciona.</li>
+<li><a href="medical-bill-payment-plan.html">Plan de pagos para una factura médica</a>: qué revisar y negociar antes de firmar uno.</li>
+<li><a href="how-to-read-an-eob.html">Cómo leer un EOB</a>: los cinco números que deciden lo que realmente debe.</li>
+</ul>
+</section>
+</main>
+<footer>
+  <div class="wrap">DueEasy. Solo información general, no es asesoría legal ni médica. Las reglas y fechas límite varían según el plan y el estado. Verifique las suyas con su carta de negación y los documentos de su plan. <a href="privacy.html" style="color:#0a5e5d">Política de privacidad</a> · <a href="#about" style="color:#0a5e5d">Acerca de</a>: nada de lo que escribe se envía a ningún lado. Contamos las visitas y el uso de funciones de forma anónima, solo conteos, nunca el contenido.</div>
+</footer>
+
+<script src="app-es.js" defer></script>
+<script>
+window.__nocount=false;
+try{ window.__nocount=localStorage.getItem("dueeasy-nocount")==="1"; }catch(e){}
+if(window.__nocount){ window.goatcounter={count:function(){}}; }
+else { var _gc=document.createElement("script"); _gc.async=true; _gc.src="count.js"; _gc.setAttribute("data-goatcounter","https://dueeasy.goatcounter.com/count"); document.body.appendChild(_gc); }
+function toggleCount(){
+  var off=false;
+  try{ off=localStorage.getItem("dueeasy-nocount")==="1"; if(off){ localStorage.removeItem("dueeasy-nocount"); } else { localStorage.setItem("dueeasy-nocount","1"); } }catch(e){}
+  var b=document.getElementById("count-toggle");
+  if(b){ b.textContent=off?"No contar mis visitas":"El conteo está desactivado. Tocar para activarlo de nuevo"; b.setAttribute("aria-pressed", off?"false":"true"); }
+}
+</script>
+
+<script>
+var __installEvent=null;
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault(); __installEvent=e;
+  if(!localStorage.getItem("dueeasyInstallDismissed")){ var c=document.getElementById("install"); if(c) c.style.display=""; }
+});
+function installApp(){
+  if(__installEvent){ __installEvent.prompt(); __installEvent.userChoice.then(function(){ __installEvent=null; }); }
+}
+function dismissInstall(){
+  try{ localStorage.setItem("dueeasyInstallDismissed","1"); }catch(e){}
+  var c=document.getElementById("install"); if(c) c.style.display="none";
+}
+(function(){
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var standalone=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches;
+  if(isIOS&&!standalone&&!localStorage.getItem("dueeasyInstallDismissed")){
+    var c=document.getElementById("install"); var b=document.getElementById("install-btn"); var note=document.getElementById("install-ios");
+    if(c&&b&&note){ c.style.display=""; b.style.display="none"; note.style.display=""; }
+  }
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("/sw.js").catch(function(){}); }
+})();
+</script>
+<div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

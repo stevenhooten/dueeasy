@@ -30,3 +30,4 @@ DueEasy is operated by Steve Hooten through PlannedAndPaid. It is a free educati
 - Notice and consent can never waive No Surprises protection for emergency or ancillary services (45 CFR 149.410).
 - Debt validation: dispute in writing within 30 days of a collector's first notice (FDCPA).
 - Free human help: dial 211 for local help, LawHelp.org for free legal aid, No Surprises Help Desk 1-800-985-3059.
+Spanish version: https://dueeasy.com/es.html (the full tool flow in Spanish; generated letters and call scripts stay in English)
