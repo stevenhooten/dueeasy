@@ -176,5 +176,15 @@ function runQuickCheck(){
   QUICK_VERDICT=box.innerText;
 }
 </script>
+
+<div style="text-align:center;margin:28px 0 8px"><button type="button" onclick="shareGuide(this)" style="background:#fff;color:#0a5e5d;border:1.5px solid #6fa8a3;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer">Share this guide</button>
+<p style="font-size:13px;color:#5c6f7d">Know someone who needs this page? Send it to them.</p></div>
+<script>
+function shareGuide(btn){
+  var data={title:document.title,text:document.title,url:location.href};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
+}
+</script>
 </body>
 </html>
