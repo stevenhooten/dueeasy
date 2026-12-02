@@ -91,7 +91,7 @@ function showPath(k){
   var box=document.getElementById("path-result");
   var P={
    afford:"<b>Your path: I cannot afford this bill.</b><br>1. <a href='#assistance'>Get It Written Off check (Step 2)</a>: see if the hospital has to discount or forgive it, and get the request letter.<br>2. <a href='#errorscan'>Bill Error Scan</a>: knock out any charges that should not be there.<br>3. <a href='#paycalc'>What Should I Pay?</a>: on what is left, get a starting ask and the exact call script.<br>Run them in that order. Each one takes a few minutes. One clock matters: a bill can be sent to collections while you work, so during step 1, ask the billing office to note your account and hold collection activity while your assistance application is decided, and get that answer in writing.",
-   denied:"<b>Your path: my claim was denied.</b><br>1. <a href='#quickcheck'>60 second check</a>: confirm the bill and the EOB actually disagree.<br>2. <a href='#appeal'>Appeal Builder (Step 3)</a>: get your exact deadline and a ready to send appeal letter.<br>3. <a href='#packet'>Action packet</a>: print everything and download deadline reminders.",
+   denied:"<b>Your path: my claim was denied.</b><br>1. <a href='#quickcheck'>60 second check</a>: confirm the bill and the EOB actually disagree. Or <a href='#decoder'>paste the denial letter</a> and get its codes explained first.<br>2. <a href='#appeal'>Appeal Builder (Step 3)</a>: get your exact deadline and a ready to send appeal letter.<br>3. <a href='#packet'>Action packet</a>: print everything and download deadline reminders.",
    estimate:"<b>Your path: no insurance, and the bill beat the estimate.</b><br>1. <a href='#gfe'>Good Faith Estimate checker</a>: enter each provider bill with its own estimate, bill, and first bill date. Each clearing bill gets its own deadline and its own letter.<br>2. <a href='#packet'>Action packet</a>: keep the numbers, the letters, the filing checklist, and the deadlines together.",
    collections:"<b>Your path: a bill is in collections.</b><br>1. <a href='medical-bill-in-collections.html'>The collections playbook</a>: debt validation first, in writing, before you pay anyone anything.<br>2. <a href='#bills'>My Bills tracker</a>: mark the bill In collections and save its deadline so it lands in your calendar reminders.",
    sued:"<b>Your path: you got court papers. This one is urgent, and it is not the same as a collections letter.</b><br>1. Find the answer deadline on the summons. Most courts give about 20 to 30 days from the day you were served to file a written answer with the court. That date controls everything.<br>2. Do not spend that window on a debt validation letter. Validation is the right move for a collector's letter; a lawsuit needs an answer filed with the court. If nobody answers, the other side can win by default and garnish wages or a bank account.<br>3. Get a free legal aid screening today: <a href='https://www.lawhelp.org' target='_blank' rel='noopener'>LawHelp.org</a> finds free legal help by zip code, and medical debt defense is a standard legal aid case. Or dial <a href='tel:211'>211</a> for free local help.<br>4. Many courts offer plain language answer forms at the clerk's office or on the court website. Filing an answer keeps every defense open, including a wrong amount or a hospital that never screened you for financial assistance.<br>5. <a href='#bills'>Put the answer deadline in My Bills</a> with the status Lawsuit / court papers, so it lands in your calendar reminders.",
@@ -870,6 +870,81 @@ try{ if(localStorage.getItem("dueeasyMedMode")==="1"){ medApply(); var mb=docume
 try{ if(localStorage.getItem("dueeasy-nocount")==="1"){ var cb=document.getElementById("count-toggle"); if(cb){ cb.setAttribute("aria-pressed","true"); cb.textContent="Counting is off. Tap to turn it back on"; } } }catch(e){}
 try{ if(localStorage.getItem("dueeasy-nocount")==="1"){ var _ct=document.getElementById("count-toggle"); if(_ct) _ct.textContent="Counting is off. Tap to turn it back on"; } }catch(e){}
 renderResume();
+
+
+var DENIAL_CODES={
+"CO-4":["The procedure code does not match how the service was billed. This is a coding problem, and it is usually the provider's to fix and rebill.","Call the billing office and ask them to correct and rebill. If they will not, appeal with the coding reason.","Coding or billing error","#appeal"],
+"CO-11":["The diagnosis on the claim does not match the procedure. Another coding mismatch.","Ask the provider to correct the coding and rebill, or appeal with the coding reason.","Coding or billing error","#appeal"],
+"CO-16":["The claim is missing information, or has an error the insurer wants fixed before it will process it.","Call the insurer and ask exactly what is missing. Vague answers are common; ask them to name the field or document.","Coding or billing error","#appeal"],
+"CO-18":["Duplicate. The insurer believes this claim or service was already billed and paid once.","If it truly is a duplicate, the second bill should be removed. If the services were genuinely separate, the matcher and the error scan help you prove it.",null,"#errorscan"],
+"CO-29":["The claim reached the insurer after the filing deadline.","If the provider filed late, many plans hold the provider responsible, not you. If you filed something yourself, gather your proof of when it was sent.",null,"#appeal"],
+"CO-45":["The charge is above the rate your plan contracted with the provider. This adjustment is normally the provider's write-off, not money you owe.","If the provider bills you for this amount anyway, that is a contract problem. The error scan flags exactly this.",null,"#errorscan"],
+"CO-50":["The insurer says the service was not medically necessary, or not payable for the diagnosis listed. This is the classic appealable denial.","Appeal. The strongest appeals answer the medical necessity question with records and a letter from the treating doctor.","Not medically necessary","#appeal"],
+"CO-96":["Non-covered charge. Your plan does not cover this service.","Check the plan's exclusions, then appeal if the service has a covered twin, or negotiate the balance as self pay.", "Service not covered by my plan","#appeal"],
+"CO-97":["This service is bundled into another service that was already paid. It should not be billed to you separately.","Ask the provider to remove the separate charge. The error scan flags bundled charges.",null,"#errorscan"],
+"CO-109":["The claim went to the wrong insurer. It belongs with a different plan.","Check which coverage was active on that date, and have the provider bill that plan.",null,"#quickcheck"],
+"CO-119":["You have reached the benefit maximum for this kind of service.","Confirm the maximum in your plan documents. If the count is wrong, appeal with the visit history.",null,"#appeal"],
+"CO-140":["The patient name or member ID on the claim did not match the insurer's records.","This is often a typo. Have the provider correct the information and rebill.",null,"#quickcheck"],
+"CO-167":["The diagnosis is not covered under your plan.","Appeal if the diagnosis coding is wrong or incomplete; otherwise this becomes a negotiation.","Service not covered by my plan","#appeal"],
+"CO-197":["No prior authorization. The insurer says approval was required before the service and none is on file.","Appeal. Approvals are sometimes on file under a different reference, and emergencies and hospital ordered services have protections worth raising.","No prior authorization","#appeal"],
+"CO-252":["The insurer needs more documentation before it will pay this claim.","Ask the provider what was requested and confirm it was sent. Put the follow up in your tracker so it does not sit.",null,"#bills"],
+"PR-1":["This amount was applied to your deductible. That is your share under your plan, not a denial.","Deductible amounts are usually owed. The pay calculator explains why contract amounts are different from negotiable bills.",null,"#paycalc"],
+"PR-2":["Coinsurance: your percentage share of the allowed amount. Not a denial.","Usually owed as listed on the EOB. Compare it against the bill in the matcher to be sure the bill agrees.",null,"#matcher"],
+"PR-3":["Copay: your fixed share for this visit or service. Not a denial.","Usually owed. If the bill asks for more than the EOB shows, the matcher finds the difference.",null,"#matcher"]
+};
+function codeLine(code){
+  var c=DENIAL_CODES[code]; if(!c) return "";
+  return "<p style='margin:8px 0'><b>"+code+":</b> "+c[0]+"<br><i>Your move:</i> "+c[1]+" <a href='"+c[3]+"'>Go there</a></p>";
+}
+function runDecoder(){
+  var t=(document.getElementById("deny-text").value||"");
+  var box=document.getElementById("decoder-result");
+  if(t.trim().length<20){ box.className="result warn show"; box.innerHTML="<b>Paste a bit more of the letter.</b> A few lines is enough, as long as the codes near the amounts are in there."; announceResult("decoder-result"); return; }
+  var found=[], seen={};
+  var re=/\b(CO|PR|OA|PI)[-\s]?(\d{1,3})\b/gi, m;
+  while((m=re.exec(t))!==null){ var code=(m[1].toUpperCase()+"-"+m[2]); if(!seen[code]){ seen[code]=1; found.push(code); } }
+  var known=found.filter(function(c){ return DENIAL_CODES[c]; });
+  var unknown=found.filter(function(c){ return !DENIAL_CODES[c]; });
+  var dates=t.match(/\b\d{1,2}\/\d{1,2}\/\d{4}\b|\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b/g)||[];
+  var amounts=t.match(/\$\s?[\d,]+(?:\.\d{2})?/g)||[];
+  var claim=(t.match(/claim\s*(number|no\.?|#|id)?\s*[:#]?\s*([A-Z0-9][A-Z0-9-]{5,})/i)||[])[2]||"";
+  var html="<span class='result-tag'>What this letter is saying</span>";
+  if(known.length){ html+=known.map(codeLine).join(""); }
+  else if(found.length){ html+="<p style='margin:8px 0'>We found codes in your letter ("+found.join(", ")+") but they are not in our decoder yet. The letter's own words control. The Appeal Builder still applies to almost every denial.</p>"; }
+  else {
+    html+="<p style='margin:8px 0'>No adjustment codes stood out in that text. Look near the amounts on the letter for small codes like CO-50 or PR-1, and paste the part of the letter that has them. The words matter too:</p>";
+    var low=t.toLowerCase();
+    if(low.indexOf("not medically necessary")>=0||low.indexOf("medical necessity")>=0) html+=codeLine("CO-50");
+    if(low.indexOf("prior authorization")>=0||low.indexOf("preauthorization")>=0||low.indexOf("pre-certification")>=0) html+=codeLine("CO-197");
+    if(low.indexOf("duplicate")>=0) html+=codeLine("CO-18");
+    if(low.indexOf("timely")>=0) html+=codeLine("CO-29");
+  }
+  if(unknown.length&&known.length) html+="<p class='small'>Also in your letter: "+unknown.join(", ")+". Those are not in the decoder yet; your plan can define them, and the letter's own explanation controls.</p>";
+  var checks=[];
+  if(dates.length) checks.push("Dates we spotted: "+dates.slice(0,3).join(", "));
+  if(amounts.length) checks.push("Amounts we spotted: "+amounts.slice(0,3).join(", "));
+  if(claim) checks.push("Claim number we spotted: "+claim);
+  if(checks.length) html+="<p class='small' style='margin-top:10px'><b>Check these against your letter:</b> "+checks.join(". ")+". They were copied from your text, not calculated.</p>";
+  var reason=null;
+  for(var i=0;i<known.length;i++){ if(DENIAL_CODES[known[i]][2]){ reason=DENIAL_CODES[known[i]][2]; break; } }
+  if(reason){ var sel=document.getElementById("f-reason"); if(sel){ for(var j=0;j<sel.options.length;j++){ if(sel.options[j].text===reason||sel.options[j].value===reason){ sel.value=sel.options[j].value; break; } } } html+="<p class='small'>The Appeal Builder below has been set to: "+reason+".</p>"; }
+  html+="<br><a class='nextstep' href='#appeal'>Build the appeal (Step 3)</a>";
+  box.className="result info show"; box.innerHTML=html;
+  announceResult("decoder-result");
+}
+function lookupCode(){
+  var v=(document.getElementById("code-input").value||"").toUpperCase().replace(/\s+/g,"");
+  var box=document.getElementById("code-result");
+  var m=v.match(/^(CO|PR|OA|PI)-?(\d{1,3})$/);
+  var code=m?(m[1]+"-"+m[2]):"";
+  if(code&&DENIAL_CODES[code]){ box.className="result info show"; box.innerHTML=codeLine(code); }
+  else { box.className="result warn show"; box.innerHTML="<b>That code is not in the decoder yet.</b> The decoder covers the most common denial and patient responsibility codes. Your letter's own explanation controls, and your plan can define any code it uses."; }
+  announceResult("code-result");
+}
+function loadSampleDenial(){
+  document.getElementById("deny-text").value="Sample Health Plan\nExplanation of Benefits and Denial Notice\nClaim number: 26-88410-221\nDate of service: 10/04/2026\nProvider: St. Augustine Imaging\nBilled amount: $2,400.00  Amount paid: $0.00\nRemark: CO-50 These are non-covered services because this is not deemed a medical necessity by the payer.\nYou may appeal this decision within the time shown in your plan documents.";
+  runDecoder();
+}
 
 function announceResult(boxId){
   var b=document.getElementById(boxId); if(!b) return;

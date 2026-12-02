@@ -480,6 +480,20 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('assist-out')">Copy letter</button></div>
   </section>
 
+  <section class="stepsec cv" id="decoder">
+    <h2>Read my denial letter</h2>
+    <p class="sub">Denial letters are written in codes on purpose, it feels like. Paste the letter, or the text from your insurer's portal or EOB, and this reads the codes back to you in plain words and points you at the right step. The letter stays on your device. Nothing is uploaded, and no deadline or dollar figure is ever guessed: the dates and amounts below are copied from your own text for you to check.</p>
+    <label for="deny-text">Paste the denial letter or EOB text here</label>
+    <textarea id="deny-text" rows="6" placeholder="Paste the letter text here. The small codes near the amounts, like CO-50 or PR-1, are the part that matters most."></textarea>
+    <div class="btnrow"><button type="button" onclick="runDecoder()">Read my letter</button> <button type="button" class="ghost" onclick="loadSampleDenial()">See a sample letter</button></div>
+    <div id="decoder-result" class="result info"></div>
+    <h3 style="margin:20px 0 6px">Just have one code?</h3>
+    <div class="grid">
+      <div><label for="code-input">Code from your letter (like CO-50 or PR-1)</label><input id="code-input" placeholder="Example: CO-197" enterkeyhint="next"></div>
+    </div>
+    <div class="btnrow"><button type="button" class="ghost" onclick="lookupCode()">Look up this code</button></div>
+    <div id="code-result" class="result info"></div>
+  </section>
   <section class="stepsec cv" id="appeal">
     <h2>Step 3: Build your appeal</h2>
     <p class="small backpath"><a href="#start">Back to my path</a></p>
