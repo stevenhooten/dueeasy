@@ -1,0 +1,32 @@
+# DueEasy
+
+> Free tools to check a medical bill before you pay it. Appeal letters with plan specific deadlines, hospital financial assistance screening, bill versus EOB matching, Good Faith Estimate dispute checks, and a bill tracker. Everything runs in the visitor's browser; no account, nothing uploaded.
+
+DueEasy is operated by Steve Hooten through PlannedAndPaid. It is a free educational tool, not legal or medical advice, and not a government website.
+
+## Tools (all on the homepage)
+
+- [Homepage and all tools](https://dueeasy.com/): situation picker, 60 second bill check, bill error scan, appeal builder with deadline calculator, bill vs EOB matcher, Good Faith Estimate checker, financial assistance screener and letter, negotiation scripts, bill tracker, case packet
+- [Privacy policy](https://dueeasy.com/privacy.html): what is counted anonymously and what is never collected
+
+## Guides
+
+- [Appeal a denied claim](https://dueeasy.com/appeal-letter-guide.html): deadlines by plan type and a letter generator
+- [Hospital financial assistance](https://dueeasy.com/hospital-financial-assistance.html): how charity care screening works and what to ask
+- [Good Faith Estimate disputes](https://dueeasy.com/good-faith-estimate-dispute.html): the $400 rule and the 120 day federal dispute window
+- [Bill vs EOB](https://dueeasy.com/bill-vs-eob.html): why the bill and the insurance statement disagree
+- [How to fight a medical bill](https://dueeasy.com/how-to-fight-a-medical-bill.html): the six steps in order
+- [How to read an EOB](https://dueeasy.com/how-to-read-an-eob.html): the five numbers that matter
+- [Medical bill in collections](https://dueeasy.com/medical-bill-in-collections.html): validation first, in writing, within 30 days
+- [Negotiating a medical bill](https://dueeasy.com/medical-bill-negotiation.html): lump sum and hardship asks, with scripts
+- [Medical bill payment plans](https://dueeasy.com/medical-bill-payment-plan.html): what a plan can waive and what to get in writing
+- [Surprise bill rights](https://dueeasy.com/surprise-bill-rights.html): No Surprises Act protections and their limits
+
+## Key facts the site is built on
+
+- Medicaid managed care appeal to the plan: 60 days (42 CFR 438.402). State fair hearing: 90 to 120 days (42 CFR 438.408).
+- External review after a final denial: 4 months under the federal standard (45 CFR 147.136).
+- Good Faith Estimate dispute: bill must exceed the estimate by $400 or more, filed within 120 days of the first bill (45 CFR 149.620).
+- Notice and consent can never waive No Surprises protection for emergency or ancillary services (45 CFR 149.410).
+- Debt validation: dispute in writing within 30 days of a collector's first notice (FDCPA).
+- Free human help: dial 211 for local help, LawHelp.org for free legal aid, No Surprises Help Desk 1-800-985-3059.
