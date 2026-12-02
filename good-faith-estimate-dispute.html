@@ -83,7 +83,7 @@ else { var _gc=document.createElement("script"); _gc.async=true; _gc.src="count.
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DueEasy", "item": "https://dueeasy.com/"}, {"@type": "ListItem", "position": 2, "name": "Good Faith Estimate disputes", "item": "https://dueeasy.com/good-faith-estimate-dispute.html"}]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "HowTo", "name": "How to dispute a bill that beats a Good Faith Estimate by $400 or more", "step": [{"@type": "HowToStep", "position": 1, "text": "Compare the itemized bill against the estimate line by line."}, {"@type": "HowToStep", "position": 2, "text": "Call the provider about the gap first."}, {"@type": "HowToStep", "position": 3, "text": "Open the patient provider dispute through CMS within 120 days of the first bill; the No Surprises Help Desk at 1-800-985-3059 can help."}, {"@type": "HowToStep", "position": 4, "text": "Keep the original estimate; the dispute is decided against it."}]}
+{"@context": "https://schema.org", "@type": "HowTo", "name": "How to dispute a bill that beats a Good Faith Estimate by $400 or more", "step": [{"@type": "HowToStep", "position": 1, "text": "Compare the itemized bill against the estimate line by line."}, {"@type": "HowToStep", "position": 2, "text": "Call the provider about the gap first."}, {"@type": "HowToStep", "position": 3, "text": "Open the patient provider dispute through CMS within 120 days of the first bill; the No Surprises Help Desk at <a href="tel:+18009853059">1-800-985-3059</a> can help."}, {"@type": "HowToStep", "position": 4, "text": "Keep the original estimate; the dispute is decided against it."}]}
 </script>
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
@@ -124,7 +124,7 @@ else { var _gc=document.createElement("script"); _gc.async=true; _gc.src="count.
 <ol>
 <li>Put the estimate and the itemized bill side by side, line by line, and find where the extra amount appeared.</li>
 <li>Call the provider first. Billing errors get fixed on the phone more often than any other way, and a corrected bill ends the problem.</li>
-<li>If the gap stands, open the patient provider dispute through CMS within 120 days of the first bill. The No Surprises Help Desk at <strong>1-800-985-3059</strong> will walk you through it.</li>
+<li>If the gap stands, open the patient provider dispute through CMS within 120 days of the first bill. The No Surprises Help Desk at <strong><a href="tel:+18009853059">1-800-985-3059</a></strong> will walk you through it.</li>
 <li>Keep the original estimate. The dispute is decided against that document.</li>
 </ol></div>
 
@@ -168,7 +168,7 @@ function runGFE(){
   var deadline=""; var daysTxt="";
   if(bd){ var d=new Date(bd+"T12:00:00"); d.setDate(d.getDate()+120); deadline=d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}); var today=new Date(); today.setHours(12,0,0,0); setDeadline(d,"Good Faith Estimate dispute deadline"); var days=Math.ceil((d-today)/86400000); daysTxt= days<0 ? " That date has passed on paper, so act today and ask about late filing for good cause." : " That is about "+days+" days from today. File early."; }
   box.className="result good show";
-  box.innerHTML="<b>Gap: "+money(gap)+" above the estimate, which clears the $400 threshold.</b><br>Next steps: 1. Call "+prov+" billing and ask them to honor the estimate or explain the gap in writing. 2. If they will not fix it, start the federal patient provider dispute process. You generally have 120 days from the first bill."+(deadline?" Your 120 day target date: <b>"+deadline+"</b>."+daysTxt:"")+" 3. You will need the Good Faith Estimate, the itemized bill, and this first bill date. The No Surprises Help Desk, 1-800-985-3059, can walk you through filing. Filing costs a $25 federal fee. CMS calls it non refundable, but if the decision lowers your bill, the $25 comes off what you owe, so you get it back as a credit. Collections and late fees on the disputed amount must pause while the dispute is open.";
+  box.innerHTML="<b>Gap: "+money(gap)+" above the estimate, which clears the $400 threshold.</b><br>Next steps: 1. Call "+prov+" billing and ask them to honor the estimate or explain the gap in writing. 2. If they will not fix it, start the federal patient provider dispute process. You generally have 120 days from the first bill."+(deadline?" Your 120 day target date: <b>"+deadline+"</b>."+daysTxt:"")+" 3. You will need the Good Faith Estimate, the itemized bill, and this first bill date. The No Surprises Help Desk, <a href="tel:+18009853059">1-800-985-3059</a>, can walk you through filing. Filing costs a $25 federal fee. CMS calls it non refundable, but if the decision lowers your bill, the $25 comes off what you owe, so you get it back as a credit. Collections and late fees on the disputed amount must pause while the dispute is open.";
 }
 </script>
 

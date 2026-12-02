@@ -250,6 +250,7 @@ section.stepsec{box-shadow:inset 5px 0 0 var(--teal),var(--shadow)}
 .result>:is(b,strong):first-child{font-size:19px;line-height:1.35}
 .result-tag{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
 .result-figure{display:block;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.8px;margin-bottom:8px}
+.humanhelp{margin-top:10px;padding:10px 12px;border:1.5px solid var(--warnline);border-radius:10px;background:#fff8ea;font-size:15px}
 .flagcount{display:flex;align-items:center;gap:14px;margin-bottom:10px}
 .flagcount strong{font-size:42px;line-height:1;color:#8a5200}
 .flagcount span{line-height:1.35}
@@ -337,6 +338,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
       <button type="button" data-path="denied" aria-pressed="false" onclick="showPath('denied')">My claim was denied</button>
       <button type="button" data-path="estimate" aria-pressed="false" onclick="showPath('estimate')">No insurance, bill over my estimate</button>
       <button type="button" data-path="collections" aria-pressed="false" onclick="showPath('collections')">A bill is in collections</button>
+      <button type="button" data-path="sued" aria-pressed="false" onclick="showPath('sued')">I got court papers or was sued</button>
       <button type="button" data-path="mismatch" aria-pressed="false" onclick="showPath('mismatch')">Bill and statement do not match</button>
       <button type="button" data-path="medicare" aria-pressed="false" onclick="showPath('medicare')">These are Medicare bills</button>
         <button type="button" data-path="summary" aria-pressed="false" onclick="showPath('summary')">I only have the summary bill</button>
@@ -537,7 +539,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
       <button type="button" class="secondary" onclick="downloadLetter()">Download letter (.txt)</button>
       <button type="button" class="ghost" onclick="window.print()">Print</button>
     </div>
-    <p class="small" style="margin-top:12px">Privacy: this page stores information only in your own browser if you tap Save on this device. Nothing is uploaded. Erase everything removes the saved copy. If your insurer still says no after your internal appeal, you generally have the right to an external review by an independent reviewer, and the reviewer's decision binds the plan. Under the federal standard you have 4 months from the final denial notice to request it, and some states set shorter windows, so do not sit on a final denial. Your denial letter and your state department of insurance can tell you how to file. The No Surprises Help Desk is 1-800-985-3059.</p>
+    <p class="small" style="margin-top:12px">Privacy: this page stores information only in your own browser if you tap Save on this device. Nothing is uploaded. Erase everything removes the saved copy. If your insurer still says no after your internal appeal, you generally have the right to an external review by an independent reviewer, and the reviewer's decision binds the plan. Under the federal standard you have 4 months from the final denial notice to request it, and some states set shorter windows, so do not sit on a final denial. Your denial letter and your state department of insurance can tell you how to file. The No Surprises Help Desk is <a href="tel:+18009853059">1-800-985-3059</a>.</p>
     <p class="small"><b>Urgent case?</b> If waiting could seriously harm your health, ask for an expedited appeal and say why in writing. Private plans must decide urgent care appeals as soon as possible, no later than 72 hours, and expedited external review exists under the same federal rules (45 CFR 147.136). Medicare Advantage plans must decide expedited reconsiderations within 72 hours when a delay could jeopardize health.</p>
   </section>
 
@@ -596,7 +598,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     </div>
     <div class="btnrow"><button type="button" onclick="calcExternal()">Calculate my external review deadline</button></div>
     <div id="x-result" class="result info"></div>
-    <p class="small">How to file and what to send: <a href="https://www.healthcare.gov/appeal-insurance-company-decision/external-review/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>HealthCare.gov external review guide</a>. Send the final denial letter, your internal appeal and everything you attached to it, and your medical records for the service. If your case is a hard medical necessity fight, a free human case manager may beat any template: the Patient Advocate Foundation, 1-800-532-5274, takes denial cases for people with serious or chronic conditions.</p>
+    <p class="small">How to file and what to send: <a href="https://www.healthcare.gov/appeal-insurance-company-decision/external-review/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>HealthCare.gov external review guide</a>. Send the final denial letter, your internal appeal and everything you attached to it, and your medical records for the service. If your case is a hard medical necessity fight, a free human case manager may beat any template: the Patient Advocate Foundation, <a href="tel:+18005325274">1-800-532-5274</a>, takes denial cases for people with serious or chronic conditions.</p>
 
     <h3 style="margin-top:22px">Stuck because you only have a summary bill: request the itemized bill</h3>
     <p>Steps 1 and 4 need the itemized bill with codes, and most people are only ever mailed a summary. You have the right to the full itemized statement. Generate the request, then send it and keep proof.</p>
@@ -621,10 +623,12 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
 
     <h3 style="margin-top:22px">Free human help, by problem</h3>
     <ul style="margin:6px 0;padding-left:20px;line-height:1.7">
+      <li><b>Not sure where to start, or no computer:</b> dial <a href="tel:211">211</a>. It is free and confidential, and a real person can walk through these same steps with you and find local help near you.</li>
+      <li><b>Sued, garnished, or a collector broke the rules:</b> <a href="https://www.lawhelp.org" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>LawHelp.org</a> finds free legal aid by zip code. Medical debt defense is a standard legal aid case.</li>
       <li><b>Hospital financial assistance paperwork:</b> <a href="https://dollarfor.org/what-we-do/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>Dollar For</a>, a free nonprofit, will fill in the hospital application, submit it, and follow up for you after a short screening.</li>
       <li><b>Medication copay you cannot afford:</b> <a href="https://totalassist.org/how-totalassist-helps-you/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>TotalAssist</a> runs grants for copays, premiums, and day of treatment charges across many conditions.</li>
-      <li><b>Insurer ignoring deadlines or acting in bad faith:</b> file a free complaint with your state insurance department through the <a href="https://content.naic.org/state-insurance-departments" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>NAIC directory</a>. Job based plan problems can also go to the U.S. Department of Labor benefits advisors at 1-866-444-3272.</li>
-      <li><b>Surprise bill nobody will fix:</b> the No Surprises Help Desk, 1-800-985-3059, or <a href="https://www.cms.gov/nosurprises/consumers" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>cms.gov/nosurprises</a>.</li>
+      <li><b>Insurer ignoring deadlines or acting in bad faith:</b> file a free complaint with your state insurance department through the <a href="https://content.naic.org/state-insurance-departments" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>NAIC directory</a>. Job based plan problems can also go to the U.S. Department of Labor benefits advisors at <a href="tel:+18664443272">1-866-444-3272</a>.</li>
+      <li><b>Surprise bill nobody will fix:</b> the No Surprises Help Desk, <a href="tel:+18009853059">1-800-985-3059</a>, or <a href="https://www.cms.gov/nosurprises/consumers" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>cms.gov/nosurprises</a>.</li>
     </ul>
   </section>
 
@@ -673,6 +677,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
           <option>Asked for financial assistance</option>
           <option>Negotiating with billing</option>
           <option>In collections</option>
+          <option>Lawsuit / court papers</option>
           <option>Done: paid</option>
           <option>Done: not owed</option>
         </select></div>
@@ -682,6 +687,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     <div class="btnrow"><button type="button" onclick="addBill()">Save this bill</button></div>
     <div id="bills-summary" class="result info" style="display:none"></div>
     <div id="bills-list"></div>
+    <div id="bills-help"></div>
     <p class="small"><b>Your bills are stored only in this browser, on this device. DueEasy has no copy.</b> If this browser's data is cleared, the list is gone, so download a backup and keep it with your paperwork. Tip: when a step on this page gives you a deadline, copy that date into the bill here. Deadlines you save here are included in the action packet calendar download below, with the same 7 day and 1 day reminders.</p>
     <div class="btnrow"><button type="button" class="ghost" onclick="exportBills()">Download a backup of my bills</button> <button type="button" class="ghost" onclick="document.getElementById('bills-import').click()">Restore from a backup</button> <button type="button" class="danger" onclick="eraseBills()">Erase my saved bills</button><input type="file" id="bills-import" accept=".json,application/json" style="display:none" onchange="importBills(this)"></div>
   </section>

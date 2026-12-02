@@ -93,6 +93,7 @@ function showPath(k){
    denied:"<b>Your path: my claim was denied.</b><br>1. <a href='#quickcheck'>60 second check</a>: confirm the bill and the EOB actually disagree.<br>2. <a href='#appeal'>Appeal Builder (Step 3)</a>: get your exact deadline and a ready to send appeal letter.<br>3. <a href='#packet'>Action packet</a>: print everything and download deadline reminders.",
    estimate:"<b>Your path: no insurance, and the bill beat the estimate.</b><br>1. <a href='#gfe'>Good Faith Estimate checker</a>: enter each provider bill with its own estimate, bill, and first bill date. Each clearing bill gets its own deadline and its own letter.<br>2. <a href='#packet'>Action packet</a>: keep the numbers, the letters, the filing checklist, and the deadlines together.",
    collections:"<b>Your path: a bill is in collections.</b><br>1. <a href='medical-bill-in-collections.html'>The collections playbook</a>: debt validation first, in writing, before you pay anyone anything.<br>2. <a href='#bills'>My Bills tracker</a>: mark the bill In collections and save its deadline so it lands in your calendar reminders.",
+   sued:"<b>Your path: you got court papers. This one is urgent, and it is not the same as a collections letter.</b><br>1. Find the answer deadline on the summons. Most courts give about 20 to 30 days from the day you were served to file a written answer with the court. That date controls everything.<br>2. Do not spend that window on a debt validation letter. Validation is the right move for a collector's letter; a lawsuit needs an answer filed with the court. If nobody answers, the other side can win by default and garnish wages or a bank account.<br>3. Get a free legal aid screening today: <a href='https://www.lawhelp.org' target='_blank' rel='noopener'>LawHelp.org</a> finds free legal help by zip code, and medical debt defense is a standard legal aid case. Or dial <a href='tel:211'>211</a> for free local help.<br>4. Many courts offer plain language answer forms at the clerk's office or on the court website. Filing an answer keeps every defense open, including a wrong amount or a hospital that never screened you for financial assistance.<br>5. <a href='#bills'>Put the answer deadline in My Bills</a> with the status Lawsuit / court papers, so it lands in your calendar reminders.",
    mismatch:"<b>Your path: the bill and the statement do not match.</b><br>1. <a href='#quickcheck'>60 second check</a>: size the gap with two numbers.<br>2. <a href='#matcher'>Bill vs EOB matcher (Step 4)</a>: find the exact lines behind the gap and get the call script.",
    medicare:"<b>Your path: these are Medicare bills.</b><br>Your EOB is called a <b>Medicare Summary Notice</b>. Everywhere this page says EOB, use that document.<br>1. If the provider accepted Medicare assignment, the Medicare approved amount on the Summary Notice is the ceiling, not a starting point for negotiation. If the bill asks for more than the Notice says you owe, the move is correcting the bill: start with the <a href='#matcher'>matcher in Step 4</a>.<br>2. If money is the problem, ask about <b>Medicare Savings Programs</b>, which can help pay Part B premiums and sometimes more, and your <b>State Health Insurance Assistance Program (SHIP)</b>, which gives free in person Medicare counseling. Medicare Savings Programs are explained at <a href='https://www.medicare.gov' target='_blank' rel='noopener'>medicare.gov</a>, and SHIP counselors are listed at <a href='https://www.shiphelp.org' target='_blank' rel='noopener'>shiphelp.org</a>.<br>3. Denied service? The <a href='#appeal'>Appeal Builder</a> knows the Medicare and Medicare Advantage deadlines.",
    summary:"<b>Your path: you only have the summary bill.</b><br>Nothing else works well until you have the itemized bill, the long one with line items and codes. Fill in these boxes and copy the request letter. Send it to the billing office listed on your summary bill.<br><br><label for='iz-name'>Your full name</label><input id='iz-name' autocomplete='name' placeholder='Your name'><label for='iz-provider'>Hospital or provider billing office</label><input id='iz-provider' placeholder='Example: St. Augustine Imaging'><label for='iz-account'>Account or statement number (if you have it)</label><input id='iz-account' placeholder='From the summary bill'><div class='btnrow'><button type='button' onclick='buildItemizedTop()'>Generate the request letter</button> <button type='button' class='ghost' onclick=\"copyPre('iz-out')\">Copy letter</button></div><pre id='iz-out' tabindex='0'>Your request letter will appear here.</pre>"
@@ -108,8 +109,8 @@ function showPath(k){
   }
   renderResume();
 }
-var PATH_STEPS={afford:["#assistance","#errorscan","#paycalc"],denied:["#quickcheck","#appeal","#packet"],estimate:["#gfe","#packet"],collections:["#bills","#packet"],mismatch:["#quickcheck","#matcher"],medicare:["#matcher","#appeal"]};
-var PATH_NAMES={afford:"I cannot afford this bill",denied:"My claim was denied",estimate:"No insurance, bill over estimate",collections:"My bill is in collections",mismatch:"My bill does not match my statement",medicare:"Medicare bills"};
+var PATH_STEPS={afford:["#assistance","#errorscan","#paycalc"],denied:["#quickcheck","#appeal","#packet"],estimate:["#gfe","#packet"],collections:["#bills","#packet"],sued:["#bills","#packet"],mismatch:["#quickcheck","#matcher"],medicare:["#matcher","#appeal"]};
+var PATH_NAMES={afford:"I cannot afford this bill",denied:"My claim was denied",estimate:"No insurance, bill over estimate",collections:"My bill is in collections",sued:"I got court papers or was sued",mismatch:"My bill does not match my statement",medicare:"Medicare bills"};
 function getPath(){ try{ return JSON.parse(localStorage.getItem("dueeasyPath")||"null"); }catch(e){ return null; } }
 function setPath(p){ try{ localStorage.setItem("dueeasyPath", JSON.stringify(p)); }catch(e){} }
 function renderPathControls(k){
@@ -441,7 +442,7 @@ function buildNegotiation(){
   document.getElementById("negotiation-out").textContent=lines.join("\n");
 }
 var FIELDS=["f-name","f-insurer","f-member","f-claim","f-provider","f-service","f-dos","f-denial-date","f-plan","f-reason","f-facts","f-deadline","hh-size","hh-income"];
-var BILL_STATUSES=["Just got it","Checking the bill","Appeal sent","Waiting on a decision","Asked for financial assistance","Negotiating with billing","In collections","Done: paid","Done: not owed"];
+var BILL_STATUSES=["Just got it","Checking the bill","Appeal sent","Waiting on a decision","Asked for financial assistance","Negotiating with billing","In collections","Lawsuit / court papers","Done: paid","Done: not owed"];
 function loadBills(){ try{ return JSON.parse(localStorage.getItem("dueeasyBillsV1")||"[]"); }catch(e){ return []; } }
 function storeBills(b){ try{ localStorage.setItem("dueeasyBillsV1", JSON.stringify(b)); }catch(e){} }
 function addBill(){
@@ -848,7 +849,7 @@ function announceResult(boxId){
   if(t) announce(t.slice(0,140));
 }
 var runQuickCheckCore=runQuickCheck;
-runQuickCheck=function(){ runQuickCheckCore(); var b=document.getElementById("q-result"); if(b&&!b.querySelector(".nextstep")){ if(b.textContent.indexOf("more than your EOB says you owe")>=0) b.innerHTML+="<br><a class='nextstep' href='#matcher'>Match the lines behind the gap</a>"; else if(b.textContent.indexOf("The amounts line up")>=0) b.innerHTML+="<br><a class='nextstep' href='#assistance'>Check whether some can be written off</a>"; } announceResult("q-result"); };
+runQuickCheck=function(){ runQuickCheckCore(); var b=document.getElementById("q-result"); if(b&&!b.querySelector(".nextstep")){ if(b.textContent.indexOf("more than your EOB says you owe")>=0) b.innerHTML+="<br><a class='nextstep' href='#matcher'>Match the lines behind the gap</a>"; else if(b.textContent.indexOf("The amounts line up")>=0) b.innerHTML+="<br><a class='nextstep' href='#assistance'>Check whether some can be written off</a>"; } var m=b?b.textContent.match(/\$([\d,]+(?:\.\d+)?)\s*gap/):null; if(m&&parseFloat(m[1].replace(/,/g,""))>=2500) humanHelp(b,"gap"); announceResult("q-result"); };
 var runMatcherCore=runMatcher;
 runMatcher=function(){ runMatcherCore(); var s=document.getElementById("match-script"); var b=document.getElementById("match-result"); if(b&&s&&s.textContent.trim()&&!b.querySelector(".nextstep")) b.innerHTML+="<br><a class='nextstep' href='#match-script'>Read the call script</a>"; announceResult("match-result"); };
 var showPathCore=showPath;
@@ -864,6 +865,22 @@ runGFE=function(){ runGFECore(); announceResult("gfe-result"); };
 var buildNegotiationCore=buildNegotiation;
 buildNegotiation=function(){ buildNegotiationCore(); var o=document.getElementById("negotiation-out"); if(o&&o.textContent) announce("Your call script is ready below."); };
 var calcExternalCore=calcExternal;
-calcExternal=function(){ calcExternalCore(); announceResult("x-result"); };
+calcExternal=function(){ calcExternalCore(); var days=nearestDeadlineDays(); if(days!==null&&days<=14) humanHelp(document.getElementById("x-result"),"deadline"); announceResult("x-result"); };
+function humanHelp(box,kind){
+  if(!box||box.querySelector(".humanhelp")) return;
+  var msg="";
+  if(kind==="deadline") msg="<b>This deadline is close, and a free human can help you move faster.</b> Call the Patient Advocate Foundation at <a href='tel:+18005325274'>1-800-532-5274</a>, or dial <a href='tel:211'>211</a> for free local help near you.";
+  else if(kind==="gap") msg="<b>A gap this size deserves a human on your side.</b> Dial <a href='tel:211'>211</a> for free local help, or let the nonprofit <a href='https://dollarfor.org/what-we-do/' target='_blank' rel='noopener'>Dollar For</a> check whether this bill can be written off.";
+  if(msg) box.innerHTML+="<div class='humanhelp'>"+msg+"</div>";
+}
+function nearestDeadlineDays(){
+  var best=null, now=new Date(); now.setHours(0,0,0,0);
+  Object.keys(PACKET_DEADLINES).forEach(function(k){ var iso=PACKET_DEADLINES[k].iso; if(!iso) return; var d=new Date(iso+"T12:00:00"); var days=Math.round((d-now)/86400000); if(best===null||days<best) best=days; });
+  return best;
+}
+var calcDeadlineCore=calcDeadline;
+calcDeadline=function(){ calcDeadlineCore(); var days=nearestDeadlineDays(); if(days!==null&&days<=14) humanHelp(document.getElementById("deadline-result"),"deadline"); announceResult("deadline-result"); };
+var renderBillsCore=renderBills;
+renderBills=function(){ renderBillsCore(); var h=document.getElementById("bills-help"); if(!h) return; var hot=loadBills().some(function(x){ return x.status==="In collections"||x.status==="Lawsuit / court papers"; }); h.innerHTML=hot?"<div class='humanhelp'><b>One of your bills needs a human.</b> For collections or court papers, free help exists: dial <a href='tel:211'>211</a> for local help, and <a href='https://www.lawhelp.org' target='_blank' rel='noopener'>LawHelp.org</a> finds free legal aid by zip code. If you were served with court papers, filing your answer by the deadline on the summons comes first.</div>":""; };
 var runTriageCore=runTriage;
 runTriage=function(){ runTriageCore(); announceResult("triage-result"); };
