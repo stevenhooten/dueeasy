@@ -162,7 +162,7 @@ else { var _gc=document.createElement("script"); _gc.async=true; _gc.src="count.
 </div></main>
 
 <div style="margin-top:22px"><h2 style="font-size:19px">Sources</h2><p class="small">The rules in this guide, from the source:</p><ul style="margin:6px 0;padding-left:20px;line-height:1.7"><li><a href="https://www.irs.gov/charities-non-profits/charitable-organizations/financial-assistance-policies-faps" target="_blank" rel="noopener">IRS: financial assistance policies for nonprofit hospitals</a></li><li><a href="https://www.law.cornell.edu/cfr/text/26/1.501(r)-4" target="_blank" rel="noopener">26 CFR 1.501(r)-4, the assistance policy rule</a></li><li><a href="https://dollarfor.org/what-we-do/" target="_blank" rel="noopener">Dollar For, free assistance paperwork help</a></li></ul></div>
-<footer><div class="wrap">DueEasy is a free educational tool, not legal or medical advice. Rules and deadlines vary by plan and state, so confirm details in your denial letter and plan documents. <a href="https://dueeasy.com/privacy.html">Privacy policy</a>: nothing you type is sent anywhere. We count visits anonymously, counts only, never content. <a href="terms.html">Terms</a> · <a href="accessibility.html">Accessibility</a></div></footer>
+<footer><div class="wrap">DueEasy is a free educational tool, not legal, medical, or financial advice. Rules and deadlines vary by plan and state, so confirm details in your denial letter and plan documents. <a href="https://dueeasy.com/privacy.html">Privacy policy</a>: nothing you type is sent anywhere. We count visits anonymously, counts only, never content. <a href="terms.html">Terms</a> · <a href="accessibility.html">Accessibility</a></div></footer>
 <script>
 var PACKET_DEADLINES={};
 function val(id){return document.getElementById(id).value.trim();}
@@ -182,7 +182,7 @@ function runAssistance(){
   if(pct<=200){ msg="<b>Strong signal: your income is about "+pct+" percent of the 2026 federal poverty level.</b> Many nonprofit hospitals give full financial assistance at or below 200 percent. Federal law requires nonprofit hospitals to have a written assistance policy and to let you apply, but each hospital sets its own income limits, so read its policy for the exact cutoffs. Ask the hospital billing office for its financial assistance policy and application today. You generally have 240 days from your first bill after discharge to apply, and the hospital must pause aggressive collection while it decides a complete application. If the paperwork looks like a lot, the free nonprofit Dollar For (dollarfor.org) will complete and submit the application for you after a short screening."; }
   else if(pct<=300){ msg="<b>Real chance: your income is about "+pct+" percent of the 2026 federal poverty level.</b> Many nonprofit hospitals give partial discounts between 200 and 300 percent. Federal law requires nonprofit hospitals to have a written assistance policy and to let you apply, but each hospital sets its own income limits, so read its policy for the exact cutoffs. Ask for the financial assistance policy and application, and apply even if you are insured. Underinsured patients qualify at many hospitals. You generally have 240 days from your first bill after discharge to apply, and the hospital must pause aggressive collection while it decides a complete application. If the paperwork looks like a lot, the free nonprofit Dollar For (dollarfor.org) will complete and submit the application for you after a short screening."; }
   else { msg="<b>Your income is about "+pct+" percent of the 2026 federal poverty level.</b> That is above the range most hospitals use for income based assistance. Still ask for two things: an itemized bill review, and a prompt pay or hardship discount. Hospitals grant exceptions that never appear on a website."; }
-  box.className="result good show"; box.innerHTML=msg+"<br><span class='small'>Math shown: poverty level for a household of "+size+" is $"+base.toLocaleString()+" under the 2026 HHS guidelines for the 48 contiguous states and DC. Alaska and Hawaii use higher amounts.</span>";
+  box.className="result good show"; box.innerHTML=msg+"<br><br><b>One more protection, whatever your income:</b> if the hospital finds you eligible for assistance at any level, federal rules cap what it can charge you at Amounts Generally Billed, roughly what Medicare and insurers actually pay for the same care, often half the sticker price or less. Ask the hospital for its AGB percentage and to reprice your account to AGB."+"<br><span class='small'>Math shown: poverty level for a household of "+size+" is $"+base.toLocaleString()+" under the 2026 HHS guidelines for the 48 contiguous states and DC. Alaska and Hawaii use higher amounts.</span>";
 }
 </script>
 
@@ -190,9 +190,9 @@ function runAssistance(){
 <p style="font-size:13px;color:#5c6f7d">Know someone who needs this page? Send it to them.</p></div>
 <script>
 function shareGuide(btn){
-  var data={title:document.title,text:document.title,url:location.href};
+  var u=location.href.split("?")[0]+"?src=share-guide"; var md=document.querySelector('meta[name="description"]'); var data={title:document.title,text:(md?md.getAttribute("content"):document.title),url:u};
   if(navigator.share){navigator.share(data).catch(function(){});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+u).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
 }
 </script>
 

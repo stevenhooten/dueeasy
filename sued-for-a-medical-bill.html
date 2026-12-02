@@ -94,6 +94,12 @@ strong{color:var(--ink)}
 <div class="card"><h2>First: find your deadline</h2>
 <p>Court papers are not a collections letter. The summons in the packet states the date your answer is due, often about 20 to 30 days from the day you were served, and that date controls over anything on this page. Put it in writing somewhere you will see it today.</p>
 <p>Free legal aid can review your exact papers: <a href="https://www.lawhelp.org" target="_blank" rel="noopener">LawHelp.org</a> lists legal aid offices by state, dialing <a href="tel:211">211</a> connects you to local help, and most courts run a self help center that explains the answer form for free. What follows is general information about how these deadlines usually work, not instructions for your case.</p></div>
+<div class="card"><h2>Estimate your answer date</h2>
+<p>The summons controls, and courts count days in different ways. This estimate shows the shape of the clock so you can act today, not after checking.</p>
+<label for="sd-served">Date you were served</label><br><input id="sd-served" type="date" style="padding:10px;border:1.5px solid #679e98;border-radius:10px;font-size:16px;margin:6px 0 10px"><br>
+<label for="sd-days">Days your papers give you to answer (often 20 to 30)</label><br><input id="sd-days" type="number" value="20" min="1" max="120" style="padding:10px;border:1.5px solid #679e98;border-radius:10px;font-size:16px;margin:6px 0 10px;width:110px"><br>
+<button type="button" onclick="calcSued()" style="background:#ffd166;color:#063f3e;border:none;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer">Calculate my answer date</button>
+<p id="sd-out" style="margin-top:12px"></p></div>
 <div class="card"><h2>What an answer is</h2>
 <p>An answer is a short filing that responds to the complaint, paragraph by paragraph or in general terms where the court's form allows it. Filing an answer keeps every defense open: that the amount is wrong, that insurance should have paid, that the debt is not yours, that the time to sue has run out. Missing the deadline can waive all of them at once through a default judgment.</p>
 <p>Many courts provide a fill in answer form for people representing themselves. The court clerk cannot give legal advice, but the clerk's office and the self help center can tell you which form, where to file it, and what the filing fee is, and fee waivers exist for low incomes.</p></div>
@@ -112,6 +118,28 @@ strong{color:var(--ink)}
 <li><a href="https://dueeasy.com/#packet">Your action packet</a>: gather everything you built into one printable packet, with a deadline calendar file.</li>
 </ul></div>
 </main>
+<div style="text-align:center;margin:28px 0 8px"><button type="button" onclick="shareGuide(this)" style="background:#fff;color:#0a5e5d;border:1.5px solid #679e98;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer">Share this page</button>
+<p style="font-size:13px;color:#5c6f7d">Know someone who needs this page? Send it to them.</p></div>
 <footer><div class="wrap">DueEasy is a free educational tool. It is not legal, medical, or financial advice, and it does not replace a patient advocate or an attorney. Deadlines and rules vary by plan and by state; check your own documents. <a href="terms.html">Terms</a> · <a href="accessibility.html">Accessibility</a></div></footer>
+<script>
+function shareGuide(btn){
+  var u=location.href.split("?")[0]+"?src=share-guide"; var md=document.querySelector('meta[name="description"]'); var data={title:document.title,text:(md?md.getAttribute("content"):document.title),url:u};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+u).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
+}
+</script>
+<script>
+function countEvent(n){try{if(window.__nocount)return;if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,event:true});}}catch(e){}}
+function calcSued(){
+  var d=document.getElementById("sd-served").value;
+  var days=parseInt(document.getElementById("sd-days").value,10)||20;
+  var out=document.getElementById("sd-out");
+  if(!d){ out.innerHTML="<b>Pick the date you were served first.</b> The date printed on your papers controls if it gives one."; return; }
+  var dt=new Date(d+"T12:00:00"); dt.setDate(dt.getDate()+days);
+  var s=dt.toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+  out.innerHTML="<b>Your answer target: "+s+"</b> ("+days+" days after the date you entered). Courts count days differently, weekends and holidays included, so confirm this count with the court clerk or legal aid today, and file before the date either way.";
+  countEvent("sued-deadline");
+}
+</script>
 </body>
 </html>

@@ -204,7 +204,7 @@ else { var _gc=document.createElement("script"); _gc.async=true; _gc.src="count.
 </div></main>
 
 <div style="margin-top:22px"><h2 style="font-size:19px">Sources</h2><p class="small">The rules in this guide, from the source:</p><ul style="margin:6px 0;padding-left:20px;line-height:1.7"><li><a href="https://www.law.cornell.edu/cfr/text/42/438.402" target="_blank" rel="noopener">42 CFR 438.402, Medicaid managed care appeals</a></li><li><a href="https://www.law.cornell.edu/cfr/text/42/438.408" target="_blank" rel="noopener">42 CFR 438.408, fair hearing windows</a></li><li><a href="https://www.law.cornell.edu/cfr/text/45/147.136" target="_blank" rel="noopener">45 CFR 147.136, external review</a></li><li><a href="https://www.healthcare.gov/appeal-insurance-company-decision/external-review/" target="_blank" rel="noopener">HealthCare.gov: external review</a></li></ul></div>
-<footer><div class="wrap">DueEasy is a free educational tool, not legal or medical advice. Rules and deadlines vary by plan and state, so confirm details in your denial letter and plan documents. <a href="https://dueeasy.com/privacy.html">Privacy policy</a>: nothing you type is sent anywhere. We count visits anonymously, counts only, never content. <a href="terms.html">Terms</a> · <a href="accessibility.html">Accessibility</a></div></footer>
+<footer><div class="wrap">DueEasy is a free educational tool, not legal, medical, or financial advice. Rules and deadlines vary by plan and state, so confirm details in your denial letter and plan documents. <a href="https://dueeasy.com/privacy.html">Privacy policy</a>: nothing you type is sent anywhere. We count visits anonymously, counts only, never content. <a href="terms.html">Terms</a> · <a href="accessibility.html">Accessibility</a></div></footer>
 <script>
 var PACKET_DEADLINES={};
 function val(id){return document.getElementById(id).value.trim();}
@@ -288,10 +288,14 @@ function buildLetter(){
   lines.push("");
   lines.push("Please send me, free of charge, a copy of the documents and criteria relied on in this denial, and written notice of your decision and of my external review rights if the denial stands.");
   lines.push("");
+  lines.push("Please also tell me the name and credentials of the reviewer who made this decision, and whether that reviewer is a physician in the same specialty as the treating provider. If the denial stands, I ask that you offer the treating provider a peer to peer review with your medical director. Please answer within the response time my plan and applicable law give you, and state that deadline in your reply.");
+  lines.push("");
   lines.push("Thank you for your time. Please contact me if anything further is needed to process this appeal before my deadline.");
   lines.push("");
   lines.push("Sincerely,");
   lines.push(val("f-name")||"[Your name]");
+  lines.push("");
+  lines.push("Enclosures: denial letter, relevant records, provider letter of support, as applicable.");
   document.getElementById("letter").textContent=lines.join("\n");
   var list=r.list.map(function(i){return "<li>"+i+"</li>";}).join("");
   document.getElementById("checklist").innerHTML="<ul style='margin:6px 0;padding-left:20px'>"+list+"</ul><p class='small'>Keep a copy of everything you send, and send the appeal in a way that gives you proof of delivery.</p>";
@@ -348,9 +352,9 @@ function loadSample(){
 <p style="font-size:13px;color:#5c6f7d">Know someone who needs this page? Send it to them.</p></div>
 <script>
 function shareGuide(btn){
-  var data={title:document.title,text:document.title,url:location.href};
+  var u=location.href.split("?")[0]+"?src=share-guide"; var md=document.querySelector('meta[name="description"]'); var data={title:document.title,text:(md?md.getAttribute("content"):document.title),url:u};
   if(navigator.share){navigator.share(data).catch(function(){});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+u).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
 }
 </script>
 

@@ -139,6 +139,15 @@ strong{color:var(--ink)}
 <tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N386</b></td><td style="padding:8px 6px">The decision rests on a National Coverage Determination, a Medicare coverage rule. An appeal answers it with that rule's own criteria.</td></tr>
 <tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N522</b></td><td style="padding:8px 6px">The insurer already has a claim or service like this one in its history. If the services were genuinely separate, records showing both are the fix.</td></tr>
 <tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N657</b></td><td style="padding:8px 6px">The claim should have been billed with a different code for these services. That is the provider's coding fix and rebill, not your appeal.</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N29</b></td><td style="padding:8px 6px">Missing documentation: the plan wants the provider's notes, orders, reports, or chart before it will decide. That paperwork is the provider's to send. Ask the billing office what was requested and when they will send it, and do not pay the amount as final until they do.</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N34</b></td><td style="padding:8px 6px">The claim was sent on the wrong form or in the wrong format for this service. A provider formatting fix and rebill, not an appeal.</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N30</b></td><td style="padding:8px 6px">The plan says the patient was not eligible for this service on that date. Check the coverage dates first; this pairs with eligibility denials like CO-27.</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N54</b></td><td style="padding:8px 6px">The claim does not match the services that were pre-certified or authorized. Compare the billed service against the authorization on file; a mismatch is usually the provider's to correct.</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N130</b></td><td style="padding:8px 6px">The plan is pointing at its own benefit documents and guidelines for the rule behind this decision. Ask the plan to name the exact provision it is relying on.</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N179</b></td><td style="padding:8px 6px">The plan has asked the member for more information. Find that request and answer it before the plan's deadline; an unanswered information request can hold the whole claim.</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N210</b></td><td style="padding:8px 6px">You may appeal this decision. The plan is telling you the appeal door is open.</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N211</b></td><td style="padding:8px 6px">You may not appeal this decision, the plan says. Read the full letter for the review rights it names instead; some decisions can still be questioned through the provider or a regulator.</td></tr>
+<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 6px;white-space:nowrap"><b>N290</b></td><td style="padding:8px 6px">The rendering provider's primary identifier is missing, incomplete, or invalid on the claim. A provider data fix and rebill, not your appeal.</td></tr>
 </table>
 <p class="small">Claim Adjustment Reason Codes are maintained by X12, the national standards body for health care transactions, and remark codes by the Centers for Medicare and Medicaid Services. Meanings above are plain language summaries; your plan's own definitions control.</p></div>
 <div class="card"><h2>Questions</h2>
@@ -152,6 +161,8 @@ strong{color:var(--ink)}
 <li><a href="https://dueeasy.com/#packet">Your action packet</a>: gather everything you built into one printable packet, with a deadline calendar file.</li>
 </ul></div>
 </main>
+<div style="text-align:center;margin:28px 0 8px"><button type="button" onclick="shareGuide(this)" style="background:#fff;color:#0a5e5d;border:1.5px solid #679e98;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer">Share this page</button>
+<p style="font-size:13px;color:#5c6f7d">Know someone who needs this page? Send it to them.</p></div>
 <footer><div class="wrap">DueEasy is a free educational tool. It is not legal, medical, or financial advice, and it does not replace a patient advocate or an attorney. Deadlines and rules vary by plan and by state; check your own documents. <a href="terms.html">Terms</a> · <a href="accessibility.html">Accessibility</a></div></footer>
 <script>
 function val(id){return document.getElementById(id).value.trim();}
@@ -201,13 +212,23 @@ var DENIAL_CODES={
 var REMARK_CODES={
 "N386":"The decision rests on a National Coverage Determination, a Medicare coverage rule. An appeal answers it with that rule's own criteria.",
 "N522":"The insurer already has a claim or service like this one in its history. If the services were genuinely separate, records showing both are the fix.",
-"N657":"The claim should have been billed with a different code for these services. That is the provider's coding fix and rebill, not your appeal."
+"N657":"The claim should have been billed with a different code for these services. That is the provider's coding fix and rebill, not your appeal.",
+"N29":"Missing documentation: the plan wants the provider's notes, orders, reports, or chart before it will decide. That paperwork is the provider's to send. Ask the billing office what was requested and when they will send it, and do not pay the amount as final until they do.",
+"N34":"The claim was sent on the wrong form or in the wrong format for this service. A provider formatting fix and rebill, not an appeal.",
+"N30":"The plan says the patient was not eligible for this service on that date. Check the coverage dates first; this pairs with eligibility denials like CO-27.",
+"N54":"The claim does not match the services that were pre-certified or authorized. Compare the billed service against the authorization on file; a mismatch is usually the provider's to correct.",
+"N130":"The plan is pointing at its own benefit documents and guidelines for the rule behind this decision. Ask the plan to name the exact provision it is relying on.",
+"N179":"The plan has asked the member for more information. Find that request and answer it before the plan's deadline; an unanswered information request can hold the whole claim.",
+"N210":"You may appeal this decision. The plan is telling you the appeal door is open.",
+"N211":"You may not appeal this decision, the plan says. Read the full letter for the review rights it names instead; some decisions can still be questioned through the provider or a regulator.",
+"N290":"The rendering provider's primary identifier is missing, incomplete, or invalid on the claim. A provider data fix and rebill, not your appeal."
 };
 function codeLine(code){
   var c=DENIAL_CODES[code]; if(!c) return "";
   return "<p style='margin:8px 0'><b>"+code+":</b> "+c[0]+"<br><i>Your move:</i> "+c[1]+" <a href='"+c[3]+"'>Go there</a></p>";
 }
 function runDecoder(){
+  countEvent("decoder");
   var t=(document.getElementById("deny-text").value||"");
   var box=document.getElementById("decoder-result");
   if(t.trim().length<20){ box.className="result warn show"; box.innerHTML="<b>Paste a bit more of the letter.</b> A few lines is enough, as long as the codes near the amounts are in there."; announceResult("decoder-result"); return; }
@@ -244,11 +265,12 @@ function runDecoder(){
   var reason=null;
   for(var i=0;i<known.length;i++){ if(DENIAL_CODES[known[i]][2]){ reason=DENIAL_CODES[known[i]][2]; break; } }
   if(reason){ var sel=document.getElementById("f-reason"); if(sel){ for(var j=0;j<sel.options.length;j++){ if(sel.options[j].text===reason||sel.options[j].value===reason){ sel.value=sel.options[j].value; break; } } } html+="<p class='small'>The Appeal Builder below has been set to: "+reason+".</p>"; }
-  html+="<br><a class='nextstep' href='#appeal'>Build the appeal (Step 3)</a>";
+  if(reason){ html+="<br><a class='nextstep' href='https://dueeasy.com/#appeal'>Build the appeal on the homepage</a>"; }
   box.className="result info show"; box.innerHTML=html;
   announceResult("decoder-result");
 }
 function lookupCode(){
+  countEvent("code-lookup");
   var v=(document.getElementById("code-input").value||"").toUpperCase().replace(/\s+/g,"");
   var box=document.getElementById("code-result");
   if(/^N\d{2,3}$/.test(v)){ if(REMARK_CODES[v]){ box.className="result info show"; box.innerHTML="<p style='margin:8px 0'><b>"+v+":</b> "+REMARK_CODES[v]+"</p>"; } else { box.className="result warn show"; box.innerHTML="<b>That remark code is not in the decoder yet.</b> Your EOB's own legend defines it, and remark codes are the most precise sentence in a denial letter."; } announceResult("code-result"); return; }
@@ -261,6 +283,13 @@ function lookupCode(){
 function loadSampleDenial(){
   document.getElementById("deny-text").value="Sample Health Plan\nExplanation of Benefits and Denial Notice\nClaim number: 26-88410-221\nDate of service: 10/04/2026\nProvider: St. Augustine Imaging\nBilled amount: $2,400.00  Amount paid: $0.00\nRemark: CO-50 These are non-covered services because this is not deemed a medical necessity by the payer.\nYou may appeal this decision within the time shown in your plan documents.";
   runDecoder();
+}
+</script>
+<script>
+function shareGuide(btn){
+  var u=location.href.split("?")[0]+"?src=share-guide"; var md=document.querySelector('meta[name="description"]'); var data={title:document.title,text:(md?md.getAttribute("content"):document.title),url:u};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+u).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
 }
 </script>
 </body>

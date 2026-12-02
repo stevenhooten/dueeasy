@@ -110,7 +110,7 @@ function showPath(k){
   }
   renderResume();
 }
-var PATH_STEPS={afford:["#assistance","#errorscan","#paycalc"],denied:["#quickcheck","#appeal","#packet"],estimate:["#gfe","#packet"],collections:["#bills","#packet"],sued:["#bills","#packet"],mismatch:["#quickcheck","#matcher"],medicare:["#matcher","#appeal"]};
+var PATH_STEPS={afford:["#assistance","#errorscan","#paycalc"],denied:["#decoder","#quickcheck","#appeal","#packet"],estimate:["#gfe","#packet"],collections:["#bills","#packet"],sued:["#bills","#packet"],mismatch:["#quickcheck","#matcher"],medicare:["#matcher","#appeal"],summary:["#start","#packet"]};
 var PATH_NAMES={afford:"I cannot afford this bill",denied:"My claim was denied",estimate:"No insurance, bill over estimate",collections:"My bill is in collections",sued:"I got court papers or was sued",mismatch:"My bill does not match my statement",medicare:"Medicare bills"};
 function getPath(){ try{ return JSON.parse(localStorage.getItem("dueeasyPath")||"null"); }catch(e){ return null; } }
 function setPath(p){ try{ localStorage.setItem("dueeasyPath", JSON.stringify(p)); }catch(e){} }
@@ -233,7 +233,7 @@ function buildAssistLetter(){
   } else if(org==="unsure"){
     mid="Please tell me whether your organization is a nonprofit hospital with a financial assistance policy. If it is, please send the policy and the application. I understand I generally have 240 days from the first bill to apply for nonprofit hospital assistance. If it is not, please tell me what hardship or discount options you offer.";
   } else {
-    mid="Please send me your financial assistance policy and application. I understand that once I submit a completed application, federal rules for nonprofit hospitals require you to suspend extraordinary collection actions, including credit reporting and legal action, while you decide it, once my application is complete. Please note my account today that I have requested the application, and confirm in writing that you received this request. Please tell me if my application is inside your application window, and what that window is. If I am found eligible for assistance at any level, please also reprice my account to your Amounts Generally Billed, as federal rules require for eligible patients.";
+    mid="Please send me your financial assistance policy and application. I understand that once I submit a completed application, federal rules for nonprofit hospitals require you to suspend extraordinary collection actions, including credit reporting and legal action, while you decide it. Please note my account today that I have requested the application, and confirm in writing that you received this request. Please tell me if my application is inside your application window, and what that window is. If I am found eligible for assistance at any level, please also reprice my account to your Amounts Generally Billed, as federal rules require for eligible patients.";
   }
   var lines=["Date: "+new Date().toLocaleDateString("en-US"),"","To: Financial Assistance Department, "+hosp,"From: "+name,"Account: "+acct,"","I am writing to apply for financial assistance for "+amtTxt+".","",mid,"","If your office offers hardship review or a partial discount outside the standard policy, I am asking to be considered for that as well. Please confirm in writing that you received this request.","","Thank you,",name];
   document.getElementById("assist-out").textContent=lines.join(String.fromCharCode(10));
@@ -360,6 +360,7 @@ function buildLetter(){
   if(val("f-facts")){ lines.push(""); lines.push("Facts I want considered in this review: "+val("f-facts")); }
   lines.push("");
   lines.push(val("f-plan")==="medicaidffs" ? "Please send me, free of charge, a copy of the documents and criteria relied on in this denial, and written notice of the hearing decision and of my further appeal rights (42 CFR 431.245 and 431.246)." : "Please send me, free of charge, a copy of the documents and criteria relied on in this denial, and written notice of your decision and of my external review rights if the denial stands.");
+  if(val("f-plan")!=="medicaidffs"){ lines.push(""); lines.push("Please also tell me the name and credentials of the reviewer who made this decision, and whether that reviewer is a physician in the same specialty as the treating provider. If the denial stands, I ask that you offer the treating provider a peer to peer review with your medical director. Please answer within the response time my plan and applicable law give you, and state that deadline in your reply."); }
   lines.push("");
   lines.push("Thank you for your time. Please contact me if anything further is needed to process this appeal before my deadline.");
   lines.push("");
@@ -424,7 +425,7 @@ function buildNegotiation(){
   if(!wk){ document.getElementById("negotiation-out").textContent="First pick what kind of amount this is. Contract amounts and Medicare amounts follow different rules than negotiable balances, and this script is only for negotiable balances."; return; }
   if(wk==="contract"){ document.getElementById("negotiation-out").textContent="No script generated: an in network deductible or coinsurance from your EOB is set by your insurance contract, and the hospital usually cannot discount it. Check the amount for errors with the Error Scan and the Bill vs EOB matcher instead."; return; }
   if(wk==="medicare"){ document.getElementById("negotiation-out").textContent="No script generated: if the provider accepted Medicare assignment, the Medicare approved amount on your Medicare Summary Notice is the ceiling. If the bill asks for more, correct the bill using the matcher in Step 4."; return; }
-  if(wk==="medicare-nonassign"){ document.getElementById("negotiation-out").textContent="No script generated yet: check the bill against the limiting charge first, the federal cap of 115 percent of the Medicare approved amount for non participating providers, shown on your Medicare Summary Notice. Dispute anything above the cap in writing before negotiating what is under it."; return; }
+  if(wk==="medicare-nonassign"){ document.getElementById("negotiation-out").textContent="No script generated yet: check the bill against the limiting charge first, the federal limiting charge: 115 percent of the nonparticipating amount, which is itself 95 percent of the participating approved amount, so the ceiling works out to about 109 percent of the approved amount shown on your Medicare Summary Notice. Dispute anything above the cap in writing before negotiating what is under it."; return; }
   countEvent("negotiation-script");
   var low=Math.round(amt*0.60); var mid=Math.round(amt*0.70);
   var lines=[];
@@ -477,9 +478,10 @@ function eraseBills(){
   if(confirm("Erase your saved bills from this browser? This cannot be undone. Download a backup first if you might want them back.")){ storeBills([]); renderBills(); }
 }
 function shareSite(btn){
-  var data={title:'DueEasy',text:'Free tools to check a medical bill before you pay it. Runs on your device, nothing is uploaded.',url:'https://dueeasy.com/'};
+  countEvent("share-site");
+  var data={title:'DueEasy',text:'Free tools to check a medical bill before you pay it. Runs on your device, nothing is uploaded.',url:'https://dueeasy.com/?src=share-site'};
   if(navigator.share){navigator.share(data).catch(function(){});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+data.url).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
 }
 var __outcomeRange='';
 var OUTCOME_SHARE={none:'I am working through a medical bill with a free tool that runs on my device. Nothing I type is uploaded.',
@@ -488,9 +490,10 @@ under100:'My medical bill dropped by under $100 after I checked it with a free t
 '500-2000':'My medical bill dropped by $500 to $2,000 after I checked it with a free tool. Runs on your device, nothing uploaded.',
 over2000:'My medical bill dropped by over $2,000 after I checked it with a free tool. Runs on your device, nothing uploaded.'};
 function shareOutcome(){
+  countEvent("share-outcome");
   var t=OUTCOME_SHARE[__outcomeRange]||OUTCOME_SHARE.none;
-  if(navigator.share){navigator.share({title:'DueEasy',text:t,url:'https://dueeasy.com/'}).catch(function(){});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(t+' https://dueeasy.com/');var b=document.getElementById('outcome-share');b.textContent='Result text copied';setTimeout(function(){b.textContent='Share your result (no details, just the range)';},1800);}
+  if(navigator.share){navigator.share({title:'DueEasy',text:t,url:'https://dueeasy.com/?src=share-outcome'}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(t+' https://dueeasy.com/?src=share-outcome');var b=document.getElementById('outcome-share');b.textContent='Result text copied';setTimeout(function(){b.textContent='Share your result (no details, just the range)';},1800);}
 }
 function reportOutcome(kind,btn){
   announce("Thank you. Your answer was counted anonymously.");
@@ -755,10 +758,10 @@ function buildPacket(){
   var dlEntries=Object.keys(PACKET_DEADLINES).map(function(k){ return {label:k, iso:PACKET_DEADLINES[k].iso, text:PACKET_DEADLINES[k].text}; }).filter(function(e){ return e.iso; }).sort(function(a,b){ return a.iso<b.iso?-1:1; });
   var dlBox=dlEntries.length?("<div class='deadlines'><h2>Your deadlines</h2>"+dlEntries.map(function(e){ return "<p style='margin:4px 0'><b>"+e.label+":</b> "+e.text+"</p>"; }).join("")+"<p class='small'>Estimates from the dates you entered. Your letters and plan documents control.</p></div>"):"";
   var doc="<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>DueEasy Action Packet</title><style>body{font-family:Georgia,serif;max-width:720px;margin:32px auto;padding:0 20px;color:#1c2b33;line-height:1.55}h1{font-size:26px}h2{font-size:18px;margin-top:28px;border-bottom:1.5px solid #0a5e5d;padding-bottom:4px}pre{white-space:pre-wrap;font-family:inherit;font-size:16px}.small{color:#5a6d76;font-size:13px}.banner{background:#063f3e;color:#fff;padding:18px 22px;border-radius:10px;margin-bottom:18px}.banner h1{margin:0;color:#fff}.banner p{margin:4px 0 0;color:#cfe8e4}.deadlines{border:2px solid #0a5e5d;border-radius:10px;padding:12px 18px;margin:0 0 18px}.deadlines h2{border:none;margin:0 0 6px}.referral{page-break-before:always;border:2px solid #0a5e5d;border-radius:10px;padding:22px;margin-top:30px}</style></head><body>"
-    +"<div class='banner'><h1>DueEasy Action Packet</h1><p>Free bill checks, letters, and deadlines from dueeasy.com</p></div>"+dlBox+"<p class='small'>Built "+today+" at dueeasy.com. General information only, not legal or medical advice. Your denial letter and plan documents control your exact rights and deadlines. Keep a copy of everything you send, and send appeals in a way that gives you proof of delivery.</p>"
+    +"<div class='banner'><h1>DueEasy Action Packet</h1><p>Free bill checks, letters, and deadlines from dueeasy.com</p></div>"+dlBox+"<p class='small'>Built "+today+" at dueeasy.com. General information only, not legal, medical, or financial advice. Your denial letter and plan documents control your exact rights and deadlines. Keep a copy of everything you send, and send appeals in a way that gives you proof of delivery.</p>"
     +parts.join("")
     +"<h2>Before you mail anything</h2><p>[ ] Keep a copy of everything you send.<br>[ ] Send appeals in a way that gives you proof of delivery.<br>[ ] Put every deadline in your calendar, or download the reminder files from the tools.<br>[ ] Note each call: date, name, and what was promised.</p>"
-    +"<div class='referral'><h2 style='border:none;margin-top:0'>Know someone else fighting a medical bill?</h2><p>DueEasy is free, needs no account, and never sees the bill: every check runs in the visitor's own browser. Send them the address below, or hand them this page.</p><p style='font-size:24px;font-weight:bold;color:#0a5e5d'>dueeasy.com</p></div>"
+    +"<div class='referral'><h2 style='border:none;margin-top:0'>Know someone else fighting a medical bill?</h2><p>DueEasy is free, needs no account, and never sees the bill: every check runs in the visitor's own browser. Send them the address below, or hand them this page.</p><p style='font-size:24px;font-weight:bold;color:#0a5e5d'>dueeasy.com</p><img src='https://dueeasy.com/qr-packet.png' alt='QR code that opens dueeasy.com' width='120' height='120'></div>"
     +"</body></html>";
   if(window.MED_ON){ doc=doc.replace(/\bEOB\b/g,"Medicare Summary Notice"); }
   var w=window.open("","_blank");
@@ -884,7 +887,7 @@ var DENIAL_CODES={
 "CO-11":["The diagnosis on the claim does not match the procedure. Another coding mismatch, and it sits with the provider.","Ask the provider to correct the coding and rebill. If they bill you for it meanwhile, dispute the bill with their billing office, not with an appeal to the plan.",null,"#matcher"],
 "CO-16":["The claim is missing information, or has an error the insurer wants fixed before it will process it. This claim was never decided on the merits, so there is nothing to appeal yet.","The remark code on the letter (an N code) names exactly what is missing. The provider normally supplies it and the claim is reprocessed. If the provider bills you in the meantime, dispute the bill with their office, and track the follow up here.",null,"#bills"],
 "CO-18":["Duplicate. The insurer believes this claim or service was already billed and paid once.","If it truly is a duplicate, the second bill should be removed. If the services were genuinely separate, the matcher and the error scan help you prove it.",null,"#errorscan"],
-"CO-29":["The claim reached the insurer after the filing deadline.","If the provider filed late, many plans hold the provider responsible, not you. If you filed something yourself, gather your proof of when it was sent.",null,"#appeal"],
+"CO-29":["The claim reached the insurer after the filing deadline.","Two cases. If the provider filed late, many plans hold the provider responsible, not you: call the plan, ask it to confirm that in writing, and dispute any bill the provider sends you for the amount. If you filed the claim yourself, an appeal with your proof of when you sent it is the move.",null,"#appeal"],
 "CO-45":["The charge is above the rate your plan contracted with the provider. In network, this adjustment is the provider's write-off, not money you owe. Out of network, different rules can apply.","If the provider bills you for this amount anyway, that is a contract problem. The error scan flags exactly this.",null,"#errorscan"],
 "CO-50":["The insurer says the service was not medically necessary, or not payable for the diagnosis listed. This is the classic appealable denial.","Appeal. The strongest appeals answer the medical necessity question with records and a letter from the treating doctor.","Not medically necessary","#appeal"],
 "CO-96":["Non-covered charge. Your plan does not cover this service.","Check the plan's exclusions, then appeal if the service has a covered twin, or negotiate the balance as self pay.", "Service not covered by my plan","#appeal"],
@@ -907,7 +910,16 @@ var DENIAL_CODES={
 var REMARK_CODES={
 "N386":"The decision rests on a National Coverage Determination, a Medicare coverage rule. An appeal answers it with that rule's own criteria.",
 "N522":"The insurer already has a claim or service like this one in its history. If the services were genuinely separate, records showing both are the fix.",
-"N657":"The claim should have been billed with a different code for these services. That is the provider's coding fix and rebill, not your appeal."
+"N657":"The claim should have been billed with a different code for these services. That is the provider's coding fix and rebill, not your appeal.",
+"N29":"Missing documentation: the plan wants the provider's notes, orders, reports, or chart before it will decide. That paperwork is the provider's to send. Ask the billing office what was requested and when they will send it, and do not pay the amount as final until they do.",
+"N34":"The claim was sent on the wrong form or in the wrong format for this service. A provider formatting fix and rebill, not an appeal.",
+"N30":"The plan says the patient was not eligible for this service on that date. Check the coverage dates first; this pairs with eligibility denials like CO-27.",
+"N54":"The claim does not match the services that were pre-certified or authorized. Compare the billed service against the authorization on file; a mismatch is usually the provider's to correct.",
+"N130":"The plan is pointing at its own benefit documents and guidelines for the rule behind this decision. Ask the plan to name the exact provision it is relying on.",
+"N179":"The plan has asked the member for more information. Find that request and answer it before the plan's deadline; an unanswered information request can hold the whole claim.",
+"N210":"You may appeal this decision. The plan is telling you the appeal door is open.",
+"N211":"You may not appeal this decision, the plan says. Read the full letter for the review rights it names instead; some decisions can still be questioned through the provider or a regulator.",
+"N290":"The rendering provider's primary identifier is missing, incomplete, or invalid on the claim. A provider data fix and rebill, not your appeal."
 };
 function codeLine(code){
   var c=DENIAL_CODES[code]; if(!c) return "";
@@ -922,6 +934,7 @@ function runDecoder(){
   while((m=re.exec(t))!==null){ var code=(m[1].toUpperCase()+"-"+m[2]); if(!seen[code]){ seen[code]=1; found.push(code); } }
   var known=found.filter(function(c){ return DENIAL_CODES[c]; });
   var unknown=found.filter(function(c){ return !DENIAL_CODES[c]; });
+  if(unknown.length){ try{ countEvent("decoder-miss"); }catch(e){} }
   var dates=t.match(/\b\d{1,2}\/\d{1,2}\/\d{4}\b|\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b/g)||[];
   var amounts=t.match(/\$\s?[\d,]+(?:\.\d{2})?/g)||[];
   var claim=(t.match(/claim\s*(number|no\.?|#|id)?\s*[:#]?\s*([A-Z0-9][A-Z0-9-]{5,})/i)||[])[2]||"";
@@ -950,18 +963,19 @@ function runDecoder(){
   var reason=null;
   for(var i=0;i<known.length;i++){ if(DENIAL_CODES[known[i]][2]){ reason=DENIAL_CODES[known[i]][2]; break; } }
   if(reason){ var sel=document.getElementById("f-reason"); if(sel){ for(var j=0;j<sel.options.length;j++){ if(sel.options[j].text===reason||sel.options[j].value===reason){ sel.value=sel.options[j].value; break; } } } html+="<p class='small'>The Appeal Builder below has been set to: "+reason+".</p>"; }
-  html+="<br><a class='nextstep' href='#appeal'>Build the appeal (Step 3)</a>";
+  if(!reason&&(html.indexOf("CO-50:")>=0||html.indexOf("CO-197:")>=0||html.indexOf("CO-18:")>=0||html.indexOf("CO-29:")>=0)) reason="keyword";
+  if(reason){ html+="<br><a class='nextstep' href='#appeal'>Build the appeal</a>"; }
   box.className="result info show"; box.innerHTML=html;
   announceResult("decoder-result");
 }
 function lookupCode(){
   var v=(document.getElementById("code-input").value||"").toUpperCase().replace(/\s+/g,"");
   var box=document.getElementById("code-result");
-  if(/^N\d{2,3}$/.test(v)){ if(REMARK_CODES[v]){ box.className="result info show"; box.innerHTML="<p style='margin:8px 0'><b>"+v+":</b> "+REMARK_CODES[v]+"</p>"; } else { box.className="result warn show"; box.innerHTML="<b>That remark code is not in the decoder yet.</b> Your EOB's own legend defines it, and remark codes are the most precise sentence in a denial letter."; } announceResult("code-result"); return; }
+  if(/^N\d{2,3}$/.test(v)){ if(REMARK_CODES[v]){ box.className="result info show"; box.innerHTML="<p style='margin:8px 0'><b>"+v+":</b> "+REMARK_CODES[v]+"</p>"; } else { try{ countEvent("code-lookup-miss"); }catch(e){} box.className="result warn show"; box.innerHTML="<b>That remark code is not in the decoder yet.</b> Your EOB's own legend defines it, and remark codes are the most precise sentence in a denial letter."; } announceResult("code-result"); return; }
   var m=v.match(/^(CO|PR|OA|PI)-?(\d{1,3})$/);
   var code=m?(m[1]+"-"+m[2]):"";
   if(code&&DENIAL_CODES[code]){ box.className="result info show"; box.innerHTML=codeLine(code); }
-  else { box.className="result warn show"; box.innerHTML="<b>That code is not in the decoder yet.</b> The decoder covers the most common denial and patient responsibility codes. Your letter's own explanation controls, and your plan can define any code it uses."; }
+  else { try{ countEvent("code-lookup-miss"); }catch(e){} box.className="result warn show"; box.innerHTML="<b>That code is not in the decoder yet.</b> The decoder covers the most common denial and patient responsibility codes. Your letter's own explanation controls, and your plan can define any code it uses."; }
   announceResult("code-result");
 }
 function loadSampleDenial(){
@@ -1114,28 +1128,35 @@ var buildLetterCore2=buildLetter;
 buildLetter=function(){ buildLetterCore2(); var el=document.getElementById("letter"); if(el&&el.textContent.indexOf("Enclosures:")<0&&el.textContent.indexOf("Dear")>=0){ el.textContent=el.textContent.replace(/\s+$/,"")+"\n\nEnclosures: denial letter, relevant records, provider letter of support, as applicable."; } };
 
 // v6.6: share at the moment of value, and a countable funnel.
-function addShareRow(box, text, url){
+function addShareRow(box, text, url, key){
   if(!box || box.querySelector(".sharerow")) return;
   var row=document.createElement("div"); row.className="sharerow"; row.style.cssText="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
   var span=document.createElement("span"); span.className="small"; span.textContent="Know someone stuck with a bill like this?";
   var btn=document.createElement("button"); btn.type="button"; btn.className="ghost"; btn.textContent="Share this free tool";
-  btn.addEventListener("click", function(){ countEvent("share"); var data={title:"DueEasy", text:text, url:url}; if(navigator.share){ navigator.share(data).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(url); btn.textContent="Link copied"; } });
-  row.appendChild(span); row.appendChild(btn); box.appendChild(row);
+  btn.addEventListener("click", function(){ countEvent("share-"+(key||"tool")); var data={title:"DueEasy", text:text, url:url}; if(navigator.share){ navigator.share(data).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(text+" "+url); btn.textContent="Link copied"; } });
+  row.appendChild(span); row.appendChild(btn);
+  var enc=encodeURIComponent(text+" "+url);
+  var wa=document.createElement("a"); wa.href="https://wa.me/?text="+enc; wa.target="_blank"; wa.rel="noopener"; wa.textContent="WhatsApp"; wa.style.cssText="font-weight:700;color:#0a5e5d";
+  wa.addEventListener("click", function(){ countEvent("share-"+(key||"tool")); });
+  var sms=document.createElement("a"); sms.href="sms:?&body="+enc; sms.textContent="Text it"; sms.style.cssText="font-weight:700;color:#0a5e5d";
+  sms.addEventListener("click", function(){ countEvent("share-"+(key||"tool")); });
+  row.appendChild(wa); row.appendChild(sms);
+  box.appendChild(row);
 }
 var showPathCore66=showPath;
 showPath=function(){ showPathCore66.apply(null, arguments); countEvent("path-selected"); };
 var runDecoderCore66=runDecoder;
-runDecoder=function(){ runDecoderCore66(); countEvent("decoder"); addShareRow(document.getElementById("decoder-result"), "This free tool reads a denial letter and explains every code in plain language.", "https://dueeasy.com/denial-code-decoder.html"); };
+runDecoder=function(){ runDecoderCore66(); countEvent("decoder"); addShareRow(document.getElementById("decoder-result"), "This free tool reads a denial letter and explains every code in plain language.", "https://dueeasy.com/denial-code-decoder.html?src=share-decoder", "decoder"); };
 var lookupCodeCore66=lookupCode;
 lookupCode=function(){ lookupCodeCore66(); countEvent("code-lookup"); };
 var runQuickCheckCore66=runQuickCheck;
-runQuickCheck=function(){ runQuickCheckCore66(); addShareRow(document.getElementById("q-result"), "This free tool checks a medical bill against your EOB before you pay it.", "https://dueeasy.com/#quickcheck"); };
+runQuickCheck=function(){ runQuickCheckCore66(); addShareRow(document.getElementById("q-result"), "This free tool checks a medical bill against your EOB before you pay it.", "https://dueeasy.com/?src=share-quickcheck#quickcheck", "quickcheck"); };
 var runAssistanceCore66b=runAssistance;
-runAssistance=function(){ runAssistanceCore66b(); addShareRow(document.getElementById("assistance-result"), "This free tool checks whether a hospital has to discount or forgive a bill.", "https://dueeasy.com/hospital-financial-assistance.html"); };
+runAssistance=function(){ runAssistanceCore66b(); addShareRow(document.getElementById("assistance-result"), "This free tool checks whether a hospital may have to lower or forgive a bill under its financial assistance policy.", "https://dueeasy.com/hospital-financial-assistance.html?src=share-assistance", "assistance"); };
 var runMatcherCore66=runMatcher;
-runMatcher=function(){ runMatcherCore66(); countEvent("matcher"); addShareRow(document.getElementById("match-result"), "This free tool lines a medical bill up against the EOB, line by line.", "https://dueeasy.com/bill-vs-eob.html"); };
+runMatcher=function(){ runMatcherCore66(); countEvent("matcher"); addShareRow(document.getElementById("match-result"), "This free tool lines a medical bill up against the EOB, line by line.", "https://dueeasy.com/bill-vs-eob.html?src=share-matcher", "matcher"); };
 var runGFECore66=runGFE;
-runGFE=function(){ runGFECore66(); countEvent("gfe-check"); addShareRow(document.getElementById("gfe-result"), "This free tool checks whether a bill beat its Good Faith Estimate by $400 or more.", "https://dueeasy.com/good-faith-estimate-dispute.html"); };
+runGFE=function(){ runGFECore66(); countEvent("gfe-check"); addShareRow(document.getElementById("gfe-result"), "This free tool checks whether a bill beat its Good Faith Estimate by $400 or more.", "https://dueeasy.com/good-faith-estimate-dispute.html?src=share-gfe", "gfe"); };
 var calcExternalCore66=calcExternal;
 calcExternal=function(){ calcExternalCore66(); countEvent("external-review"); };
 var setDeadlineCore66=setDeadline;
@@ -1145,17 +1166,17 @@ downloadPlanICS=function(){ downloadPlanICSCore66.apply(null, arguments); countE
 var addBillCore66=addBill;
 addBill=function(){ addBillCore66(); countEvent("bill-saved"); };
 var buildPacketCore66=buildPacket;
-buildPacket=function(){ buildPacketCore66(); addShareRow(document.getElementById("packet-result"), "This free tool builds one printable packet from a medical bill fight: letters, deadlines, and a checklist.", "https://dueeasy.com/#packet"); };
+buildPacket=function(){ buildPacketCore66(); addShareRow(document.getElementById("packet-result"), "This free tool builds one printable packet from a medical bill fight: letters, deadlines, and a checklist.", "https://dueeasy.com/?src=share-packet#packet", "packet"); };
 
 // v6.7: path mode. The chosen path becomes the page: its steps pinned in a
 // bar under the nav, everything else one tap away behind Show everything.
-var PATH_LABELS={"#assistance":"Get it written off","#errorscan":"Error scan","#paycalc":"What to pay","#quickcheck":"60 second check","#appeal":"Appeal builder","#packet":"Action packet","#gfe":"Estimate checker","#bills":"My Bills tracker","#matcher":"Bill vs EOB matcher","#decoder":"Denial decoder"};
+var PATH_LABELS={"#start":"Your situation","#assistance":"Get it written off","#errorscan":"Error scan","#paycalc":"What to pay","#quickcheck":"60 second check","#appeal":"Appeal builder","#packet":"Action packet","#gfe":"Estimate checker","#bills":"My Bills tracker","#matcher":"Bill vs EOB matcher","#decoder":"Denial decoder"};
 function enterPathMode(k){
   var steps=PATH_STEPS[k]||[]; if(!steps.length) return;
   document.querySelectorAll("main section").forEach(function(s){ s.classList.remove("pathsec"); });
   steps.forEach(function(sel){ var el=document.querySelector(sel); var sec=el?(el.closest("section")||el):null; if(sec) sec.classList.add("pathsec"); });
   var chips=document.getElementById("pathbar-chips");
-  if(chips){ chips.innerHTML=steps.map(function(sel,i){ return "<a href='"+sel+"'>Step "+(i+1)+": "+(PATH_LABELS[sel]||sel.slice(1))+"</a>"; }).join(" "); }
+  if(chips){ chips.innerHTML=steps.map(function(sel,i){ return "<a href='"+sel+"'>"+(i+1)+". "+(PATH_LABELS[sel]||sel.slice(1))+"</a>"; }).join(" "); }
   document.body.classList.add("inpath");
 }
 function exitPathMode(){ document.body.classList.remove("inpath"); document.querySelectorAll("main section.pathsec").forEach(function(s){ s.classList.remove("pathsec"); }); announce("Showing the whole page again."); }

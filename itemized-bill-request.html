@@ -117,6 +117,8 @@ strong{color:var(--ink)}
 <li><a href="https://dueeasy.com/#packet">Your action packet</a>: gather everything you built into one printable packet, with a deadline calendar file.</li>
 </ul></div>
 </main>
+<div style="text-align:center;margin:28px 0 8px"><button type="button" onclick="shareGuide(this)" style="background:#fff;color:#0a5e5d;border:1.5px solid #679e98;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer">Share this page</button>
+<p style="font-size:13px;color:#5c6f7d">Know someone who needs this page? Send it to them.</p></div>
 <footer><div class="wrap">DueEasy is a free educational tool. It is not legal, medical, or financial advice, and it does not replace a patient advocate or an attorney. Deadlines and rules vary by plan and by state; check your own documents. <a href="terms.html">Terms</a> · <a href="accessibility.html">Accessibility</a></div></footer>
 <script>
 function val(id){return document.getElementById(id).value.trim();}
@@ -161,6 +163,13 @@ function buildItemized(){
   lines.push("");
   lines.push("Thank you,"); lines.push(name);
   document.getElementById("itemized-out").textContent=lines.join("\n");
+}
+</script>
+<script>
+function shareGuide(btn){
+  var u=location.href.split("?")[0]+"?src=share-guide"; var md=document.querySelector('meta[name="description"]'); var data={title:document.title,text:(md?md.getAttribute("content"):document.title),url:u};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+u).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
 }
 </script>
 </body>

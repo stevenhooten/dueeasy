@@ -92,11 +92,11 @@ function showPath(k){
   var P={
    afford:"<b>Su ruta: no puedo pagar esta factura.</b><br>1. <a href='#assistance'>Revisión para que se la condonen (Paso 2)</a>: ver si el hospital puede tener que ayudarle según su política de asistencia financiera, y obtener la carta de solicitud.<br>2. <a href='#errorscan'>Revisión de Errores de la Factura</a>: quitar cualquier cargo que no debería estar.<br>3. <a href='#paycalc'>¿Cuánto debería pagar?</a>: sobre lo que queda, obtener una propuesta inicial y el guion exacto de llamada.<br>Hacerlos en ese orden. Cada uno toma unos minutos. El tiempo cuenta: una factura puede pasar a cobros mientras usted hace estos pasos, así que durante el paso 1, pedir a la oficina de facturación que anote su cuenta y pause los cobros mientras se decide su solicitud de ayuda, y obtener esa respuesta por escrito.",
    denied:"<b>Su ruta: mi reclamo fue denegado.</b><br>1. <a href='#quickcheck'>Revisión de 60 segundos</a>: confirmar que la factura y el EOB en verdad no coinciden. O <a href='#decoder'>pegar la carta de denegación</a> y obtener primero la explicación de sus códigos.<br>2. <a href='#appeal'>Creador de Apelaciones (Paso 3)</a>: obtener su fecha límite objetivo y una carta de apelación lista para enviar.<br>3. <a href='#packet'>Paquete de acción</a>: imprimir todo y descargar los recordatorios de fechas límite.",
-   estimate:"<b>Su ruta: sin seguro, y la factura superó el estimado.</b><br>1. <a href='#gfe'>Revisor del Estimación de Buena Fe</a>: ingresar cada factura de proveedor con su propio estimado, factura y fecha de la primera factura. Cada factura que califica tiene su propia fecha límite y su propia carta.<br>2. <a href='#packet'>Paquete de acción</a>: mantener juntos los números, las cartas, la lista de envío y las fechas límite.",
-   collections:"<b>Su ruta: una factura está en cobros.</b><br>1. <a href='medical-bill-in-collections.html'>El plan para cobros</a>: primero la validación de la deuda, por escrito, antes de pagar algo a alguien.<br>2. <a href='#bills'>Rastreador Mis Facturas</a>: marcar la factura como En cobros y guardar su fecha límite para que llegue a sus recordatorios de calendario.",
+   estimate:"<b>Su ruta: sin seguro, y la factura superó el estimado.</b><br>1. <a href='#gfe'>Revisor de la Estimación de Buena Fe</a>: ingresar cada factura de proveedor con su propio estimado, factura y fecha de la primera factura. Cada factura que califica tiene su propia fecha límite y su propia carta.<br>2. <a href='#packet'>Paquete de acción</a>: mantener juntos los números, las cartas, la lista de envío y las fechas límite.",
+   collections:"<b>Su ruta: una factura está en cobros.</b><br>1. <a href='medical-bill-in-collections.html'>El plan para cobros</a>: primero la validación de la deuda, por escrito, antes de pagar algo a alguien.<br>2. <a href='#bills'>Mi registro de facturas</a>: marcar la factura como En cobros y guardar su fecha límite para que llegue a sus recordatorios de calendario.",
    sued:"<b>Su ruta: recibió documentos de la corte. Esto es urgente, y no es lo mismo que una carta de cobros.</b> La ayuda legal gratuita puede revisar hoy sus documentos exactos: LawHelp.org, o marque 211. Lo que sigue es información general sobre cómo suelen funcionar estos plazos, no instrucciones para su caso. La guía completa está en su propia página, en inglés por ahora: <a href='sued-for-a-medical-bill.html'>sued over a medical bill</a>.<br>1. Busque la fecha límite para responder en la citación. La mayoría de las cortes da unos 20 a 30 días desde el día en que le entregaron los documentos para presentar una respuesta escrita ante la corte. Esa fecha lo controla todo.<br>2. No use ese plazo en una carta de validación de deuda. La validación es el paso correcto para la carta de un cobrador; una demanda necesita una respuesta presentada ante la corte. Si nadie responde, la otra parte puede ganar por falta de respuesta y embargar su salario o una cuenta bancaria.<br>3. Pida hoy una revisión gratuita de ayuda legal: <a href='https://www.lawhelp.org' target='_blank' rel='noopener'>LawHelp.org</a> encuentra ayuda legal gratuita por código postal, y la defensa contra deudas médicas es un caso común de ayuda legal. O marcar <a href='tel:211'>211</a> para ayuda local gratuita.<br>4. Muchas cortes ofrecen formularios de respuesta en lenguaje sencillo en la oficina del secretario o en el sitio web de la corte. Presentar una respuesta mantiene abiertas todas las defensas, incluso un monto incorrecto o un hospital que nunca revisó si calificaba para ayuda financiera.<br>5. <a href='#bills'>Poner la fecha límite de respuesta en Mis Facturas</a> con el estado Demanda / documentos de la corte, para que llegue a sus recordatorios de calendario.",
    mismatch:"<b>Su ruta: la factura y el estado de cuenta no coinciden.</b><br>1. <a href='#quickcheck'>Revisión de 60 segundos</a>: medir la diferencia con dos números.<br>2. <a href='#matcher'>Comparación de factura y EOB (Paso 4)</a>: encontrar las líneas exactas detrás de la diferencia y obtener el guion de llamada.",
-   medicare:"<b>Su ruta: estas son facturas de Medicare.</b><br>Su EOB se llama <b>Aviso Resumen de Medicare</b>. En todo lo que esta página llama EOB, usar ese documento.<br>1. Si el proveedor aceptó la asignación de Medicare, el monto aprobado por Medicare en el Aviso Resumen es el tope, no un punto de partida para negociar. Si la factura pide más de lo que el Aviso dice que debe, el paso es corregir la factura: empezar con la <a href='#matcher'>comparación en el Paso 4</a>.<br>2. Si el dinero es el problema, preguntar por los <b>Programas de Ahorro de Medicare</b>, que pueden ayudar a pagar las primas de la Parte B y a veces más, y por su <b>Programa Estatal de Asistencia sobre Seguros de Salud (SHIP)</b>, que da orientación gratuita en persona sobre Medicare. Los Programas de Ahorro de Medicare se explican en <a href='https://www.medicare.gov' target='_blank' rel='noopener'>medicare.gov</a>, y los orientadores de SHIP aparecen en <a href='https://www.shiphelp.org' target='_blank' rel='noopener'>shiphelp.org</a>.<br>3. ¿Servicio denegado? El <a href='#appeal'>Constructor de Apelaciones</a> conoce las fechas límite de Medicare y Medicare Advantage.",
+   medicare:"<b>Su ruta: estas son facturas de Medicare.</b><br>Su EOB se llama <b>Aviso Resumen de Medicare</b>. En todo lo que esta página llama EOB, usar ese documento.<br>1. Si el proveedor aceptó la asignación de Medicare, el monto aprobado por Medicare en el Aviso Resumen es el tope, no un punto de partida para negociar. Si la factura pide más de lo que el Aviso dice que debe, el paso es corregir la factura: empezar con la <a href='#matcher'>comparación en el Paso 4</a>.<br>2. Si el dinero es el problema, preguntar por los <b>Programas de Ahorro de Medicare</b>, que pueden ayudar a pagar las primas de la Parte B y a veces más, y por su <b>Programa Estatal de Asistencia sobre Seguros de Salud (SHIP)</b>, que da orientación gratuita en persona sobre Medicare. Los Programas de Ahorro de Medicare se explican en <a href='https://www.medicare.gov' target='_blank' rel='noopener'>medicare.gov</a>, y los orientadores de SHIP aparecen en <a href='https://www.shiphelp.org' target='_blank' rel='noopener'>shiphelp.org</a>.<br>3. ¿Servicio denegado? El <a href='#appeal'>Creador de Apelaciones</a> conoce las fechas límite de Medicare y Medicare Advantage.",
    summary:"<b>Su ruta: solo tiene la factura resumen.</b><br>Nada más funciona bien hasta tener la factura detallada, la larga con líneas y códigos. Completar estos campos y copiar la carta de solicitud. Enviarla a la oficina de facturación indicada en su factura resumen.<br><br><label for='iz-name'>Su nombre completo</label><input id='iz-name' autocomplete='name' placeholder='Su nombre'><label for='iz-provider'>Oficina de facturación del hospital o proveedor</label><input id='iz-provider' placeholder='Ejemplo: St. Augustine Imaging'><label for='iz-account'>Número de cuenta o de estado de cuenta (si lo tiene)</label><input id='iz-account' placeholder='De la factura resumen'><div class='btnrow'><button type='button' onclick='buildItemizedTop()'>Generar la carta de solicitud</button> <button type='button' class='ghost' onclick=\"copyPre('iz-out')\">Copiar la carta</button></div><pre id='iz-out' tabindex='0'>Su carta de solicitud aparecerá aquí.</pre>"
   };
   box.className="result info show"; box.innerHTML=P[k]||"";
@@ -110,7 +110,7 @@ function showPath(k){
   }
   renderResume();
 }
-var PATH_STEPS={afford:["#assistance","#errorscan","#paycalc"],denied:["#quickcheck","#appeal","#packet"],estimate:["#gfe","#packet"],collections:["#bills","#packet"],sued:["#bills","#packet"],mismatch:["#quickcheck","#matcher"],medicare:["#matcher","#appeal"]};
+var PATH_STEPS={afford:["#assistance","#errorscan","#paycalc"],denied:["#decoder","#quickcheck","#appeal","#packet"],estimate:["#gfe","#packet"],collections:["#bills","#packet"],sued:["#bills","#packet"],mismatch:["#quickcheck","#matcher"],medicare:["#matcher","#appeal"],summary:["#start","#packet"]};
 var PATH_NAMES={afford:"No puedo pagar esta factura",denied:"Mi reclamo fue negado",estimate:"Sin seguro, factura mayor que el estimado",collections:"Mi factura está en cobros",sued:"Recibí documentos de la corte o me demandaron",mismatch:"Mi factura no coincide con mi estado de cuenta",medicare:"Facturas de Medicare"};
 function getPath(){ try{ return JSON.parse(localStorage.getItem("dueeasyPath")||"null"); }catch(e){ return null; } }
 function setPath(p){ try{ localStorage.setItem("dueeasyPath", JSON.stringify(p)); }catch(e){} }
@@ -233,7 +233,7 @@ function buildAssistLetter(){
   } else if(org==="unsure"){
     mid="Please tell me whether your organization is a nonprofit hospital with a financial assistance policy. If it is, please send the policy and the application. I understand I generally have 240 days from the first bill to apply for nonprofit hospital assistance. If it is not, please tell me what hardship or discount options you offer.";
   } else {
-    mid="Please send me your financial assistance policy and application. I understand that once I submit a completed application, federal rules for nonprofit hospitals require you to suspend extraordinary collection actions, including credit reporting and legal action, while you decide it, once my application is complete. Please note my account today that I have requested the application, and confirm in writing that you received this request. Please tell me if my application is inside your application window, and what that window is. If I am found eligible for assistance at any level, please also reprice my account to your Amounts Generally Billed, as federal rules require for eligible patients.";
+    mid="Please send me your financial assistance policy and application. I understand that once I submit a completed application, federal rules for nonprofit hospitals require you to suspend extraordinary collection actions, including credit reporting and legal action, while you decide it. Please note my account today that I have requested the application, and confirm in writing that you received this request. Please tell me if my application is inside your application window, and what that window is. If I am found eligible for assistance at any level, please also reprice my account to your Amounts Generally Billed, as federal rules require for eligible patients.";
   }
   var lines=["Date: "+new Date().toLocaleDateString("es-US"),"","To: Financial Assistance Department, "+hosp,"From: "+name,"Account: "+acct,"","I am writing to apply for financial assistance for "+amtTxt+".","",mid,"","If your office offers hardship review or a partial discount outside the standard policy, I am asking to be considered for that as well. Please confirm in writing that you received this request.","","Thank you,",name];
   document.getElementById("assist-out").textContent=lines.join(String.fromCharCode(10));
@@ -359,7 +359,7 @@ function buildLetter(){
   if(val("f-plan")==="medicaidffs"){ lines.push(""); lines.push("My Medicaid is fee for service, so there is no plan appeal first. I am requesting a state fair hearing on this denial. Federal rules require the state to give me a reasonable time, not more than 90 days from the date the notice of action was mailed, to make this request (42 CFR 431.221(d)). The exact deadline printed on my notice controls."); }
   if(val("f-facts")){ lines.push(""); lines.push("Facts I want considered in this review: "+val("f-facts")); }
   lines.push("");
-  lines.push(val("f-plan")==="medicaidffs" ? "Please send me, free of charge, a copy of the documents and criteria relied on in this denial, and written notice of the hearing decision and of my further appeal rights (42 CFR 431.245 and 431.246)." : "Please send me, free of charge, a copy of the documents and criteria relied on in this denial, and written notice of your decision and of my external review rights if the denial stands. Please also state the credentials of the reviewer who made this decision, whether the reviewer is a physician licensed in the same specialty as the treating provider, and offer a peer to peer review between the treating provider and your medical director.");
+  lines.push(val("f-plan")==="medicaidffs" ? "Please send me, free of charge, a copy of the documents and criteria relied on in this denial, and written notice of the hearing decision and of my further appeal rights (42 CFR 431.245 and 431.246)." : "Please send me, free of charge, a copy of the documents and criteria relied on in this denial, and written notice of your decision and of my external review rights if the denial stands. Please also state the credentials of the reviewer who made this decision, whether the reviewer is a physician licensed in the same specialty as the treating provider, and offer a peer to peer review between the treating provider and your medical director. Please answer within the response time my plan and applicable law give you, and state that deadline in your reply.");
   lines.push("");
   lines.push("Thank you for your time. Please contact me if anything further is needed to process this appeal before my deadline.");
   lines.push("");
@@ -423,7 +423,7 @@ function buildNegotiation(){
   if(!wk){ document.getElementById("negotiation-out").textContent="First pick what kind of amount this is. Contract amounts and Medicare amounts follow different rules than negotiable balances, and this script is only for negotiable balances."; return; }
   if(wk==="contract"){ document.getElementById("negotiation-out").textContent="No script generated: an in network deductible or coinsurance from your EOB is set by your insurance contract, and the hospital usually cannot discount it. Check the amount for errors with the Error Scan and the Bill vs EOB matcher instead."; return; }
   if(wk==="medicare"){ document.getElementById("negotiation-out").textContent="No script generated: if the provider accepted Medicare assignment, the Medicare approved amount on your Medicare Summary Notice is the ceiling. If the bill asks for more, correct the bill using the matcher in Step 4."; return; }
-  if(wk==="medicare-nonassign"){ document.getElementById("negotiation-out").textContent="No script generated yet: check the bill against the limiting charge first, the federal cap of 115 percent of the Medicare approved amount for non participating providers, shown on your Medicare Summary Notice. Dispute anything above the cap in writing before negotiating what is under it."; return; }
+  if(wk==="medicare-nonassign"){ document.getElementById("negotiation-out").textContent="No script generated yet: check the bill against the limiting charge first, the federal limiting charge: 115 percent of the nonparticipating amount, which is itself 95 percent of the participating approved amount, so the ceiling works out to about 109 percent of the approved amount shown on your Medicare Summary Notice. Dispute anything above the cap in writing before negotiating what is under it."; return; }
   countEvent("negotiation-script");
   var low=Math.round(amt*0.60); var mid=Math.round(amt*0.70);
   var lines=[];
@@ -476,9 +476,10 @@ function eraseBills(){
   if(confirm("¿Borrar las facturas guardadas de este navegador? Esto no se puede deshacer. Conviene descargar primero una copia de seguridad si es posible que se necesiten de nuevo.")){ storeBills([]); renderBills(); }
 }
 function shareSite(btn){
-  var data={title:'DueEasy',text:'Herramientas gratuitas para revisar una factura médica antes de pagarla. Funciona en su dispositivo, no se sube nada.',url:'https://dueeasy.com/'};
+  countEvent("share-site");
+  var data={title:'DueEasy',text:'Herramientas gratuitas para revisar una factura médica antes de pagarla. Funciona en su dispositivo, no se sube nada.',url:'https://dueeasy.com/es.html?src=share-site'};
   if(navigator.share){navigator.share(data).catch(function(){});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){var o=btn.textContent;btn.textContent='Enlace copiado';setTimeout(function(){btn.textContent=o;},1800);});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+data.url).then(function(){var o=btn.textContent;btn.textContent='Enlace copiado';setTimeout(function(){btn.textContent=o;},1800);});}
 }
 var __outcomeRange='';
 var OUTCOME_SHARE={none:'Estoy revisando una factura médica con una herramienta gratuita que funciona en mi dispositivo. Nada de lo que escribo se sube.',
@@ -487,9 +488,10 @@ under100:'Mi factura médica bajó menos de $100 después de revisarla con una h
 '500-2000':'Mi factura médica bajó entre $500 y $2,000 después de revisarla con una herramienta gratuita. Funciona en su dispositivo, no se sube nada.',
 over2000:'Mi factura médica bajó más de $2,000 después de revisarla con una herramienta gratuita. Funciona en su dispositivo, no se sube nada.'};
 function shareOutcome(){
+  countEvent("share-outcome");
   var t=OUTCOME_SHARE[__outcomeRange]||OUTCOME_SHARE.none;
-  if(navigator.share){navigator.share({title:'DueEasy',text:t,url:'https://dueeasy.com/'}).catch(function(){});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(t+' https://dueeasy.com/');var b=document.getElementById('outcome-share');b.textContent='Texto del resultado copiado';setTimeout(function(){b.textContent='Compartir su resultado (sin detalles, solo el rango)';},1800);}
+  if(navigator.share){navigator.share({title:'DueEasy',text:t,url:'https://dueeasy.com/es.html?src=share-outcome'}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(t+' https://dueeasy.com/es.html?src=share-outcome');var b=document.getElementById('outcome-share');b.textContent='Texto del resultado copiado';setTimeout(function(){b.textContent='Compartir su resultado (sin detalles, solo el rango)';},1800);}
 }
 function reportOutcome(kind,btn){
   announce("Gracias. Su respuesta se contó de forma anónima.");
@@ -516,7 +518,7 @@ function renderBills(){
     var opts=BILL_STATUSES.map(function(st){ return '<option'+(st===x.status?' selected':'')+'>'+st+'</option>'; }).join("");
     html+='<div class="card" data-bill-id="'+x.id+'" style="box-shadow:none;margin:10px 0;padding:14px 16px">'
       +'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><b style="font-size:17px">'+x.provider+'</b><span style="font-size:20px;font-weight:800">'+money(x.amount)+'</span></div>'
-      +(x.deadline?(function(){ var days=Math.round((new Date(x.deadline+"T12:00:00")-new Date(new Date().setHours(0,0,0,0)))/86400000); var chip=days<0?"background:#f6c9c0;color:#7a1f14":days<=14?"background:#ffe1a8;color:#5e3d05":"background:#fff6e6;color:#5e3d05"; var left=days<0?Math.abs(days)+" día"+(days===-1?"":"s")+" atrás":days===0?"today":days===1?"Queda 1 día":days+" días restantes"; return '<div class="small" style="margin-top:4px">Fecha límite a vigilar: <span style="'+chip+';padding:2px 8px;border-radius:6px;font-weight:700">'+fmtDate(x.deadline)+' ('+left+')</span></div>'; })():'')
+      +(x.deadline?(function(){ var days=Math.round((new Date(x.deadline+"T12:00:00")-new Date(new Date().setHours(0,0,0,0)))/86400000); var chip=days<0?"background:#f6c9c0;color:#7a1f14":days<=14?"background:#ffe1a8;color:#5e3d05":"background:#fff6e6;color:#5e3d05"; var left=days<0?Math.abs(days)+" día"+(days===-1?"":"s")+" atrás":days===0?"hoy":days===1?"Queda 1 día":days+" días restantes"; return '<div class="small" style="margin-top:4px">Fecha límite a vigilar: <span style="'+chip+';padding:2px 8px;border-radius:6px;font-weight:700">'+fmtDate(x.deadline)+' ('+left+')</span></div>'; })():'')
       +(x.note?'<div class="small">'+x.note+'</div>':'')
       +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><label class="sr-only" for="bill-status-'+x.id+'">Estado de '+x.provider+'</label><select id="bill-status-'+x.id+'" onchange="setBillStatus('+x.id+', this.value)">'+opts+'</select>'
       +'<button type="button" class="ghost" aria-label="Eliminar '+x.provider+', '+money(x.amount)+'" onclick="deleteBill('+x.id+')">Eliminar</button></div></div>';
@@ -639,21 +641,21 @@ function copyScript(){
 }
 
 function gfeLetter(prov, est, bill, bd, deadline, expired){
-  var L=["AVISO DE INTENCIÓN DE DISPUTAR UNA FACTURA DE ESTIMADO DE BUENA FE","",
-  "To: "+prov+" (departamento de facturación)","",
-  "Importante: esta carta no presenta la disputa. La disputa federal se presenta solo a través de HHS, en la Línea de Ayuda de No Surprises (1-800-985-3059) o en cms.gov/nosurprises, y enviar esta carta por correo no detiene el plazo de 120 días. La presentación tiene un cargo federal de $25, que se acredita a lo que debo si la decisión reduce mi factura.","",
-  "Soy un paciente sin seguro (o que paga por su cuenta). Antes de mi atención recibí un Estimación de Buena Fe por escrito de "+money(est)+" de "+prov+". Mi factura final es "+money(bill)+", que es "+money(bill-est)+" por encima del estimado, más que el límite de $400 de las reglas federales del Estimación de Buena Fe (45 CFR 149.610; proceso de disputa en 45 CFR 149.620).",
+  var L=["NOTICE OF INTENT TO DISPUTE A GOOD FAITH ESTIMATE BILL","",
+  "To: "+prov+" (billing department)","",
+  "Important: this letter does not file the dispute. The federal dispute is filed only through HHS, at the No Surprises Help Desk (1-800-985-3059) or cms.gov/nosurprises, and mailing this letter does not stop the 120 day clock. Filing carries a $25 federal fee, credited against what I owe if the decision lowers my bill.","",
+  "I am an uninsured (or self pay) patient. Before my care I received a written Good Faith Estimate of "+money(est)+" from "+prov+". My final bill is "+money(bill)+", which is "+money(bill-est)+" above the estimate, more than the $400 threshold in the federal Good Faith Estimate rules (45 CFR 149.610; dispute process at 45 CFR 149.620).",
   "",
-  "Fecha de la primera factura: "+(bd||"[date]")+". Mi fecha límite de 120 días para presentar es "+(deadline||"[120 días desde la primera factura]")+".",
+  "First bill date: "+(bd||"[date]")+". My 120 day filing deadline is "+(deadline||"[120 days from the first bill]")+".",
   "",
-  "Estoy pidiendo a "+prov+" que respete el estimado o explique la diferencia por escrito, línea por línea. Si no podemos resolver esto, iniciaré el proceso federal de disputa entre paciente y proveedor a través de la Línea de Ayuda de No Surprises (1-800-985-3059) y cms.gov/nosurprises.",
+  "I am asking "+prov+" to honor the estimate or explain the difference in writing, line by line. If we cannot resolve this, I will initiate the federal patient provider dispute process through the No Surprises Help Desk (1-800-985-3059) and cms.gov/nosurprises.",
   "",
-  "Mientras una disputa está abierta, los cobros y los cargos por pago tardío sobre el monto disputado deben pausarse. Por favor, confirmar por escrito que así se hizo.",
+  "While a dispute is open, collections and late fees on the disputed amount must pause. Please confirm in writing that they have.",
   "",
-  "Documentos que tengo: el Estimación de Buena Fe por escrito, la factura final detallada, y la primera factura que muestra la fecha indicada arriba.",
+  "Documents I hold: the written Good Faith Estimate, the itemized final bill, and the first bill showing the date above.",
   "",
-  "Nombre: "+(document.getElementById("g-name").value||"______________________")+"   Cuenta: "+(document.getElementById("g-account").value||"______________________")+"   Fecha: ____________"];
-  if(expired){ L.splice(1,0,"NOTA: el plazo federal de 120 días para esta factura ya pasó. Esta carta es para negociar directamente con el proveedor, no para abrir una disputa federal.",""); }
+  "Name: "+(document.getElementById("g-name").value||"______________________")+"   Account: "+(document.getElementById("g-account").value||"______________________")+"   Date: ____________"];
+  if(expired){ L.splice(1,0,"NOTE: the federal 120 day deadline for this bill has passed. This letter is for negotiating directly with the provider, not for opening a federal dispute.",""); }
   return L.join("\n");
 }
 function addGFERow(){
@@ -686,7 +688,7 @@ function runGFE(){
   var today=new Date(); today.setHours(12,0,0,0);
   rows.forEach(function(r){
     r.gap=r.bill-r.est; r.deadline=""; r.expired=false;
-    if(r.date){ var d=new Date(r.date+"T12:00:00"); d.setDate(d.getDate()+120); r.deadline=d.toLocaleDateString("es-US",{year:"numeric",month:"long",day:"numeric"}); r.expired=d<today; if(r.gap>=400 && !r.expired) setDeadline(d,"Fecha límite de la disputa del Estimación de Buena Fe: "+r.prov); }
+    if(r.date){ var d=new Date(r.date+"T12:00:00"); d.setDate(d.getDate()+120); r.deadline=d.toLocaleDateString("es-US",{year:"numeric",month:"long",day:"numeric"}); r.expired=d<today; if(r.gap>=400 && !r.expired) setDeadline(d,"Fecha límite de la disputa de la Estimación de Buena Fe: "+r.prov); }
   });
   var lines=rows.map(function(r){
     var t="<b>"+r.prov+": diferencia "+money(r.gap)+"</b>, "+(r.gap>=400?"supera el límite de $400.":"está por debajo del límite de $400, por lo que la disputa federal por lo general no aplica a esta factura.");
@@ -704,7 +706,7 @@ function runGFE(){
   outEl.value=letters.join(String.fromCharCode(10)+String.fromCharCode(10)+"----- SIGUIENTE PROVEEDOR -----"+String.fromCharCode(10)+String.fromCharCode(10));
   box.className="result good show";
   winners.forEach(function(r){ if(!r.date){ lines.push("<b>No se calculó fecha límite para "+r.prov+":</b> no se ingresó la fecha de la primera factura. El plazo de 120 días corre desde la fecha de esa factura, así que ingresarla arriba y ejecutar la revisión de nuevo para obtener la fecha límite."); } });
-  box.innerHTML="<span class='result-tag'>Por encima del límite de disputa de $400</span>"+lines.join("<br>")+"<br><br>Pasos siguientes: 1. Llamar a la oficina de facturación y pedir que respeten el estimado o expliquen la diferencia por escrito. 2. Si no lo corrigen, presentar la disputa federal entre paciente y proveedor a través de HHS: <a class='nextstep' href='https://www.cms.gov/nosurprises/consumers' target='_blank' rel='noopener'>Ir a la página de disputas de HHS<span class='sr-only'> (se abre en una pestaña nueva)</span></a>. La presentación abre un caso con HHS, no con el proveedor. En esa página, elegir la opción de disputa para pacientes sin seguro o que pagan por su cuenta. ¿Prefiere el teléfono? La Línea de Ayuda de No Surprises, 1-800-985-3059, puede abrirla con usted. Enviar la carta de abajo por correo no presenta nada y no detiene el plazo. 3. Abajo se prepara una carta por cada proveedor que supera el límite, cada una con su propia fecha y fecha límite, lista para copiar. Guardar juntos el Estimación de Buena Fe, la factura detallada y la fecha de la primera factura. La presentación cuesta un cargo federal de $25. CMS lo llama no reembolsable, pero si la decisión reduce su factura, los $25 se descuentan de lo que debe, así que los recupera como crédito. Los cobros y los cargos por pago tardío sobre el monto disputado deben pausarse mientras la disputa está abierta. Las reglas: Estimados de Buena Fe en 45 CFR 149.610, el proceso de disputa en 45 CFR 149.620.";
+  box.innerHTML="<span class='result-tag'>Por encima del límite de disputa de $400</span>"+lines.join("<br>")+"<br><br>Pasos siguientes: 1. Llamar a la oficina de facturación y pedir que respeten el estimado o expliquen la diferencia por escrito. 2. Si no lo corrigen, presentar la disputa federal entre paciente y proveedor a través de HHS: <a class='nextstep' href='https://www.cms.gov/nosurprises/consumers' target='_blank' rel='noopener'>Ir a la página de disputas de HHS<span class='sr-only'> (se abre en una pestaña nueva)</span></a>. La presentación abre un caso con HHS, no con el proveedor. En esa página, elegir la opción de disputa para pacientes sin seguro o que pagan por su cuenta. ¿Prefiere el teléfono? La Línea de Ayuda de No Surprises, 1-800-985-3059, puede abrirla con usted. Enviar la carta de abajo por correo no presenta nada y no detiene el plazo. 3. Abajo se prepara una carta por cada proveedor que supera el límite, cada una con su propia fecha y fecha límite, lista para copiar. Guardar juntos la Estimación de Buena Fe, la factura detallada y la fecha de la primera factura. La presentación cuesta un cargo federal de $25. CMS lo llama no reembolsable, pero si la decisión reduce su factura, los $25 se descuentan de lo que debe, así que los recupera como crédito. Los cobros y los cargos por pago tardío sobre el monto disputado deben pausarse mientras la disputa está abierta. Las reglas: Estimados de Buena Fe en 45 CFR 149.610, el proceso de disputa en 45 CFR 149.620.";
 }
 
 function packetPart(title, text){
@@ -717,30 +719,30 @@ function packetPart(title, text){
 }
 function buildPacket(){
   var parts=[];
-  if(QUICK_VERDICT){ parts.push(packetPart("Quick check verdict", QUICK_VERDICT)); }
+  if(QUICK_VERDICT){ parts.push(packetPart("Veredicto de la revisión rápida", QUICK_VERDICT)); }
   var dl=document.getElementById("deadline-result");
-  if(dl && dl.className.indexOf("show")>=0){ parts.push(packetPart("Appeal deadline", dl.innerText)); }
-  parts.push(packetPart("Appeal letter", letterText()));
+  if(dl && dl.className.indexOf("show")>=0){ parts.push(packetPart("Fecha límite de apelación", dl.innerText)); }
+  parts.push(packetPart("Carta de apelación", letterText()));
   var cl=document.getElementById("checklist");
   if(cl && cl.innerText && cl.innerText.indexOf("will appear here")<0){ parts.push(packetPart("Lista de documentos: enviar estos con la apelación", cl.innerText)); }
   var mr=document.getElementById("match-result");
-  if(mr && mr.className.indexOf("show")>=0){ parts.push(packetPart("Bill vs EOB matcher results", mr.innerText)); }
-  parts.push(packetPart("Provider call script (bill matching)", document.getElementById("match-script").textContent));
-  parts.push(packetPart("Bill Error Scan dispute summary", document.getElementById("scan-out").textContent));
-  parts.push(packetPart("What should I pay: numbers and call script", document.getElementById("pay-out").textContent));
+  if(mr && mr.className.indexOf("show")>=0){ parts.push(packetPart("Resultados de la comparación factura y EOB", mr.innerText)); }
+  parts.push(packetPart("Guión de llamada al proveedor (comparación de factura)", document.getElementById("match-script").textContent));
+  parts.push(packetPart("Resumen de disputa de la revisión de errores", document.getElementById("scan-out").textContent));
+  parts.push(packetPart("Cuánto debe pagar: números y guión de llamada", document.getElementById("pay-out").textContent));
   var gf=document.getElementById("gfe-result");
-  if(gf && gf.className.indexOf("show")>=0){ parts.push(packetPart("Good Faith Estimate check", gf.innerText)); }
-  var go=document.getElementById("gfe-out"); if(go && go.value){ parts.push(packetPart("Good Faith Estimate dispute letter", go.value)); }
+  if(gf && gf.className.indexOf("show")>=0){ parts.push(packetPart("Revisión de la Estimación de Buena Fe", gf.innerText)); }
+  var go=document.getElementById("gfe-out"); if(go && go.value){ parts.push(packetPart("Carta de disputa de la Estimación de Buena Fe", go.value)); }
   var gfcItems=[]; ["gfc-1","gfc-2","gfc-3","gfc-4"].forEach(function(id){ var c=document.getElementById(id); if(c&&c.checked) gfcItems.push("[x] "+c.parentNode.textContent.trim()); });
-  if(gfcItems.length){ parts.push(packetPart("Good Faith Estimate filing checklist: what you confirmed you have", gfcItems.join("\n"))); }
+  if(gfcItems.length){ parts.push(packetPart("Lista de la disputa de la Estimación: lo que confirmó tener", gfcItems.join("\n"))); }
   var xr=document.getElementById("x-result");
-  if(xr && xr.className.indexOf("show")>=0){ parts.push(packetPart("External review deadline", xr.innerText)); }
-  parts.push(packetPart("Itemized bill request letter", document.getElementById("itemized-out").textContent));
-  parts.push(packetPart("Negotiation call script", document.getElementById("negotiation-out").textContent));
+  if(xr && xr.className.indexOf("show")>=0){ parts.push(packetPart("Fecha límite de revisión externa", xr.innerText)); }
+  parts.push(packetPart("Carta de solicitud de factura detallada", document.getElementById("itemized-out").textContent));
+  parts.push(packetPart("Guión de llamada de negociación", document.getElementById("negotiation-out").textContent));
   var bills=loadBills();
   if(bills.length){
     var bl=bills.map(function(x){ return (x.provider||"[Provider]")+" - "+money(x.amount)+" - "+x.status+(x.deadline?(" - deadline "+fmtDate(x.deadline)):"")+(x.note?(" - "+x.note):""); });
-    parts.push(packetPart("My tracked bills", bl.join("\n")));
+    parts.push(packetPart("Mis facturas registradas", bl.join("\n")));
   }
   parts=parts.filter(function(p){ return p!==""; });
   var box=document.getElementById("packet-result");
@@ -753,11 +755,11 @@ function buildPacket(){
   var today=new Date().toLocaleDateString("es-US",{year:"numeric",month:"long",day:"numeric"});
   var dlEntries=Object.keys(PACKET_DEADLINES).map(function(k){ return {label:k, iso:PACKET_DEADLINES[k].iso, text:PACKET_DEADLINES[k].text}; }).filter(function(e){ return e.iso; }).sort(function(a,b){ return a.iso<b.iso?-1:1; });
   var dlBox=dlEntries.length?("<div class='deadlines'><h2>Sus fechas límite</h2>"+dlEntries.map(function(e){ return "<p style='margin:4px 0'><b>"+e.label+":</b> "+e.text+"</p>"; }).join("")+"<p class='small'>Estimaciones según las fechas que ingresó. Sus cartas y los documentos de su plan controlan.</p></div>"):"";
-  var doc="<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>DueEasy Action Packet</title><style>body{font-family:Georgia,serif;max-width:720px;margin:32px auto;padding:0 20px;color:#1c2b33;line-height:1.55}h1{font-size:26px}h2{font-size:18px;margin-top:28px;border-bottom:1.5px solid #0a5e5d;padding-bottom:4px}pre{white-space:pre-wrap;font-family:inherit;font-size:16px}.small{color:#5a6d76;font-size:13px}.banner{background:#063f3e;color:#fff;padding:18px 22px;border-radius:10px;margin-bottom:18px}.banner h1{margin:0;color:#fff}.banner p{margin:4px 0 0;color:#cfe8e4}.deadlines{border:2px solid #0a5e5d;border-radius:10px;padding:12px 18px;margin:0 0 18px}.deadlines h2{border:none;margin:0 0 6px}.referral{page-break-before:always;border:2px solid #0a5e5d;border-radius:10px;padding:22px;margin-top:30px}</style></head><body>"
-    +"<div class='banner'><h1>Paquete de Acción DueEasy</h1><p>Revisiones, cartas y fechas límite gratuitas de dueeasy.com</p></div>"+dlBox+"<p class='small'>Built "+today+" at dueeasy.com. General information only, not legal or medical advice. Your denial letter and plan documents control your exact rights and deadlines. Keep a copy of everything you send, and send appeals in a way that gives you proof of delivery.</p>"
+  var doc="<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'><title>Paquete de Acción DueEasy</title><style>body{font-family:Georgia,serif;max-width:720px;margin:32px auto;padding:0 20px;color:#1c2b33;line-height:1.55}h1{font-size:26px}h2{font-size:18px;margin-top:28px;border-bottom:1.5px solid #0a5e5d;padding-bottom:4px}pre{white-space:pre-wrap;font-family:inherit;font-size:16px}.small{color:#5a6d76;font-size:13px}.banner{background:#063f3e;color:#fff;padding:18px 22px;border-radius:10px;margin-bottom:18px}.banner h1{margin:0;color:#fff}.banner p{margin:4px 0 0;color:#cfe8e4}.deadlines{border:2px solid #0a5e5d;border-radius:10px;padding:12px 18px;margin:0 0 18px}.deadlines h2{border:none;margin:0 0 6px}.referral{page-break-before:always;border:2px solid #0a5e5d;border-radius:10px;padding:22px;margin-top:30px}</style></head><body>"
+    +"<div class='banner'><h1>Paquete de Acción DueEasy</h1><p>Revisiones, cartas y fechas límite gratuitas de dueeasy.com</p></div>"+dlBox+"<p class='small'>Creado el "+today+" en dueeasy.com. Información general solamente, no es asesoría legal, médica ni financiera. Su carta de negación y los documentos de su plan controlan sus derechos y fechas límite exactos. Guarde una copia de todo lo que envíe, y envíe las apelaciones de una forma que le dé prueba de entrega.</p>"
     +parts.join("")
     +"<h2>Antes de enviar cualquier cosa</h2><p>[ ] Guarde una copia de todo lo que envíe.<br>[ ] Envíe las apelaciones de una forma que le dé prueba de entrega.<br>[ ] Ponga cada fecha límite en su calendario, o descargue los archivos de recordatorio de las herramientas.<br>[ ] Anote cada llamada: fecha, nombre y lo que le prometieron.</p>"
-    +"<div class='referral'><h2 style='border:none;margin-top:0'>¿Conoce a alguien más peleando una factura médica?</h2><p>DueEasy es gratis, no necesita cuenta y nunca ve la factura: cada revisión funciona en el navegador del visitante. Envíele la dirección de abajo, o entréguele esta página.</p><p style='font-size:24px;font-weight:bold;color:#0a5e5d'>dueeasy.com</p></div>"
+    +"<div class='referral'><h2 style='border:none;margin-top:0'>¿Conoce a alguien más peleando una factura médica?</h2><p>DueEasy es gratis, no necesita cuenta y nunca ve la factura: cada revisión funciona en el navegador del visitante. Envíele la dirección de abajo, o entréguele esta página.</p><p style='font-size:24px;font-weight:bold;color:#0a5e5d'>dueeasy.com</p><img src='https://dueeasy.com/qr-packet.png' alt='Código QR que abre dueeasy.com' width='120' height='120'></div>"
     +"</body></html>";
   if(window.MED_ON){ doc=doc.replace(/\bEOB\b/g,"Medicare Summary Notice"); }
   var w=window.open("","_blank");
@@ -779,7 +781,7 @@ function downloadICS(){
   var billDls=[]; try{ billDls=loadBills().filter(function(b){ return b.deadline; }); }catch(e){}
   if(!keys.length && !billDls.length){
     box.className="result warn show";
-    box.innerHTML="<b>No se encontró ninguna fecha límite.</b> Las fechas límite vienen del Paso 3 (apelación), el revisor del Estimación de Buena Fe, el Paso 6 (revisión externa), o cualquier fecha límite guardada en el registro de Mis Facturas. Agregar o calcular una, y luego descargar el recordatorio.";
+    box.innerHTML="<b>No se encontró ninguna fecha límite.</b> Las fechas límite vienen del Paso 3 (apelación), el revisor de la Estimación de Buena Fe, el Paso 6 (revisión externa), o cualquier fecha límite guardada en el registro de Mis Facturas. Agregar o calcular una, y luego descargar el recordatorio.";
     return;
   }
   function dstr(iso, addDays){ var d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+(addDays||0)); return toISODate(d).replace(/-/g,""); }
@@ -883,7 +885,7 @@ var DENIAL_CODES={
 "CO-11":["El diagnóstico del reclamo no coincide con el procedimiento. Otro problema de codificación, y le corresponde al proveedor.","Pida al proveedor que corrija la codificación y vuelva a facturar. Si mientras tanto le cobran el monto, dispute la factura con la oficina de facturación del proveedor, no con una apelación al plan.",null,"#matcher"],
 "CO-16":["Al reclamo le falta información, o tiene un error que la aseguradora quiere que se corrija antes de procesarlo. Este reclamo nunca se decidió en el fondo, así que todavía no hay nada que apelar.","El código de observación de la carta (un código N) nombra exactamente lo que falta. Por lo general el proveedor lo envía y el reclamo se vuelve a procesar. Si mientras tanto el proveedor le cobra, dispute la factura con su oficina y anote el seguimiento aquí.",null,"#bills"],
 "CO-18":["Duplicado. La aseguradora cree que esta reclamación o servicio ya se facturó y se pagó una vez.","Si de verdad es un duplicado, la segunda factura debería eliminarse. Si los servicios fueron realmente separados, la herramienta de comparación y la revisión de errores ayudan a comprobarlo.",null,"#errorscan"],
-"CO-29":["La reclamación llegó a la aseguradora después de la fecha límite de presentación.","Si el proveedor presentó tarde, muchos planes hacen responsable al proveedor, no a usted. Si usted presentó algo por su cuenta, reunir la prueba de cuándo se envió.",null,"#appeal"],
+"CO-29":["El reclamo llegó a la aseguradora después de la fecha límite de presentación.","Dos casos. Si el proveedor presentó tarde, muchos planes hacen responsable al proveedor, no a usted: llame al plan, pida que lo confirme por escrito y dispute cualquier factura que el proveedor le envíe por ese monto. Si usted presentó el reclamo por su cuenta, la apelación con su prueba de cuándo lo envió es el paso.",null,"#appeal"],
 "CO-45":["El cargo está por encima de la tarifa que su plan acordó con el proveedor. Dentro de la red, este ajuste es una rebaja del proveedor, no dinero que usted debe. Fuera de la red pueden aplicar otras reglas.","Si el proveedor le cobra este monto de todos modos, es un problema de contrato. La revisión de errores marca exactamente esto.",null,"#errorscan"],
 "CO-50":["La aseguradora dice que el servicio no era médicamente necesario, o que no se puede pagar por el diagnóstico indicado. Esta es la negación clásica que se puede apelar.","Apelar. Las apelaciones más fuertes responden a la pregunta de necesidad médica con registros y una carta del médico tratante.","No es médicamente necesario","#appeal"],
 "CO-96":["Cargo no cubierto. Su plan no cubre este servicio.","Revisar las exclusiones del plan, luego apelar si el servicio tiene una versión cubierta, o negociar el saldo como pago propio.", "Servicio no cubierto por mi plan","#appeal"],
@@ -906,7 +908,16 @@ var DENIAL_CODES={
 var REMARK_CODES={
 "N386":"La decisión se basa en una Determinación Nacional de Cobertura, una regla de cobertura de Medicare. Una apelación la responde con los criterios de esa misma regla.",
 "N522":"La aseguradora ya tiene en su historial un reclamo o servicio parecido a este. Si los servicios fueron realmente distintos, los registros que muestran ambos son la solución.",
-"N657":"El reclamo debió facturarse con otro código para estos servicios. Eso es una corrección de codificación del proveedor, que debe volver a facturar; no es una apelación suya."
+"N657":"El reclamo debió facturarse con otro código para estos servicios. Eso es una corrección de codificación del proveedor, que debe volver a facturar; no es una apelación suya.",
+"N29":"Falta documentación: el plan quiere las notas, órdenes, informes o el historial del proveedor antes de decidir. Ese papeleo le toca enviarlo al proveedor. Pregunte en la oficina de facturación qué pidieron y cuándo lo enviarán, y no pague el monto como final hasta que lo hagan.",
+"N34":"El reclamo se envió en el formulario o formato equivocado para este servicio. Es una corrección de formato del proveedor, que debe volver a facturar; no es una apelación.",
+"N30":"El plan dice que la persona no era elegible para este servicio en esa fecha. Revise primero las fechas de cobertura; acompaña a negaciones de elegibilidad como CO-27.",
+"N54":"El reclamo no coincide con los servicios precertificados o autorizados. Compare el servicio facturado con la autorización en el expediente; una diferencia así suele corregirla el proveedor.",
+"N130":"El plan está señalando sus propios documentos y guías de beneficios como la regla detrás de esta decisión. Pida al plan que nombre la disposición exacta en la que se basa.",
+"N179":"El plan le ha pedido más información a la persona asegurada. Busque esa petición y respóndala antes de la fecha límite del plan; una petición sin respuesta puede detener todo el reclamo.",
+"N210":"Usted puede apelar esta decisión. El plan le está diciendo que la puerta de la apelación está abierta.",
+"N211":"El plan dice que no puede apelar esta decisión. Lea la carta completa para ver los derechos de revisión que sí nombra; algunas decisiones todavía se pueden cuestionar por medio del proveedor o de un regulador.",
+"N290":"El identificador principal del proveedor que prestó el servicio falta, está incompleto o no es válido en el reclamo. Es una corrección de datos del proveedor, que debe volver a facturar; no es una apelación suya."
 };
 function codeLine(code){
   var c=DENIAL_CODES[code]; if(!c) return "";
@@ -921,6 +932,7 @@ function runDecoder(){
   while((m=re.exec(t))!==null){ var code=(m[1].toUpperCase()+"-"+m[2]); if(!seen[code]){ seen[code]=1; found.push(code); } }
   var known=found.filter(function(c){ return DENIAL_CODES[c]; });
   var unknown=found.filter(function(c){ return !DENIAL_CODES[c]; });
+  if(unknown.length){ try{ countEvent("decoder-miss"); }catch(e){} }
   var dates=t.match(/\b\d{1,2}\/\d{1,2}\/\d{4}\b|\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b/g)||[];
   var amounts=t.match(/\$\s?[\d,]+(?:\.\d{2})?/g)||[];
   var claim=(t.match(/claim\s*(number|no\.?|#|id)?\s*[:#]?\s*([A-Z0-9][A-Z0-9-]{5,})/i)||[])[2]||"";
@@ -949,18 +961,19 @@ function runDecoder(){
   var reason=null;
   for(var i=0;i<known.length;i++){ if(DENIAL_CODES[known[i]][2]){ reason=DENIAL_CODES[known[i]][2]; break; } }
   if(reason){ var sel=document.getElementById("f-reason"); if(sel){ for(var j=0;j<sel.options.length;j++){ if(sel.options[j].text===reason||sel.options[j].value===reason){ sel.value=sel.options[j].value; break; } } } html+="<p class='small'>El generador de apelaciones de abajo quedó ajustado a: "+reason+".</p>"; }
-  html+="<br><a class='nextstep' href='#appeal'>Crear la apelación (Paso 3)</a>";
+  if(!reason&&(html.indexOf("CO-50:")>=0||html.indexOf("CO-197:")>=0||html.indexOf("CO-18:")>=0||html.indexOf("CO-29:")>=0)) reason="keyword";
+  if(reason){ html+="<br><a class='nextstep' href='#appeal'>Crear la apelación</a>"; }
   box.className="result info show"; box.innerHTML=html;
   announceResult("decoder-result");
 }
 function lookupCode(){
   var v=(document.getElementById("code-input").value||"").toUpperCase().replace(/\s+/g,"");
   var box=document.getElementById("code-result");
-  if(/^N\d{2,3}$/.test(v)){ if(REMARK_CODES[v]){ box.className="result info show"; box.innerHTML="<p style='margin:8px 0'><b>"+v+":</b> "+REMARK_CODES[v]+"</p>"; } else { box.className="result warn show"; box.innerHTML="<b>Ese código de observación aún no está en el decodificador.</b> La leyenda de su propio EOB lo define, y los códigos de observación son la frase más precisa de una carta de negación."; } announceResult("code-result"); return; }
+  if(/^N\d{2,3}$/.test(v)){ if(REMARK_CODES[v]){ box.className="result info show"; box.innerHTML="<p style='margin:8px 0'><b>"+v+":</b> "+REMARK_CODES[v]+"</p>"; } else { try{ countEvent("code-lookup-miss"); }catch(e){} box.className="result warn show"; box.innerHTML="<b>Ese código de observación aún no está en el decodificador.</b> La leyenda de su propio EOB lo define, y los códigos de observación son la frase más precisa de una carta de negación."; } announceResult("code-result"); return; }
   var m=v.match(/^(CO|PR|OA|PI)-?(\d{1,3})$/);
   var code=m?(m[1]+"-"+m[2]):"";
   if(code&&DENIAL_CODES[code]){ box.className="result info show"; box.innerHTML=codeLine(code); }
-  else { box.className="result warn show"; box.innerHTML="<b>Ese código todavía no está en el decodificador.</b> El decodificador cubre los códigos de negación y de responsabilidad del paciente más comunes. Lo que vale es la explicación de su propia carta, y su plan puede definir cualquier código que use."; }
+  else { try{ countEvent("code-lookup-miss"); }catch(e){} box.className="result warn show"; box.innerHTML="<b>Ese código todavía no está en el decodificador.</b> El decodificador cubre los códigos de negación y de responsabilidad del paciente más comunes. Lo que vale es la explicación de su propia carta, y su plan puede definir cualquier código que use."; }
   announceResult("code-result");
 }
 function loadSampleDenial(){
@@ -986,7 +999,7 @@ runAssistance=function(){ runAssistanceBase(); var b=document.getElementById("as
 var runPayCalcCore=runPayCalc;
 runPayCalc=function(){ runPayCalcCore(); var b=document.getElementById("pay-result"); var o=document.getElementById("pay-out"); if(b&&o&&o.textContent.indexOf("will appear here")<0&&!b.querySelector(".nextstep")) b.innerHTML+="<br><a class='nextstep' href='#pay-out'>Leer el guion de la llamada</a>"; announceResult("pay-result"); };
 var runGFECore=runGFE;
-runGFE=function(){ runGFECore(); if(Object.keys(PACKET_DEADLINES).some(function(k){ return k.indexOf("Fecha límite de la disputa del Estimación de Buena Fe: ")===0; })) deadlineButtons(document.getElementById("gfe-result"),"gfe"); announceResult("gfe-result"); };
+runGFE=function(){ runGFECore(); if(Object.keys(PACKET_DEADLINES).some(function(k){ return k.indexOf("Fecha límite de la disputa de la Estimación de Buena Fe: ")===0; })) deadlineButtons(document.getElementById("gfe-result"),"gfe"); announceResult("gfe-result"); };
 var buildNegotiationCore=buildNegotiation;
 buildNegotiation=function(){ buildNegotiationCore(); var o=document.getElementById("negotiation-out"); if(o&&o.textContent) announce("Su guion de llamada está listo abajo."); };
 var calcExternalCore=calcExternal;
@@ -1001,10 +1014,10 @@ function saveDeadlineBillLatest(provider, status){
 function saveAllGFEBills(){
   var b=loadBills(), added=0;
   Object.keys(PACKET_DEADLINES).forEach(function(k){
-    if(k.indexOf("Fecha límite de la disputa del Estimación de Buena Fe: ")!==0) return;
+    if(k.indexOf("Fecha límite de la disputa de la Estimación de Buena Fe: ")!==0) return;
     var dl=PACKET_DEADLINES[k];
     if(b.some(function(x){ return x.deadline===dl.iso && x.note===k; })) return;
-    b.unshift({id:Date.now()+added, provider:k.replace("Fecha límite de la disputa del Estimación de Buena Fe: ",""), amount:0, status:"Revisando la factura", deadline:dl.iso, note:k}); added++;
+    b.unshift({id:Date.now()+added, provider:k.replace("Fecha límite de la disputa de la Estimación de Buena Fe: ",""), amount:0, status:"Revisando la factura", deadline:dl.iso, note:k}); added++;
   });
   if(added){ storeBills(b); renderBills(); }
   announce(added?("Guardado "+added+" fecha límite de disputa de la estimación"+(added>1?"s":"")+" en Mis facturas."):"Esas fechas límite ya están en Mis facturas.");
@@ -1109,28 +1122,35 @@ var buildLetterCore2=buildLetter;
 buildLetter=function(){ buildLetterCore2(); var el=document.getElementById("letter"); if(el&&el.textContent.indexOf("Enclosures:")<0&&el.textContent.indexOf("Dear")>=0){ el.textContent=el.textContent.replace(/\s+$/,"")+"\n\nEnclosures: denial letter, relevant records, provider letter of support, as applicable."; } };
 
 // v6.6: compartir en el momento de valor, y un embudo contable.
-function addShareRow(box, text, url){
+function addShareRow(box, text, url, key){
   if(!box || box.querySelector(".sharerow")) return;
   var row=document.createElement("div"); row.className="sharerow"; row.style.cssText="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap";
   var span=document.createElement("span"); span.className="small"; span.textContent="¿Conoce a alguien con una factura como esta?";
   var btn=document.createElement("button"); btn.type="button"; btn.className="ghost"; btn.textContent="Compartir esta herramienta gratuita";
-  btn.addEventListener("click", function(){ countEvent("share"); var data={title:"DueEasy", text:text, url:url}; if(navigator.share){ navigator.share(data).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(url); btn.textContent="Enlace copiado"; } });
-  row.appendChild(span); row.appendChild(btn); box.appendChild(row);
+  btn.addEventListener("click", function(){ countEvent("share-"+(key||"tool")); var data={title:"DueEasy", text:text, url:url}; if(navigator.share){ navigator.share(data).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(text+" "+url); btn.textContent="Enlace copiado"; } });
+  row.appendChild(span); row.appendChild(btn);
+  var enc=encodeURIComponent(text+" "+url);
+  var wa=document.createElement("a"); wa.href="https://wa.me/?text="+enc; wa.target="_blank"; wa.rel="noopener"; wa.textContent="WhatsApp"; wa.style.cssText="font-weight:700;color:#0a5e5d";
+  wa.addEventListener("click", function(){ countEvent("share-"+(key||"tool")); });
+  var sms=document.createElement("a"); sms.href="sms:?&body="+enc; sms.textContent="Por mensaje"; sms.style.cssText="font-weight:700;color:#0a5e5d";
+  sms.addEventListener("click", function(){ countEvent("share-"+(key||"tool")); });
+  row.appendChild(wa); row.appendChild(sms);
+  box.appendChild(row);
 }
 var showPathCore66=showPath;
 showPath=function(){ showPathCore66.apply(null, arguments); countEvent("path-selected"); };
 var runDecoderCore66=runDecoder;
-runDecoder=function(){ runDecoderCore66(); countEvent("decoder"); addShareRow(document.getElementById("decoder-result"), "Esta herramienta gratuita lee una carta de negación y explica cada código en lenguaje sencillo.", "https://dueeasy.com/denial-code-decoder.html"); };
+runDecoder=function(){ runDecoderCore66(); countEvent("decoder"); addShareRow(document.getElementById("decoder-result"), "Esta herramienta gratuita lee una carta de negación y explica cada código en lenguaje sencillo.", "https://dueeasy.com/es.html?src=share-decoder#decoder", "decoder"); };
 var lookupCodeCore66=lookupCode;
 lookupCode=function(){ lookupCodeCore66(); countEvent("code-lookup"); };
 var runQuickCheckCore66=runQuickCheck;
-runQuickCheck=function(){ runQuickCheckCore66(); addShareRow(document.getElementById("q-result"), "Esta herramienta gratuita compara una factura médica con su EOB antes de que la pague.", "https://dueeasy.com/es.html#quickcheck"); };
+runQuickCheck=function(){ runQuickCheckCore66(); addShareRow(document.getElementById("q-result"), "Esta herramienta gratuita compara una factura médica con su EOB antes de que la pague.", "https://dueeasy.com/es.html?src=share-quickcheck#quickcheck", "quickcheck"); };
 var runAssistanceCore66b=runAssistance;
-runAssistance=function(){ runAssistanceCore66b(); addShareRow(document.getElementById("assistance-result"), "Esta herramienta gratuita revisa si un hospital puede tener que descontar o perdonar una factura.", "https://dueeasy.com/es.html#assistance"); };
+runAssistance=function(){ runAssistanceCore66b(); addShareRow(document.getElementById("assistance-result"), "Esta herramienta gratuita revisa si un hospital puede tener que descontar o perdonar una factura.", "https://dueeasy.com/es.html?src=share-assistance#assistance", "assistance"); };
 var runMatcherCore66=runMatcher;
-runMatcher=function(){ runMatcherCore66(); countEvent("matcher"); };
+runMatcher=function(){ runMatcherCore66(); countEvent("matcher"); addShareRow(document.getElementById("match-result"), "Esta herramienta gratuita compara una factura médica con su EOB, línea por línea.", "https://dueeasy.com/es.html?src=share-matcher#matcher", "matcher"); };
 var runGFECore66=runGFE;
-runGFE=function(){ runGFECore66(); countEvent("gfe-check"); };
+runGFE=function(){ runGFECore66(); countEvent("gfe-check"); addShareRow(document.getElementById("gfe-result"), "Esta herramienta gratuita revisa si una factura superó su Estimación de Buena Fe por $400 o más.", "https://dueeasy.com/es.html?src=share-gfe#gfe", "gfe"); };
 var calcExternalCore66=calcExternal;
 calcExternal=function(){ calcExternalCore66(); countEvent("external-review"); };
 var setDeadlineCore66=setDeadline;
@@ -1140,16 +1160,16 @@ downloadPlanICS=function(){ downloadPlanICSCore66.apply(null, arguments); countE
 var addBillCore66=addBill;
 addBill=function(){ addBillCore66(); countEvent("bill-saved"); };
 var buildPacketCore66=buildPacket;
-buildPacket=function(){ buildPacketCore66(); addShareRow(document.getElementById("packet-result"), "Esta herramienta gratuita arma un solo paquete imprimible de una disputa de factura médica: cartas, fechas límite y una lista de verificación.", "https://dueeasy.com/es.html#packet"); };
+buildPacket=function(){ buildPacketCore66(); addShareRow(document.getElementById("packet-result"), "Esta herramienta gratuita arma un solo paquete imprimible de una disputa de factura médica: cartas, fechas límite y una lista de verificación.", "https://dueeasy.com/es.html?src=share-packet#packet", "packet"); };
 
 // v6.7: modo de ruta.
-var PATH_LABELS={"#assistance":"Pedir que le perdonen la deuda","#errorscan":"Revisión de errores","#paycalc":"Cuánto pagar","#quickcheck":"Revisión de 60 segundos","#appeal":"Creador de Apelaciones","#packet":"Paquete de acción","#gfe":"Verificador de la Estimación de Buena Fe","#bills":"Mi registro de facturas","#matcher":"Comparador factura y EOB","#decoder":"Decodificador de negaciones"};
+var PATH_LABELS={"#start":"Su situación","#assistance":"Pedir que le perdonen la deuda","#errorscan":"Revisión de errores","#paycalc":"Cuánto pagar","#quickcheck":"Revisión de 60 segundos","#appeal":"Creador de Apelaciones","#packet":"Paquete de acción","#gfe":"Verificador de la Estimación de Buena Fe","#bills":"Mi registro de facturas","#matcher":"Comparador factura y EOB","#decoder":"Decodificador de negaciones"};
 function enterPathMode(k){
   var steps=PATH_STEPS[k]||[]; if(!steps.length) return;
   document.querySelectorAll("main section").forEach(function(s){ s.classList.remove("pathsec"); });
   steps.forEach(function(sel){ var el=document.querySelector(sel); var sec=el?(el.closest("section")||el):null; if(sec) sec.classList.add("pathsec"); });
   var chips=document.getElementById("pathbar-chips");
-  if(chips){ chips.innerHTML=steps.map(function(sel,i){ return "<a href='"+sel+"'>Paso "+(i+1)+": "+(PATH_LABELS[sel]||sel.slice(1))+"</a>"; }).join(" "); }
+  if(chips){ chips.innerHTML=steps.map(function(sel,i){ return "<a href='"+sel+"'>"+(i+1)+". "+(PATH_LABELS[sel]||sel.slice(1))+"</a>"; }).join(" "); }
   document.body.classList.add("inpath");
 }
 function exitPathMode(){ document.body.classList.remove("inpath"); document.querySelectorAll("main section.pathsec").forEach(function(s){ s.classList.remove("pathsec"); }); announce("Mostrando la página completa de nuevo."); }

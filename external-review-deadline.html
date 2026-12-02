@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>External Review Deadline Calculator | DueEasy</title>
-<meta name="description" content="Your final denial starts a 4 month clock for external review, and about 46 percent of reviewed denials are overturned. Calculate your target date free, in seconds.">
+<meta name="description" content="Your final denial starts a 4 month clock for external review, and in a four state study of denials that reached independent review (Lin and coauthors, Health Affairs, January 2026), about 46 percent were overturned. Calculate your target date free.">
 <link rel="canonical" href="https://dueeasy.com/external-review-deadline.html">
 <meta property="og:title" content="External Review Deadline Calculator | DueEasy">
-<meta property="og:description" content="Your final denial starts a 4 month clock for external review, and about 46 percent of reviewed denials are overturned. Calculate your target date free, in seconds.">
+<meta property="og:description" content="Your final denial starts a 4 month clock for external review, and in a four state study of denials that reached independent review (Lin and coauthors, Health Affairs, January 2026), about 46 percent were overturned. Calculate your target date free.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://dueeasy.com/external-review-deadline.html">
 <meta property="og:image" content="https://dueeasy.com/og-external-review-deadline.png">
@@ -114,6 +114,8 @@ strong{color:var(--ink)}
 <li><a href="https://dueeasy.com/#packet">Your action packet</a>: gather everything you built into one printable packet, with a deadline calendar file.</li>
 </ul></div>
 </main>
+<div style="text-align:center;margin:28px 0 8px"><button type="button" onclick="shareGuide(this)" style="background:#fff;color:#0a5e5d;border:1.5px solid #679e98;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer">Share this page</button>
+<p style="font-size:13px;color:#5c6f7d">Know someone who needs this page? Send it to them.</p></div>
 <footer><div class="wrap">DueEasy is a free educational tool. It is not legal, medical, or financial advice, and it does not replace a patient advocate or an attorney. Deadlines and rules vary by plan and by state; check your own documents. <a href="terms.html">Terms</a> · <a href="accessibility.html">Accessibility</a></div></footer>
 <script>
 function val(id){return document.getElementById(id).value.trim();}
@@ -218,6 +220,7 @@ function deadlineButtons(box, kind){
 var calcExternalCore=calcExternal;
 calcExternal=function(){ calcExternalCore(); var days=nearestDeadlineDays(); if(days!==null&&days<=14) humanHelp(document.getElementById("x-result"),"deadline"); deadlineButtons(document.getElementById("x-result"),"external"); announceResult("x-result"); };
 function calcExternal(){
+  countEvent("external-review");
   var fd=val("x-final-date"); var box=document.getElementById("x-result");
   if(!fd){ box.className="result info show"; box.innerHTML="Enter the date on your final denial letter first."; return; }
   var d=new Date(fd+"T12:00:00"); d.setMonth(d.getMonth()+4);
@@ -229,6 +232,13 @@ function calcExternal(){
   else { box.innerHTML="<span class='result-tag'>Your deadline</span><strong class='result-figure'>"+d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+"</strong><b>Your external review request target: "+d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+"</b>, about "+days+" days from today. That uses the federal 4 month standard from your final denial date. Some states set shorter windows, so check the deadline printed in your final denial letter and use the earlier date if they differ."; }
 }
 calcExternal=function(){ calcExternalCore(); var days=nearestDeadlineDays(); if(days!==null&&days<=14) humanHelp(document.getElementById("x-result"),"deadline"); deadlineButtons(document.getElementById("x-result"),"external"); announceResult("x-result"); };
+</script>
+<script>
+function shareGuide(btn){
+  var u=location.href.split("?")[0]+"?src=share-guide"; var md=document.querySelector('meta[name="description"]'); var data={title:document.title,text:(md?md.getAttribute("content"):document.title),url:u};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+u).then(function(){var o=btn.textContent;btn.textContent='Link copied';setTimeout(function(){btn.textContent=o;},1800);});}
+}
 </script>
 </body>
 </html>
