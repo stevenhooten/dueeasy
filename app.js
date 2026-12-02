@@ -173,20 +173,20 @@ function runQuickCheck(){
   countEvent("quick-check");
   if(noeob || eobRaw===""){
     box.className="result warn show";
-    box.innerHTML="<b>Do not pay this bill yet.</b> Without the EOB you cannot tell whether "+money(bill)+" is right, and paying first makes errors much harder to undo. Two moves first: 1. Get your EOB from your insurer app or portal, or call the number on your insurance card and ask for it. 2. If the bill is only a summary, generate the itemized bill request in Step 6 below. Then come back and run this check with both numbers.";
+    box.innerHTML="<span class='result-tag'>Do not pay yet</span><b>Do not pay this bill yet.</b> Without the EOB you cannot tell whether "+money(bill)+" is right, and paying first makes errors much harder to undo. Two moves first: 1. Get your EOB from your insurer app or portal, or call the number on your insurance card and ask for it. 2. If the bill is only a summary, generate the itemized bill request in Step 6 below. Then come back and run this check with both numbers.";
     QUICK_VERDICT=box.innerText; return;
   }
   var gap=bill-eob;
   var billedTxt = isNaN(billed) ? "" : " The provider billed "+money(billed)+" in total.";
   if(gap>0.009){
     box.className="result warn show";
-    box.innerHTML="<b>The bill asks for "+money(gap)+" more than your EOB says you owe.</b> The bill says "+money(bill)+". Your EOB puts your responsibility at "+money(eob)+"."+billedTxt+" For an in network claim, the EOB amount is what you should owe. <b>Do not pay the gap yet.</b> Next move: run Step 4, the bill vs EOB matcher, line by line. It finds which lines make up the gap and writes the call script for the billing office.";
+    box.innerHTML="<span class='result-tag'>Do not pay yet</span><strong class='result-figure'>"+money(gap)+" gap</strong><b>The bill asks for "+money(gap)+" more than your EOB says you owe.</b> The bill says "+money(bill)+". Your EOB puts your responsibility at "+money(eob)+"."+billedTxt+" For an in network claim, the EOB amount is what you should owe. <b>Do not pay the gap yet.</b> Next move: run Step 4, the bill vs EOB matcher, line by line. It finds which lines make up the gap and writes the call script for the billing office.";
   } else if(gap<-0.009){
     box.className="result info show";
     box.innerHTML="<b>The bill asks for less than your EOB, by "+money(-gap)+".</b> That is unusual and usually in your favor. Before paying, call the billing office and confirm this bill closes the account, and that no second bill for the same date of service is coming. Get that confirmation with a name and a reference number.";
   } else {
     box.className="result good show";
-    box.innerHTML="<b>The amounts line up.</b> The bill and the EOB both say you owe "+money(bill)+"."+billedTxt+" That is a good sign, not a guarantee. Two checks still pay off: Step 4 flags duplicate lines the totals can hide, and Step 2 shows whether the hospital may write some of this off before you pay.";
+    box.innerHTML="<span class='result-tag'>Amounts line up</span><b>The amounts line up.</b> The bill and the EOB both say you owe "+money(bill)+"."+billedTxt+" That is a good sign, not a guarantee. Two checks still pay off: Step 4 flags duplicate lines the totals can hide, and Step 2 shows whether the hospital may write some of this off before you pay.";
   }
   QUICK_VERDICT=box.innerText;
 }
@@ -251,7 +251,7 @@ function runPayCalc(){
   var months=isNaN(mo)||mo<=0?0:Math.ceil(amt/mo);
   var planTxt=months?(" At "+money(mo)+" a month, the full amount takes about "+months+" months to clear, which is exactly why the lump sum discount matters."):"";
   box.className="result info show";
-  box.innerHTML="<b>A starting ask: "+money(low)+" to "+money(high)+" as a lump sum.</b> That is 30 to 40 percent off "+money(amt)+", a common opening range advocates aim for on negotiable balances. Not every bill can move, and contract amounts usually cannot. The ask costs nothing."+planTxt+" If they will not move on price, take the hospital's own zero interest payment plan at your monthly number, not a medical credit card. Get any agreement in writing before you pay.";
+  box.innerHTML="<span class='result-tag'>Your starting ask</span><strong class='result-figure'>"+money(low)+" to "+money(high)+"</strong><b>A starting ask: "+money(low)+" to "+money(high)+" as a lump sum.</b> That is 30 to 40 percent off "+money(amt)+", a common opening range advocates aim for on negotiable balances. Not every bill can move, and contract amounts usually cannot. The ask costs nothing."+planTxt+" If they will not move on price, take the hospital's own zero interest payment plan at your monthly number, not a medical credit card. Get any agreement in writing before you pay.";
   var lines=["CALL SCRIPT: NEGOTIATING "+money(amt),"","OPENING:","Hi, my name is [your name], account [account number]. Before I pay anything, I have run my bill against my EOB and checked your financial assistance policy. I am calling to settle this account today if we can agree on a fair number.","","YOUR OFFER:","I can pay "+money(low)+" today, in full, if you can accept that as payment in full and send me that agreement in writing before I pay. That closes this account for both of us today.","","IF THEY SAY NO:","What is the best your office can do for a payment in full today? [Listen. Do not bid against yourself.] If that number does not work, what can a supervisor approve? I am asking you to take this to a supervisor and call me back.","","IF THEY OFFER A PAYMENT PLAN INSTEAD:","I will consider a plan only at 0 percent interest, run by the hospital, at "+(isNaN(mo)||mo<=0?"an amount I can actually afford":money(mo)+" a month")+", with no fee and no credit card. Send me the terms in writing first.","","IF THEY PRESSURE YOU:","I am not refusing to pay. I am asking for a fair amount and the agreement in writing. Please note this account as in active negotiation, and note that I asked for a hold on collections while we work this out.","","BEFORE YOU HANG UP:","Please confirm: your name, a reference number for this call, and that a written agreement or a supervisor callback is coming. Thank you."];
   out.textContent=lines.join("\n");
   if(window.goatcounter&&!window.__nocount){ try{ goatcounter.count({path:"event/pay-calc", title:"pay-calc", event:true}); }catch(e){} }
@@ -394,7 +394,7 @@ function calcExternal(){
   var days=Math.ceil((d-today)/86400000);
   box.className="result warn show";
   if(days<0){ box.innerHTML="<b>That 4 month target has passed on paper.</b> The federal external review window has no general good cause extension. Some state run processes set their own rules, so check yours with your state department of insurance today. Your remaining options are any internal appeal that is still open, a complaint to your state insurance department, and negotiating the bill directly."; }
-  else { box.innerHTML="<b>Your external review request target: "+d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+"</b>, about "+days+" days from today. That uses the federal 4 month standard from your final denial date. Some states set shorter windows, so check the deadline printed in your final denial letter and use the earlier date if they differ."; }
+  else { box.innerHTML="<span class='result-tag'>Your deadline</span><strong class='result-figure'>"+d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+"</strong><b>Your external review request target: "+d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})+"</b>, about "+days+" days from today. That uses the federal 4 month standard from your final denial date. Some states set shorter windows, so check the deadline printed in your final denial letter and use the earlier date if they differ."; }
 }
 function buildItemized(){
   countEvent("itemized-letter");
@@ -607,7 +607,7 @@ function runMatcher(){
     if(billed>0 && eob===0 && bill===0){ flags.push("<li><b>Line "+(i+1)+" ("+desc+") is fully covered on the EOB.</b> Good, nothing owed. Keep the EOB in case a later bill asks for it.</li>"); }
   });
   var diff=totBill-totEOB;
-  var html="<b>Totals:</b> billed "+money(totBilled)+". Your EOB says you owe "+money(totEOB)+" in total. The bill asks you for "+money(totBill)+".";
+  var html=(totBill>totEOB?"<span class='result-tag'>Do not pay the difference yet</span><strong class='result-figure'>"+money(totBill-totEOB)+" gap</strong>":"<span class='result-tag'>Totals</span>")+"<b>Totals:</b> billed "+money(totBilled)+". Your EOB says you owe "+money(totEOB)+" in total. The bill asks you for "+money(totBill)+".";
   if(skipped>0){ html+="<br><b>"+skipped+" blank line"+(skipped===1?" was":"s were")+" left out.</b> Add the amounts for those lines and run it again to include them."; }
   announce("Matcher finished. The bill asks for "+money(totBill)+" against "+money(totEOB)+" on the EOB.");
   if(diff>0){ html+="<br><b>Gap to dispute before paying: "+money(diff)+".</b>"; }
@@ -692,14 +692,14 @@ function runGFE(){
   var winners=rows.filter(function(r){ return r.gap>=400; });
   if(!winners.length){
     box.className="result info show";
-    box.innerHTML=lines.join("<br>")+"<br>You can still ask each provider to explain every line above the estimate and request a hardship or prompt pay discount. If you believe a bill was tested wrong, the No Surprises Help Desk, 1-800-985-3059, can walk through the rules (45 CFR 149.610 and 149.620) with you.";
+    box.innerHTML="<span class='result-tag'>Under the dispute threshold</span>"+lines.join("<br>")+"<br>You can still ask each provider to explain every line above the estimate and request a hardship or prompt pay discount. If you believe a bill was tested wrong, the No Surprises Help Desk, 1-800-985-3059, can walk through the rules (45 CFR 149.610 and 149.620) with you.";
     return;
   }
   var letters=winners.map(function(r){ return gfeLetter(r.prov, r.est, r.bill, r.date, r.deadline, r.expired); });
   outEl.value=letters.join(String.fromCharCode(10)+String.fromCharCode(10)+"----- NEXT PROVIDER -----"+String.fromCharCode(10)+String.fromCharCode(10));
   box.className="result good show";
   winners.forEach(function(r){ if(!r.date){ lines.push("<b>No deadline calculated for "+r.prov+":</b> no first bill date was entered. The 120 day clock runs from that bill's date, so enter it above and run the check again to get the deadline."); } });
-  box.innerHTML=lines.join("<br>")+"<br><br>Next steps: 1. Call the billing office and ask them to honor the estimate or explain the gap in writing. 2. If they will not fix it, file the federal patient provider dispute through HHS: <a class='nextstep' href='https://www.cms.gov/nosurprises/consumers' target='_blank' rel='noopener'>Go to the HHS dispute page<span class='sr-only'> (opens in a new tab)</span></a>. Filing opens a case with HHS, not with the provider. On that page, choose the dispute option for uninsured or self pay patients. Prefer the phone? The No Surprises Help Desk, 1-800-985-3059, can open it with you. Mailing the letter below does not file anything and does not stop the clock. 3. One letter per clearing provider is built below, each with its own date and deadline, ready to copy. Keep the Good Faith Estimate, the itemized bill, and the first bill date together. Filing costs a $25 federal fee. CMS calls it non refundable, but if the decision lowers your bill, the $25 comes off what you owe, so you get it back as a credit. Collections and late fees on the disputed amount must pause while the dispute is open. The rules: Good Faith Estimates at 45 CFR 149.610, the dispute process at 45 CFR 149.620.";
+  box.innerHTML="<span class='result-tag'>Over the $400 dispute threshold</span>"+lines.join("<br>")+"<br><br>Next steps: 1. Call the billing office and ask them to honor the estimate or explain the gap in writing. 2. If they will not fix it, file the federal patient provider dispute through HHS: <a class='nextstep' href='https://www.cms.gov/nosurprises/consumers' target='_blank' rel='noopener'>Go to the HHS dispute page<span class='sr-only'> (opens in a new tab)</span></a>. Filing opens a case with HHS, not with the provider. On that page, choose the dispute option for uninsured or self pay patients. Prefer the phone? The No Surprises Help Desk, 1-800-985-3059, can open it with you. Mailing the letter below does not file anything and does not stop the clock. 3. One letter per clearing provider is built below, each with its own date and deadline, ready to copy. Keep the Good Faith Estimate, the itemized bill, and the first bill date together. Filing costs a $25 federal fee. CMS calls it non refundable, but if the decision lowers your bill, the $25 comes off what you owe, so you get it back as a credit. Collections and late fees on the disputed amount must pause while the dispute is open. The rules: Good Faith Estimates at 45 CFR 149.610, the dispute process at 45 CFR 149.620.";
 }
 
 function packetPart(title, text){
@@ -856,7 +856,9 @@ showPath=function(k){ showPathCore(k); var b=document.getElementById("path-resul
 var runErrorScanCore=runErrorScan;
 runErrorScan=function(){ runErrorScanCore(); announceResult("scan-result"); };
 var runAssistanceCore=runAssistance;
-runAssistance=function(){ runAssistanceCore(); announceResult("assistance-result"); };
+runAssistance=function(){ runAssistanceCore(); var b=document.getElementById("assistance-result"); if(b&&b.textContent.length>220&&!b.querySelector(".nextstep")) b.innerHTML+="<br><a class='nextstep' href='#assist-letter'>Draft the assistance request</a>"; announceResult("assistance-result"); };
+var runPayCalcCore=runPayCalc;
+runPayCalc=function(){ runPayCalcCore(); var b=document.getElementById("pay-result"); var o=document.getElementById("pay-out"); if(b&&o&&o.textContent.indexOf("will appear here")<0&&!b.querySelector(".nextstep")) b.innerHTML+="<br><a class='nextstep' href='#pay-out'>Read the call script</a>"; announceResult("pay-result"); };
 var runGFECore=runGFE;
 runGFE=function(){ runGFECore(); announceResult("gfe-result"); };
 var buildNegotiationCore=buildNegotiation;

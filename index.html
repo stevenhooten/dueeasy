@@ -61,7 +61,7 @@
     padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600}
   .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.22)}
   header h1{margin:0 0 14px;font-size:clamp(34px,6vw,54px);line-height:1.04;font-weight:800;letter-spacing:-1.6px;max-width:640px}
-  header h1 .hl{color:#7ef0d4}
+  header h1 .hl{color:var(--mint)}
   header p{margin:0;max-width:620px;color:#cfe8e4;font-size:18px;line-height:1.6}
   .herostats{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
   .hstat{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px;}
@@ -98,7 +98,7 @@
   textarea{min-height:88px;resize:vertical}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
   @media(max-width:640px){.grid{grid-template-columns:1fr}}
-  .check{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border:1.5px solid var(--line);
+  .check{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border:1.5px solid #718e97;
     border-radius:14px;margin:0 0 10px;font-weight:500;font-size:15px;cursor:pointer;background:#fbfdfd;
     transition:border-color .15s ease,background .15s ease}
   .check:hover{border-color:#bcd6d4;background:#f4faf9}
@@ -120,7 +120,7 @@
     border-left:5px solid transparent;animation:rise .25s ease}
   @keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
   .result.show{display:block}
-  .result.warn{background:var(--warnbg);border-color:var(--warnline);border-left-color:#d99a26;color:#5e3d05}
+  .result.warn{background:var(--warnbg);border-color:var(--warnline);border-left-color:var(--warnline);color:#5e3d05}
   .result.good{background:var(--goodbg);border-color:var(--goodline);border-left-color:#2e9e5b;color:#0d4023}
   .result.info{background:var(--infobg);border-color:var(--infoline);border-left-color:var(--teal);color:var(--infotx)}
   .result ul{margin:8px 0 0;padding-left:20px}
@@ -159,11 +159,11 @@
   .stickynav a{color:#eafffa;text-decoration:none;white-space:nowrap;border:1px solid rgba(255,255,255,.30);
     padding:7px 13px;border-radius:999px;font-size:14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
   .stickynav a:hover{background:rgba(255,255,255,.16)}
-  .stickynav a.hot{background:#ffd166;color:#3d2b00;border-color:#ffd166}
-  .horrorcard{border:1.5px solid #f0d9a8;border-radius:16px;padding:18px;background:linear-gradient(180deg,#fffaf0,#fff4dd);font-size:15px;color:#4a3a14}
+  
+  
   .horrorcard .bignum{display:block;font-size:32px;font-weight:800;letter-spacing:-1px;color:#8a2b1d;line-height:1.05;margin-bottom:6px}
   .horrorcard b{color:#6d1f14}
-  .horrorcard .src{display:block;margin-top:10px;font-size:14px;color:#75591f}
+  
   .horrorcard .lesson{display:block;margin-top:8px;font-weight:700;color:#0a5e5d}
   .scorebar{height:14px;border-radius:999px;background:#e8eef0;overflow:hidden;margin:10px 0 4px}
   .scorebar i{display:block;height:100%;border-radius:999px}
@@ -173,17 +173,17 @@
   /* ---------- v4.3 design pass ---------- */
   header .wrap{padding-left:0;padding-right:0}
   header .small{color:#bfe0da}
-  header .small a{color:#7ef0d4}
+  header .small a{color:var(--mint)}
   .herobtn.ghosty{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65);box-shadow:none}
   .herobtn.ghosty:hover{background:rgba(255,255,255,.12)}
   section p{max-width:68ch}
   section.tint{background:linear-gradient(180deg,#fbfefd,#f1f8f6)}
   .ghost{background:transparent;color:var(--teal-dark);border:1.5px solid #679e98;box-shadow:none;min-height:44px;padding:10px 16px;font-size:14px}
   .ghost:hover{background:#f0f8f7;filter:none;transform:none;box-shadow:none}
-  header .ghost{background:transparent;border:none;box-shadow:none;min-height:40px;padding:10px 8px;font-size:13px;color:#7ef0d4;text-decoration:underline}
+  header .ghost{background:transparent;border:none;box-shadow:none;min-height:40px;padding:10px 8px;font-size:13px;color:var(--mint);text-decoration:underline}
   header .ghost:hover{background:transparent;filter:none;transform:none;box-shadow:none}
   a:focus-visible,button:focus-visible{outline:3px solid rgba(14,124,123,.55);outline-offset:2px}
-  header :focus-visible,.stickynav :focus-visible{outline-color:#7ef0d4}
+  header :focus-visible,.stickynav :focus-visible{outline-color:var(--mint)}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
 
   /* ---------- v5.1: grouping, hover completion, hero tail ---------- */
@@ -248,6 +248,8 @@ section.stepsec{box-shadow:inset 5px 0 0 var(--teal),var(--shadow)}
 .nextstep{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;padding:11px 18px;border-radius:11px;background:var(--teal-dark);color:#fff !important;font-weight:800;text-decoration:none}
 .result{border:1.5px solid transparent;border-left:5px solid transparent;padding:18px 20px}
 .result>:is(b,strong):first-child{font-size:19px;line-height:1.35}
+.result-tag{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.result-figure{display:block;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.8px;margin-bottom:8px}
 .flagcount{display:flex;align-items:center;gap:14px;margin-bottom:10px}
 .flagcount strong{font-size:42px;line-height:1;color:#8a5200}
 .flagcount span{line-height:1.35}
@@ -265,11 +267,11 @@ button.danger:hover{background:#fdf1ef;filter:none;transform:none;box-shadow:non
 #tools .step,#allsteps .step{box-shadow:none}
 #quickcheck{border:2px solid var(--teal)}
 #quickcheck h2{font-size:28px}
-.horrorcard{background:#fff;border:1.5px solid var(--line);color:var(--ink);padding:20px}
+.horrorcard{background:#fff;border:1.5px solid var(--line);color:var(--ink);padding:20px;border-radius:16px;font-size:15px}
 .horrorcard .bignum{font-size:46px;margin-bottom:8px}
 .horrorcard .lesson{display:block;background:#f4faf9;border-left:4px solid var(--teal);padding:10px 12px;margin-top:10px}
-.horrorcard .src{color:var(--muted)}
-#horror{box-shadow:inset 0 5px 0 #d99a26,var(--shadow)}
+.horrorcard .src{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+#horror{box-shadow:inset 0 5px 0 var(--teal),var(--shadow)}
 #horror .herobtn{background:var(--action);color:var(--action-ink);border-color:var(--action);box-shadow:0 10px 22px -12px rgba(90,60,0,.55)}
 @media(max-width:640px){.horrorcard .bignum{font-size:38px}}
 a.btnlink{display:inline-flex;align-items:center;min-height:48px;padding:11px 18px;border-radius:11px;background:linear-gradient(180deg,#0b6e6d,var(--teal-dark));color:#fff;font-weight:700;text-decoration:none}
@@ -349,7 +351,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
   <section id="errorscan">
     <h2>Bill Error Scan: is this bill even right?</h2>
     <p class="sub">Grab the itemized bill (the long one with line items, not the summary) and check anything you see. No itemized bill yet? Use step zero right below. This scan runs on your device. Nothing is uploaded.</p>
-    <div class="callout"><b>Step zero: only have the summary bill?</b> Most people do, and the scan needs the itemized bill to work well. <button type="button" onclick="showPath('summary');document.getElementById('start').scrollIntoView({behavior:'smooth'})">Get the itemized bill request letter</button></div>
+    <div class="callout"><b>Step zero: only have the summary bill?</b> Most people do, and the scan needs the itemized bill to work well. <button type="button" class="secondary" onclick="showPath('summary');document.getElementById('start').scrollIntoView({behavior:'smooth'})">Get the itemized bill request letter</button></div>
     <p class="small">New to this: an EOB is the statement your insurer sends after a claim, by mail or in their app, listing what they paid and what they say you owe. On Medicare the same document is called a Medicare Summary Notice.</p>
     <label class="check"><input type="checkbox" id="e-dup"> The same service, test, or item appears more than once</label>
     <label class="check"><input type="checkbox" id="e-never"> There is a service, test, or supply on the bill that I never received</label>
@@ -363,7 +365,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     <div class="btnrow"><button type="button" onclick="runErrorScan()">Run the scan</button></div>
     <div id="scan-result" class="result info"></div>
     <pre id="scan-out" style="display:none" tabindex="0">Your dispute summary will appear here after you run the scan.</pre>
-    <div class="btnrow" id="scan-copyrow" style="display:none"><button type="button" class="secondary" onclick="copyPre('scan-out')">Copy my dispute summary</button></div>
+    <div class="btnrow" id="scan-copyrow" style="display:none"><button type="button" class="ghost" onclick="copyPre('scan-out')">Copy my dispute summary</button></div>
   </section>
 
 
@@ -460,7 +462,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     <div class="btnrow"><button type="button" onclick="runAssistance()">Check my range</button></div>
     <div id="assistance-result" class="result info"></div>
 
-    <h3 style="margin:22px 0 6px">Then draft the request, in writing</h3>
+    <h3 style="margin:22px 0 6px" id="assist-letter">Then draft the request, in writing</h3>
     <p class="sub">Hospitals take written applications seriously. Fill this in after the check above and print or copy the letter.</p>
     <div class="grid">
       <div><label for="a-name">Your full name</label><input id="a-name" autocomplete="name" placeholder="Jordan Smith" enterkeyhint="next"></div>
@@ -468,8 +470,9 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
       <div><label for="a-account">Account or statement number (if you have it)</label><input id="a-account" placeholder="From the bill" enterkeyhint="next"></div>
       <div><label for="a-amount">Bill amount ($)</label><input id="a-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945" enterkeyhint="next"></div>
     </div>
-    <div class="btnrow"><button type="button" onclick="buildAssistLetter()">Draft my assistance request</button> <button type="button" class="secondary" onclick="copyPre('assist-out')">Copy letter</button></div>
+    <div class="btnrow"><button type="button" onclick="buildAssistLetter()">Draft my assistance request</button></div>
     <pre id="assist-out" tabindex="0">Your assistance request letter will appear here.</pre>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('assist-out')">Copy letter</button></div>
   </section>
 
   <section class="stepsec cv" id="appeal">
@@ -530,9 +533,9 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     <h3>Records checklist: send these with your appeal</h3>
     <div id="checklist" class="small">Your checklist will appear here after you build your packet.</div>
     <div class="btnrow">
-      <button type="button" class="secondary" onclick="copyLetter()">Copy letter</button>
+      <button type="button" class="ghost" onclick="copyLetter()">Copy letter</button>
       <button type="button" class="secondary" onclick="downloadLetter()">Download letter (.txt)</button>
-      <button type="button" class="secondary" onclick="window.print()">Print</button>
+      <button type="button" class="ghost" onclick="window.print()">Print</button>
     </div>
     <p class="small" style="margin-top:12px">Privacy: this page stores information only in your own browser if you tap Save on this device. Nothing is uploaded. Erase everything removes the saved copy. If your insurer still says no after your internal appeal, you generally have the right to an external review by an independent reviewer, and the reviewer's decision binds the plan. Under the federal standard you have 4 months from the final denial notice to request it, and some states set shorter windows, so do not sit on a final denial. Your denial letter and your state department of insurance can tell you how to file. The No Surprises Help Desk is 1-800-985-3059.</p>
     <p class="small"><b>Urgent case?</b> If waiting could seriously harm your health, ask for an expedited appeal and say why in writing. Private plans must decide urgent care appeals as soon as possible, no later than 72 hours, and expedited external review exists under the same federal rules (45 CFR 147.136). Medicare Advantage plans must decide expedited reconsiderations within 72 hours when a delay could jeopardize health.</p>
@@ -551,7 +554,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     <div id="match-result" class="result info"></div>
     <h3>Provider call script</h3>
     <pre id="match-script" tabindex="0">Your call script will appear here after you check the bill.</pre>
-    <div class="btnrow"><button type="button" class="secondary" onclick="copyScript()">Copy script</button></div>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyScript()">Copy script</button></div>
   </section>
 
   <section class="stepsec cv" id="gfe">
@@ -579,7 +582,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     <label class="check"><input type="checkbox" id="gfc-2"> The itemized final bill</label>
     <label class="check"><input type="checkbox" id="gfc-3"> The first bill, showing its date (your 120 days run from it)</label>
     <label class="check"><input type="checkbox" id="gfc-4"> A note of when I called the provider about the bill, and who I spoke to</label>
-    <div class="btnrow"><button type="button" onclick="copyPre('gfe-out')">Copy the letter</button></div>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('gfe-out')">Copy the letter</button></div>
   </section>
 
   <section class="card stepsec cv" id="wall">
@@ -602,8 +605,9 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
       <div><label for="w-provider">Hospital or provider billing office</label><input id="w-provider" placeholder="Example: St. Augustine Imaging" enterkeyhint="next"></div>
       <div><label for="w-account">Account or statement number (if you have it)</label><input id="w-account" placeholder="From the summary bill" enterkeyhint="next"></div>
     </div>
-    <div class="btnrow"><button type="button" onclick="buildItemized()">Generate the request letter</button> <button type="button" class="ghost" onclick="copyPre('itemized-out')">Copy letter</button></div>
+    <div class="btnrow"><button type="button" onclick="buildItemized()">Generate the request letter</button></div>
     <pre id="itemized-out" tabindex="0">Your request letter will appear here.</pre>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('itemized-out')">Copy letter</button></div>
 
     <h3 style="margin-top:22px">The bill is valid but you cannot pay it: negotiate it</h3>
     <p>If you owe the money and assistance does not apply, the number is still often negotiable. On negotiable balances, advocates often aim for 30 to 40 percent off for a lump sum paid at once. Amounts set by an insurance contract, like an in network deductible, usually cannot move. Rules: never agree on the first call, ask for the hospital's own zero interest payment plan instead of a medical credit card, and get any agreement in writing before you pay a cent.</p>
@@ -611,8 +615,9 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
       <div><label for="w-kind">What kind of amount is this?</label><select id="w-kind"><option value="" selected>Choose one...</option><option value="negotiable">Self pay, out of network, or not set by a contract</option><option value="contract">In network deductible or coinsurance from my EOB</option><option value="medicare">Medicare, provider accepted assignment</option><option value="medicare-nonassign">Medicare, provider did NOT accept assignment</option></select></div>
       <div><label for="w-amount">Bill amount you are negotiating ($)</label><input id="w-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945" enterkeyhint="next"></div>
     </div>
-    <div class="btnrow"><button type="button" onclick="buildNegotiation()">Generate the call script</button> <button type="button" class="ghost" onclick="copyPre('negotiation-out')">Copy script</button></div>
+    <div class="btnrow"><button type="button" onclick="buildNegotiation()">Generate the call script</button></div>
     <pre id="negotiation-out" tabindex="0">Your call script will appear here.</pre>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('negotiation-out')">Copy script</button></div>
 
     <h3 style="margin-top:22px">Free human help, by problem</h3>
     <ul style="margin:6px 0;padding-left:20px;line-height:1.7">
@@ -632,9 +637,10 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
       <div><label for="p-amount">Amount left on the bill ($)</label><input id="p-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945" enterkeyhint="next"></div>
       <div><label for="p-monthly">Most you can pay per month ($)</label><input id="p-monthly" inputmode="decimal" type="number" min="0" step="1" placeholder="Example: 75" enterkeyhint="next"></div>
     </div>
-    <div class="btnrow"><button type="button" onclick="runPayCalc()">Show my numbers and script</button> <button type="button" class="secondary" onclick="copyPre('pay-out')">Copy script</button></div>
+    <div class="btnrow"><button type="button" onclick="runPayCalc()">Show my numbers and script</button></div>
     <div id="pay-result" class="result info"></div>
     <pre id="pay-out" tabindex="0">Your numbers and call script will appear here.</pre>
+    <div class="btnrow"><button type="button" class="ghost" onclick="copyPre('pay-out')">Copy script</button></div>
     <p class="small">Ground rules baked into the script: never agree on the first call, ask for the hospital's own zero interest plan instead of a medical credit card, and get any deal in writing before you pay anything.</p>
   </section>
 
@@ -644,7 +650,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     <p class="sub">Every one of these was reported by a major news outlet, and in each one the first bill turned out not to be the final word. Read them, then run the free scan on your own bill. It takes about a minute.</p>
     <div class="steps">
       <div class="horrorcard"><span class="bignum">$540,842</span><b>Fourteen weeks of dialysis.</b><br>Sov Valentine of Montana needed dialysis three days a week. The clinic charged $13,868 per session. Medicare pays about $235 for the same session. His insurer paid $16,242 and the clinic billed him $524,600 for the rest, due in 10 days. After NPR and Kaiser Health News reported the story, the clinic waived the $524,600.<span class="src">Source: <a href="https://www.cfpublic.org/2019-07-22/first-came-kidney-failure-then-there-was-the-540-842-bill-for-dialysis" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>NPR and Kaiser Health News, Bill of the Month, July 2019</a>.</span><span class="lesson">The move: never treat a balance bill as final. Push the insurer in writing on why no in network clinic was available, dispute the balance, and escalate. What ended this one was outside pressure once the story went public.</span></div>
-      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. Federal law now targets exactly this setup: assistant surgeons count as ancillary under the No Surprises rules, and notice and consent can never waive protection for ancillary services. Today, no form could sign away his protection against this bill.<span class="src">Source: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>The New York Times, September 2014 (republished by PNHP)</a>.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan flags it.</span></div>
+      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted. Federal law now targets exactly this: assistant surgeons are ancillary, and no consent form can waive that protection.<span class="src">Source: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>The New York Times, September 2014 (republished by PNHP)</a>.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan flags it.</span></div>
       <div class="horrorcard"><span class="bignum">$629</span><b>For one Band-Aid.</b><br>A dad in Connecticut took his one year old daughter to the ER after her fingernail was nicked during a trim at home. Staff put on a Band-Aid and sent them home. The bill was $629: $7 for the Band-Aid and $622 for a facility fee, the charge for walking into the ER at all. That one bill pushed Vox to collect more than 1,600 ER bills from readers and publish what hospitals actually charge.<span class="src">Source: <a href="https://www.cjr.org/q_and_a/sarah-kliff-vox.php" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>Vox ER bills investigation, 2016 to 2018, via Columbia Journalism Review</a>.</span><span class="lesson">The move: ask for the itemized bill. The summary hides where the money is.</span></div>
     </div>
     <div class="btnrow"><a href="#errorscan" class="herobtn">Now scan my bill for these errors</a></div>
