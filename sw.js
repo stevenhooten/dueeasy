@@ -1,16 +1,25 @@
 /* DueEasy service worker. The site works offline once visited.
    HTML is network-first so legal wording and deadlines are never stale;
-   static files are cache-first. Nothing about the visitor is stored or sent. */
-var CACHE = "dueeasy-v50";
+   static files are stale-while-revalidate so a new release reaches
+   returning visitors without a manual cache bump for every asset.
+   Nothing about the visitor is stored or sent. */
+var CACHE = "dueeasy-v51";
 var CORE = ["/", "/index.html", "/app.js", "/count.js", "/manifest.webmanifest",
   "/favicon-192.png", "/favicon-512.png", "/favicon.ico", "/apple-touch-icon.png",
-  "/appeal-letter-guide.html", "/hospital-financial-assistance.html",
+  "/icon-maskable-512.png"];
+var GUIDES = ["/appeal-letter-guide.html", "/hospital-financial-assistance.html",
   "/good-faith-estimate-dispute.html", "/medical-bill-in-collections.html",
   "/medical-bill-negotiation.html", "/medical-bill-payment-plan.html",
   "/how-to-read-an-eob.html", "/bill-vs-eob.html", "/surprise-bill-rights.html",
   "/how-to-fight-a-medical-bill.html", "/privacy.html"];
 self.addEventListener("install", function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(CORE); }).then(function(){ return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function(c){
+    return c.addAll(CORE).then(function(){
+      return Promise.all(GUIDES.map(function(u){
+        return c.add(u).catch(function(){});
+      }));
+    });
+  }).then(function(){ return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function(e){
   e.waitUntil(caches.keys().then(function(keys){
@@ -26,8 +35,10 @@ self.addEventListener("fetch", function(e){
   if(isDoc){
     e.respondWith(
       fetch(req).then(function(res){
-        var copy = res.clone();
-        caches.open(CACHE).then(function(c){ c.put(req, copy); });
+        if(res.ok){
+          var copy = res.clone();
+          caches.open(CACHE).then(function(c){ c.put(req, copy); });
+        }
         return res;
       }).catch(function(){
         return caches.match(req).then(function(hit){ return hit || caches.match("/index.html"); });
@@ -36,11 +47,14 @@ self.addEventListener("fetch", function(e){
   } else {
     e.respondWith(
       caches.match(req).then(function(hit){
-        return hit || fetch(req).then(function(res){
-          var copy = res.clone();
-          caches.open(CACHE).then(function(c){ c.put(req, copy); });
+        var network = fetch(req).then(function(res){
+          if(res.ok){
+            var copy = res.clone();
+            caches.open(CACHE).then(function(c){ c.put(req, copy); });
+          }
           return res;
-        });
+        }).catch(function(){ return hit; });
+        return hit || network;
       })
     );
   }

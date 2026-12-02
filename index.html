@@ -47,7 +47,6 @@
   header{position:relative;overflow:hidden;color:#fff;
     background:
       radial-gradient(720px 380px at 88% -40px, rgba(64,224,208,.28), transparent 60%),
-      radial-gradient(560px 320px at 4% 110%, rgba(201,154,46,.20), transparent 55%),
       linear-gradient(135deg,#052e2d 0%, var(--teal-deep) 42%, var(--teal-dark) 78%, var(--teal-dark) 115%);
     padding:26px 18px 44px}
   .wrap{max-width:960px;margin:0 auto;padding:0 18px}
@@ -186,6 +185,17 @@
   a:focus-visible,button:focus-visible{outline:3px solid rgba(14,124,123,.55);outline-offset:2px}
   header :focus-visible,.stickynav :focus-visible{outline-color:#7ef0d4}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+
+  /* ---------- v5.1: grouping, hover completion, hero tail ---------- */
+  details.optdetails{margin:14px 0;border:1.5px solid var(--line);border-radius:12px;padding:6px 16px 12px;background:#fbfefd}
+  details.optdetails summary{cursor:pointer;font-weight:700;color:var(--teal-dark);padding:12px 0;min-height:24px}
+  details.optdetails summary:hover{text-decoration:underline}
+  @media (hover:none){button:hover{box-shadow:var(--shadow);filter:none}}
+  @media(max-width:640px){
+    header{padding-bottom:18px}
+    .herocta{gap:10px}
+    .herobtn{padding:13px 18px}
+  }
   /* ---------- v5: mobile, performance, accessibility, platform ---------- */
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
   .skip{position:absolute;left:12px;top:-60px;z-index:200;background:#fff;color:var(--teal-dark);font-weight:700;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);transition:top .15s ease}
@@ -219,7 +229,6 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"DueEasy","url":"https://dueeasy.com/","applicationCategory":"HealthApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser based tools to check a medical bill before paying it: insurance appeal letters with plan specific deadlines, hospital financial assistance screening against the 2026 federal poverty guidelines, bill versus EOB matching, Good Faith Estimate dispute checks, external review deadlines, and a bill tracker. No account; all processing happens on the visitor device."}
 </script>
-<script type="speculationrules">{"prefetch":[{"source":"list","urls":["/appeal-letter-guide.html","/hospital-financial-assistance.html","/good-faith-estimate-dispute.html","/medical-bill-in-collections.html","/medical-bill-negotiation.html","/medical-bill-payment-plan.html","/how-to-read-an-eob.html","/bill-vs-eob.html","/surprise-bill-rights.html","/how-to-fight-a-medical-bill.html"],"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#start">Skip to the tools</a>
@@ -348,9 +357,9 @@
     <p class="sub">Before any long form, answer this with two numbers. The amount the bill says you owe, and the amount your Explanation of Benefits (EOB) says you owe. If those two numbers do not match, the gap is the first thing to fight, and you should not pay it yet. New to this: an EOB is the statement your insurer sends after a claim, by mail or in their app, listing what they paid and what they say you owe. On Medicare the same document is called a Medicare Summary Notice, and it works here too.</p>
     <div class="grid">
     <label class="check"><input type="checkbox" id="q-noeob"> I do not have my EOB yet, or I cannot find that number</label>
-      <div><label for="q-bill">Amount the bill says you owe ($)</label><input id="q-bill" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
-      <div><label for="q-eob">Amount your EOB says you owe ($)</label><input id="q-eob" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 492"></div>
-      <div><label for="q-billed">Total amount billed, if you know it ($, optional)</label><input id="q-billed" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 5110"></div>
+      <div><label for="q-bill">Amount the bill says you owe ($)</label><input id="q-bill" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945" enterkeyhint="next"></div>
+      <div><label for="q-eob">Amount your EOB says you owe ($)</label><input id="q-eob" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 492" enterkeyhint="next"></div>
+      <div><label for="q-billed">Total amount billed, if you know it ($, optional)</label><input id="q-billed" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 5110" enterkeyhint="next"></div>
     </div>
     <div class="btnrow"><button type="button" onclick="runQuickCheck()">Run the quick check</button></div>
     <div id="q-result" class="result info"></div>
@@ -398,7 +407,7 @@
       </div>
       <div>
         <label for="hh-income">Patient's household income per year, before taxes</label>
-        <input id="hh-income" inputmode="decimal" type="number" min="0" step="100" placeholder="Example: 52000">
+        <input id="hh-income" inputmode="decimal" type="number" min="0" step="100" placeholder="Example: 52000" enterkeyhint="next">
         <p class="small">This number never leaves your device. It is only compared to the federal poverty table. If you are filling this in for a parent or someone else, use their household and their income, not yours.</p>
       </div>
     </div>
@@ -411,7 +420,7 @@
       <div><label for="a-name">Your full name</label><input id="a-name" autocomplete="name" placeholder="Jordan Smith"></div>
       <div><label for="a-hospital">Hospital name</label><input id="a-hospital" placeholder="Example: St. Augustine General"></div>
       <div><label for="a-account">Account or statement number (if you have it)</label><input id="a-account" placeholder="From the bill"></div>
-      <div><label for="a-amount">Bill amount ($)</label><input id="a-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
+      <div><label for="a-amount">Bill amount ($)</label><input id="a-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945" enterkeyhint="next"></div>
     </div>
     <div class="btnrow"><button type="button" onclick="buildAssistLetter()">Draft my assistance request</button> <button type="button" class="secondary" onclick="copyPre('assist-out')">Copy letter</button></div>
     <pre id="assist-out" tabindex="0">Your assistance request letter will appear here.</pre>
@@ -425,12 +434,11 @@
     <div class="grid">
       <div><label for="f-name">Your full name</label><input id="f-name" autocomplete="name" placeholder="Jordan Smith"></div>
       <div><label for="f-insurer">Insurance company</label><input id="f-insurer" placeholder="Example: Blue Cross"></div>
-      <div><label for="f-member">Member ID (optional)</label><input id="f-member" placeholder="From your insurance card"></div>
       <div><label for="f-claim">Claim number or denial reference</label><input id="f-claim" placeholder="From the denial letter"></div>
       <div><label for="f-provider">Doctor or facility</label><input id="f-provider" placeholder="Who provided or ordered the care"></div>
       <div><label for="f-service">Service or treatment denied</label><input id="f-service" placeholder="Example: MRI of the lower back"></div>
-      <div><label for="f-dos">Date of service, or date care was requested</label><input id="f-dos" type="date"></div>
-      <div><label for="f-denial-date">Date on the denial letter</label><input id="f-denial-date" type="date" onchange="calcDeadline()"></div>
+      <div><label for="f-dos">Date of service, or date care was requested</label><input id="f-dos" type="date" enterkeyhint="next"></div>
+      <div><label for="f-denial-date">Date on the denial letter</label><input id="f-denial-date" type="date" onchange="calcDeadline()" enterkeyhint="next"></div>
       <div>
         <label for="f-plan">Plan type</label>
         <select id="f-plan">
@@ -456,10 +464,15 @@
         </select>
       </div>
     </div>
+    <details class="optdetails"><summary>Details that sharpen the letter (optional)</summary>
+    <div class="grid" style="margin-top:10px">
+      <div><label for="f-member">Member ID (optional)</label><input id="f-member" placeholder="From your insurance card"></div>
+    </div>
     <label for="f-facts">Anything specific that supports your case, in your own words (optional)</label>
     <textarea id="f-facts" placeholder="Example: I already tried 8 weeks of physical therapy and my symptoms got worse. My doctor documented this on March 3."></textarea>
     <label for="f-deadline">Deadline on your denial letter (optional)</label>
-    <input id="f-deadline" type="date" onchange="calcDeadline()">
+    <input id="f-deadline" type="date" onchange="calcDeadline()" enterkeyhint="next">
+    </details>
     <div id="deadline-result" class="result warn"></div>
     <div class="btnrow">
       <button type="button" onclick="buildLetter()">Build my appeal packet</button>
@@ -503,12 +516,15 @@
       <div><label for="g-name">Your name (goes on the letter)</label><input id="g-name" autocomplete="name" placeholder="Your full name"></div>
       <div><label for="g-account">Account number from the bill (optional)</label><input id="g-account" placeholder="From the bill"></div>
       <div><label for="g-provider">Provider or facility</label><input id="g-provider" placeholder="Example: North Florida Surgery Center"></div>
-      <div><label for="g-estimate">Good Faith Estimate amount ($)</label><input id="g-estimate" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 1800"></div>
-      <div><label for="g-bill">Final bill amount ($)</label><input id="g-bill" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2650"></div>
-      <div><label for="g-billdate">Date of the first bill</label><input id="g-billdate" type="date"></div>
+      <div><label for="g-estimate">Good Faith Estimate amount ($)</label><input id="g-estimate" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 1800" enterkeyhint="next"></div>
+      <div><label for="g-bill">Final bill amount ($)</label><input id="g-bill" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2650" enterkeyhint="next"></div>
+      <div><label for="g-billdate">Date of the first bill</label><input id="g-billdate" type="date" enterkeyhint="next"></div>
     </div>
+    <details class="optdetails"><summary>Bills from other providers on the same visit (optional)</summary>
     <div id="gfe-extra"></div>
-    <div class="btnrow"><button type="button" onclick="addGFERow()">Add another provider bill</button><button type="button" onclick="runGFE()">Check the gap</button></div>
+    <div class="btnrow"><button type="button" class="secondary" onclick="addGFERow()">Add another provider bill</button></div>
+    </details>
+    <div class="btnrow"><button type="button" onclick="runGFE()">Check the gap</button></div>
     <div id="gfe-result" class="result info"></div>
     <label for="gfe-out" style="margin-top:14px">Your dispute letter (built when a bill clears the $400 test)</label>
     <textarea id="gfe-out" readonly placeholder="Run the check above. If a provider bill clears its estimate by $400 or more, your dispute letter appears here."></textarea>
@@ -527,11 +543,11 @@
     <h3 style="margin-top:18px">Your appeal was denied again: ask for external review</h3>
     <p>After a final internal denial, most private and Marketplace plan members can ask for external review: an independent reviewer who does not work for your plan reads the case, and the decision binds the plan. In a four state study of these reviews, about 46 percent of denials were overturned. Almost nobody files, mostly because nobody tells them the right exists. Under the federal standard you have 4 months from the final denial notice to request it, and some states set shorter windows.</p>
     <div class="grid">
-      <div><label for="x-final-date">Date on the final denial letter</label><input id="x-final-date" type="date"></div>
+      <div><label for="x-final-date">Date on the final denial letter</label><input id="x-final-date" type="date" enterkeyhint="next"></div>
     </div>
     <div class="btnrow"><button type="button" onclick="calcExternal()">Calculate my external review deadline</button></div>
     <div id="x-result" class="result info"></div>
-    <p class="small">How to file and what to send: <a href="https://www.healthcare.gov/appeal-insurance-company-decision/external-review/" target="_blank" rel="noopener">HealthCare.gov external review guide</a>. Send the final denial letter, your internal appeal and everything you attached to it, and your medical records for the service. If your case is a hard medical necessity fight, a free human case manager may beat any template: the Patient Advocate Foundation, 1-800-532-5274, takes denial cases for people with serious or chronic conditions.</p>
+    <p class="small">How to file and what to send: <a href="https://www.healthcare.gov/appeal-insurance-company-decision/external-review/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>HealthCare.gov external review guide</a>. Send the final denial letter, your internal appeal and everything you attached to it, and your medical records for the service. If your case is a hard medical necessity fight, a free human case manager may beat any template: the Patient Advocate Foundation, 1-800-532-5274, takes denial cases for people with serious or chronic conditions.</p>
 
     <h3 style="margin-top:22px">Stuck because you only have a summary bill: request the itemized bill</h3>
     <p>Steps 1 and 4 need the itemized bill with codes, and most people are only ever mailed a summary. You have the right to the full itemized statement. Generate the request, then send it and keep proof.</p>
@@ -547,17 +563,17 @@
     <p>If you owe the money and assistance does not apply, the number is still often negotiable. On negotiable balances, advocates often aim for 30 to 40 percent off for a lump sum paid at once. Amounts set by an insurance contract, like an in network deductible, usually cannot move. Rules: never agree on the first call, ask for the hospital's own zero interest payment plan instead of a medical credit card, and get any agreement in writing before you pay a cent.</p>
     <div class="grid">
       <div><label for="w-kind">What kind of amount is this?</label><select id="w-kind"><option value="" selected>Choose one...</option><option value="negotiable">Self pay, out of network, or not set by a contract</option><option value="contract">In network deductible or coinsurance from my EOB</option><option value="medicare">Medicare, provider accepted assignment</option><option value="medicare-nonassign">Medicare, provider did NOT accept assignment</option></select></div>
-      <div><label for="w-amount">Bill amount you are negotiating ($)</label><input id="w-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
+      <div><label for="w-amount">Bill amount you are negotiating ($)</label><input id="w-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945" enterkeyhint="next"></div>
     </div>
     <div class="btnrow"><button type="button" onclick="buildNegotiation()">Generate the call script</button> <button type="button" class="ghost" onclick="copyPre('negotiation-out')">Copy script</button></div>
     <pre id="negotiation-out" tabindex="0">Your call script will appear here.</pre>
 
     <h3 style="margin-top:22px">Free human help, by problem</h3>
     <ul style="margin:6px 0;padding-left:20px;line-height:1.7">
-      <li><b>Hospital financial assistance paperwork:</b> <a href="https://dollarfor.org/what-we-do/" target="_blank" rel="noopener">Dollar For</a>, a free nonprofit, will fill in the hospital application, submit it, and follow up for you after a short screening.</li>
-      <li><b>Medication copay you cannot afford:</b> <a href="https://totalassist.org/how-totalassist-helps-you/" target="_blank" rel="noopener">TotalAssist</a> runs grants for copays, premiums, and day of treatment charges across many conditions.</li>
-      <li><b>Insurer ignoring deadlines or acting in bad faith:</b> file a free complaint with your state insurance department through the <a href="https://content.naic.org/state-insurance-departments" target="_blank" rel="noopener">NAIC directory</a>. Job based plan problems can also go to the U.S. Department of Labor benefits advisors at 1-866-444-3272.</li>
-      <li><b>Surprise bill nobody will fix:</b> the No Surprises Help Desk, 1-800-985-3059, or <a href="https://www.cms.gov/nosurprises/consumers" target="_blank" rel="noopener">cms.gov/nosurprises</a>.</li>
+      <li><b>Hospital financial assistance paperwork:</b> <a href="https://dollarfor.org/what-we-do/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>Dollar For</a>, a free nonprofit, will fill in the hospital application, submit it, and follow up for you after a short screening.</li>
+      <li><b>Medication copay you cannot afford:</b> <a href="https://totalassist.org/how-totalassist-helps-you/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>TotalAssist</a> runs grants for copays, premiums, and day of treatment charges across many conditions.</li>
+      <li><b>Insurer ignoring deadlines or acting in bad faith:</b> file a free complaint with your state insurance department through the <a href="https://content.naic.org/state-insurance-departments" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>NAIC directory</a>. Job based plan problems can also go to the U.S. Department of Labor benefits advisors at 1-866-444-3272.</li>
+      <li><b>Surprise bill nobody will fix:</b> the No Surprises Help Desk, 1-800-985-3059, or <a href="https://www.cms.gov/nosurprises/consumers" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>cms.gov/nosurprises</a>.</li>
     </ul>
   </section>
 
@@ -567,8 +583,8 @@
     <p class="sub">Run this after the error scan and the assistance check, on whatever amount is left. It gives you an opening offer for a lump sum, a sane monthly number for a payment plan, and the exact call script, including what to say when billing pushes back. One gate first: if this amount is your in network deductible or coinsurance straight off an EOB, that number is set by your insurance contract and the hospital usually cannot discount it. This calculator is for self pay balances, out of network bills, and other amounts not fixed by a contract.</p>
     <div class="grid">
       <div><label for="p-kind">What kind of amount is this?</label><select id="p-kind"><option value="" selected>Choose one...</option><option value="negotiable">Self pay, out of network, or not set by a contract</option><option value="contract">In network deductible or coinsurance from my EOB</option><option value="medicare">Medicare, and the provider accepted assignment</option><option value="medicare-nonassign">Medicare, and the provider did NOT accept assignment</option></select></div>
-      <div><label for="p-amount">Amount left on the bill ($)</label><input id="p-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
-      <div><label for="p-monthly">Most you can pay per month ($)</label><input id="p-monthly" inputmode="decimal" type="number" min="0" step="1" placeholder="Example: 75"></div>
+      <div><label for="p-amount">Amount left on the bill ($)</label><input id="p-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945" enterkeyhint="next"></div>
+      <div><label for="p-monthly">Most you can pay per month ($)</label><input id="p-monthly" inputmode="decimal" type="number" min="0" step="1" placeholder="Example: 75" enterkeyhint="next"></div>
     </div>
     <div class="btnrow"><button type="button" onclick="runPayCalc()">Show my numbers and script</button> <button type="button" class="secondary" onclick="copyPre('pay-out')">Copy script</button></div>
     <div id="pay-result" class="result info"></div>
@@ -580,9 +596,9 @@
     <h2>Real bills. Real horror stories.</h2>
     <p class="sub">Every one of these was reported by a major news outlet, and in each one the first bill turned out not to be the final word. Read them, then run the free scan on your own bill below. It takes about a minute.</p>
     <div class="steps">
-      <div class="horrorcard"><span class="bignum">$540,842</span><b>Fourteen weeks of dialysis.</b><br>Sov Valentine of Montana needed dialysis three days a week. The clinic charged $13,868 per session. Medicare pays about $235 for the same session. His insurer paid $16,242 and the clinic billed him $524,600 for the rest, due in 10 days, with collection notices already going out. After NPR and Kaiser Health News reported the story, the clinic waived the $524,600.<span class="src">Source: <a href="https://www.cfpublic.org/2019-07-22/first-came-kidney-failure-then-there-was-the-540-842-bill-for-dialysis" target="_blank" rel="noopener">NPR and Kaiser Health News, Bill of the Month, July 2019</a>.</span><span class="lesson">The move: never treat a balance bill as final. Push the insurer in writing on why no in network clinic was available, dispute the balance, and escalate. What ended this one was outside pressure once the story went public.</span></div>
-      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. This is the exact setup the federal No Surprises Act now targets for emergency care and for providers you did not choose at an in network facility. One thing has changed since his case: assistant surgeons count as ancillary under the No Surprises rules, and notice and consent can never waive protection for ancillary services. Today, no form could sign away his protection against this bill.<span class="src">Source: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener">The New York Times, September 2014 (republished by PNHP)</a>.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan below flags it.</span></div>
-      <div class="horrorcard"><span class="bignum">$629</span><b>For one Band-Aid.</b><br>A dad in Connecticut took his one year old daughter to the ER after her fingernail was nicked during a trim at home. Staff put on a Band-Aid and sent them home. The bill was $629: $7 for the Band-Aid and $622 for a facility fee, the charge for walking into the ER at all. That one bill pushed Vox to collect more than 1,600 ER bills from readers and publish what hospitals actually charge.<span class="src">Source: <a href="https://www.cjr.org/q_and_a/sarah-kliff-vox.php" target="_blank" rel="noopener">Vox ER bills investigation, 2016 to 2018, via Columbia Journalism Review</a>.</span><span class="lesson">The move: ask for the itemized bill. The summary hides where the money is.</span></div>
+      <div class="horrorcard"><span class="bignum">$540,842</span><b>Fourteen weeks of dialysis.</b><br>Sov Valentine of Montana needed dialysis three days a week. The clinic charged $13,868 per session. Medicare pays about $235 for the same session. His insurer paid $16,242 and the clinic billed him $524,600 for the rest, due in 10 days, with collection notices already going out. After NPR and Kaiser Health News reported the story, the clinic waived the $524,600.<span class="src">Source: <a href="https://www.cfpublic.org/2019-07-22/first-came-kidney-failure-then-there-was-the-540-842-bill-for-dialysis" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>NPR and Kaiser Health News, Bill of the Month, July 2019</a>.</span><span class="lesson">The move: never treat a balance bill as final. Push the insurer in writing on why no in network clinic was available, dispute the balance, and escalate. What ended this one was outside pressure once the story went public.</span></div>
+      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. This is the exact setup the federal No Surprises Act now targets for emergency care and for providers you did not choose at an in network facility. One thing has changed since his case: assistant surgeons count as ancillary under the No Surprises rules, and notice and consent can never waive protection for ancillary services. Today, no form could sign away his protection against this bill.<span class="src">Source: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>The New York Times, September 2014 (republished by PNHP)</a>.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan below flags it.</span></div>
+      <div class="horrorcard"><span class="bignum">$629</span><b>For one Band-Aid.</b><br>A dad in Connecticut took his one year old daughter to the ER after her fingernail was nicked during a trim at home. Staff put on a Band-Aid and sent them home. The bill was $629: $7 for the Band-Aid and $622 for a facility fee, the charge for walking into the ER at all. That one bill pushed Vox to collect more than 1,600 ER bills from readers and publish what hospitals actually charge.<span class="src">Source: <a href="https://www.cjr.org/q_and_a/sarah-kliff-vox.php" target="_blank" rel="noopener"><span class="sr-only"> (opens in a new tab)</span>Vox ER bills investigation, 2016 to 2018, via Columbia Journalism Review</a>.</span><span class="lesson">The move: ask for the itemized bill. The summary hides where the money is.</span></div>
     </div>
     <div class="btnrow"><a href="#errorscan" class="herobtn">Now scan my bill for these errors</a></div>
     <p class="small">Stories are summarized from the reporting linked in each source line. Amounts are the billed amounts reported by those outlets, not amounts the patients ultimately paid.</p>
@@ -593,7 +609,7 @@
     <p class="sub">Save each bill here and mark where it stands, so nothing sits in a drawer forgotten. The list lives only in this browser on this device, the same as everything else on this page. Nothing is uploaded.</p>
     <div class="grid">
       <div><label for="b-provider">Hospital or provider</label><input id="b-provider" placeholder="Example: St. Augustine Imaging"></div>
-      <div><label for="b-amount">Amount the bill asks for ($)</label><input id="b-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
+      <div><label for="b-amount">Amount the bill asks for ($)</label><input id="b-amount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="Example: 2945" enterkeyhint="next"></div>
       <div><label for="b-status">Where this bill stands</label>
         <select id="b-status">
           <option>Just got it</option>
@@ -606,7 +622,7 @@
           <option>Done: paid</option>
           <option>Done: not owed</option>
         </select></div>
-      <div><label for="b-deadline">Deadline to watch (if any)</label><input id="b-deadline" type="date"></div>
+      <div><label for="b-deadline">Deadline to watch (if any)</label><input id="b-deadline" type="date" enterkeyhint="next"></div>
       <div><label for="b-note">Note to yourself (optional)</label><input id="b-note" placeholder="Example: EOB says patient owes 492"></div>
     </div>
     <div class="btnrow"><button type="button" onclick="addBill()">Save this bill</button></div>

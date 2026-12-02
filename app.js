@@ -95,7 +95,7 @@ function showPath(k){
    collections:"<b>Your path: a bill is in collections.</b><br>1. <a href='medical-bill-in-collections.html'>The collections playbook</a>: debt validation first, in writing, before you pay anyone anything.<br>2. <a href='#bills'>My Bills tracker</a>: mark the bill In collections and save its deadline so it lands in your calendar reminders.",
    mismatch:"<b>Your path: the bill and the statement do not match.</b><br>1. <a href='#quickcheck'>60 second check</a>: size the gap with two numbers.<br>2. <a href='#matcher'>Bill vs EOB matcher (Step 4)</a>: find the exact lines behind the gap and get the call script.",
    medicare:"<b>Your path: these are Medicare bills.</b><br>Your EOB is called a <b>Medicare Summary Notice</b>. Everywhere this page says EOB, use that document.<br>1. If the provider accepted Medicare assignment, the Medicare approved amount on the Summary Notice is the ceiling, not a starting point for negotiation. If the bill asks for more than the Notice says you owe, the move is correcting the bill: start with the <a href='#matcher'>matcher in Step 4</a>.<br>2. If money is the problem, ask about <b>Medicare Savings Programs</b>, which can help pay Part B premiums and sometimes more, and your <b>State Health Insurance Assistance Program (SHIP)</b>, which gives free in person Medicare counseling. Medicare Savings Programs are explained at <a href='https://www.medicare.gov' target='_blank' rel='noopener'>medicare.gov</a>, and SHIP counselors are listed at <a href='https://www.shiphelp.org' target='_blank' rel='noopener'>shiphelp.org</a>.<br>3. Denied service? The <a href='#appeal'>Appeal Builder</a> knows the Medicare and Medicare Advantage deadlines.",
-   summary:"<b>Your path: you only have the summary bill.</b><br>Nothing else works well until you have the itemized bill, the long one with line items and codes. Fill in these boxes and copy the request letter. Send it to the billing office listed on your summary bill.<br><br><label>Your full name</label><input id='iz-name' placeholder='Your name'><label>Hospital or provider billing office</label><input id='iz-provider' placeholder='Example: St. Augustine Imaging'><label>Account or statement number (if you have it)</label><input id='iz-account' placeholder='From the summary bill'><div class='btnrow'><button type='button' onclick='buildItemizedTop()'>Generate the request letter</button> <button type='button' class='ghost' onclick=\"copyPre('iz-out')\">Copy letter</button></div><pre id='iz-out'>Your request letter will appear here.</pre>"
+   summary:"<b>Your path: you only have the summary bill.</b><br>Nothing else works well until you have the itemized bill, the long one with line items and codes. Fill in these boxes and copy the request letter. Send it to the billing office listed on your summary bill.<br><br><label for='iz-name'>Your full name</label><input id='iz-name' autocomplete='name' placeholder='Your name'><label for='iz-provider'>Hospital or provider billing office</label><input id='iz-provider' placeholder='Example: St. Augustine Imaging'><label for='iz-account'>Account or statement number (if you have it)</label><input id='iz-account' placeholder='From the summary bill'><div class='btnrow'><button type='button' onclick='buildItemizedTop()'>Generate the request letter</button> <button type='button' class='ghost' onclick=\"copyPre('iz-out')\">Copy letter</button></div><pre id='iz-out' tabindex='0'>Your request letter will appear here.</pre>"
   };
   box.className="result info show"; box.innerHTML=P[k]||"";
   document.querySelectorAll("[data-path]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-path")===k ? "true" : "false"); });
@@ -456,19 +456,18 @@ function addBill(){
   var b=loadBills();
   b.unshift({id:Date.now(), provider:prov||"[Provider]", amount:amt, status:val("b-status")||"Just got it", deadline:val("b-deadline"), note:val("b-note")});
   storeBills(b); renderBills();
+  announce("Bill saved. "+(prov||"A bill")+" is now tracked.");
   document.getElementById("b-provider").value=""; document.getElementById("b-amount").value=""; document.getElementById("b-deadline").value=""; document.getElementById("b-note").value="";
 }
-function setBillStatus(id, st){ var b=loadBills(); for(var i=0;i<b.length;i++){ if(b[i].id===id){ b[i].status=st; } } storeBills(b); renderBills(); }
-function deleteBill(id){ var b=loadBills(); b=b.filter(function(x){ return x.id!==id; }); storeBills(b); renderBills(); }
+function setBillStatus(id, st){ var b=loadBills(); for(var i=0;i<b.length;i++){ if(b[i].id===id){ b[i].status=st; announce('Status updated for '+b[i].provider+' to '+st+'.'); } } storeBills(b); renderBills(); }
+function deleteBill(id){ var b=loadBills(); var gone=b.filter(function(x){ return x.id===id; })[0]; b=b.filter(function(x){ return x.id!==id; }); storeBills(b); renderBills(); if(gone) announce('Removed '+gone.provider+', '+money(gone.amount)+', from your tracker.'); }
 function exportBills(){
-  var blob=new Blob([JSON.stringify(loadBills(),null,2)],{type:"application/json"});
-  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="dueeasy-bills-backup.json";
-  document.body.appendChild(a); a.click(); a.remove();
+  saveBlob(new Blob([JSON.stringify(loadBills(),null,2)],{type:"application/json"}),"dueeasy-bills-backup.json");
 }
 function importBills(input){
   var f=input.files&&input.files[0]; if(!f) return;
   var r=new FileReader();
-  r.onload=function(){ try{ var arr=JSON.parse(r.result); if(!Array.isArray(arr)) throw new Error("bad"); storeBills(arr); renderBills(); alert("Backup restored. Your bills list now matches the file."); }catch(e){ alert("That file could not be read as a DueEasy bills backup."); } input.value=""; };
+  r.onload=function(){ try{ var arr=JSON.parse(r.result); if(!Array.isArray(arr)) throw new Error("bad"); storeBills(arr); renderBills(); announce("Backup restored. Your bills list now matches the file."); }catch(e){ announce("That file could not be read as a DueEasy bills backup."); } input.value=""; };
   r.readAsText(f);
 }
 function eraseBills(){
@@ -655,10 +654,11 @@ function gfeLetter(prov, est, bill, bd, deadline, expired){
 function addGFERow(){
   var wrap=document.getElementById("gfe-extra");
   var n=wrap.querySelectorAll(".gx-row").length+2;
+  var seq=(window.__gxSeq=(window.__gxSeq||1)+1);
   var d=document.createElement("div");
   d.className="grid gx-row";
   d.setAttribute("role","group"); d.setAttribute("aria-label","Provider "+n);
-  d.innerHTML="<div><label for='gx-"+n+"-provider'>Provider "+n+"</label><input id='gx-"+n+"-provider' class='gx-provider' placeholder='Example: Anesthesia group'></div><div><label for='gx-"+n+"-est'>Their estimate ($)</label><input id='gx-"+n+"-est' class='gx-est' type='number' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+n+"-bill'>Their final bill ($)</label><input id='gx-"+n+"-bill' class='gx-bill' type='number' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+n+"-date'>Date of their first bill</label><input id='gx-"+n+"-date' class='gx-date' type='date'></div>";
+  d.innerHTML="<div><label for='gx-"+seq+"-provider'>Provider "+n+"</label><input id='gx-"+seq+"-provider' class='gx-provider' placeholder='Example: Anesthesia group'></div><div><label for='gx-"+seq+"-est'>Their estimate ($)</label><input id='gx-"+seq+"-est' class='gx-est' type='number' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+seq+"-bill'>Their final bill ($)</label><input id='gx-"+seq+"-bill' class='gx-bill' type='number' inputmode='decimal' min='0' step='0.01'></div><div><label for='gx-"+seq+"-date'>Date of their first bill</label><input id='gx-"+seq+"-date' class='gx-date' type='date'></div>";
   d.innerHTML+="<div><label>&nbsp;</label><button type='button' class='ghost' aria-label='Remove provider "+n+" bill' onclick='this.parentNode.parentNode.remove()'>Remove this bill</button></div>";
   wrap.appendChild(d);
 }
@@ -758,6 +758,7 @@ function buildPacket(){
     box.className="result info show"; box.innerHTML="<b>Your browser blocked the print window,</b> so the packet was downloaded as a file instead. Open it and print, or save it as a PDF from the print screen.";
     return;
   }
+  announce("Your action packet opened in a new tab. Print it, or save it as a PDF from the print dialog.");
   w.document.open(); w.document.write(doc); w.document.close();
   w.focus();
   setTimeout(function(){ try{ w.print(); }catch(e){} }, 350);
@@ -837,5 +838,26 @@ var medObserver=new MutationObserver(function(muts){
 });
 medObserver.observe(document.body,{childList:true,subtree:true});
 try{ if(localStorage.getItem("dueeasyMedMode")==="1"){ medApply(); var mb=document.getElementById("med-toggle"); if(mb) mb.setAttribute("aria-pressed","true"); } }catch(e){}
+try{ if(localStorage.getItem("dueeasy-nocount")==="1"){ var cb=document.getElementById("count-toggle"); if(cb){ cb.setAttribute("aria-pressed","true"); cb.textContent="Counting off from your next page load. Tap to turn it back on"; } } }catch(e){}
 try{ if(localStorage.getItem("dueeasy-nocount")==="1"){ var _ct=document.getElementById("count-toggle"); if(_ct) _ct.textContent="Counting is off. Tap to turn it back on"; } }catch(e){}
 renderResume();
+
+function announceResult(boxId){
+  var b=document.getElementById(boxId); if(!b) return;
+  var t=(b.textContent||"").replace(/\s+/g," ").trim();
+  if(t) announce(t.slice(0,140));
+}
+var runQuickCheckCore=runQuickCheck;
+runQuickCheck=function(){ runQuickCheckCore(); announceResult("q-result"); };
+var runErrorScanCore=runErrorScan;
+runErrorScan=function(){ runErrorScanCore(); announceResult("scan-result"); };
+var runAssistanceCore=runAssistance;
+runAssistance=function(){ runAssistanceCore(); announceResult("assistance-result"); };
+var runGFECore=runGFE;
+runGFE=function(){ runGFECore(); announceResult("gfe-result"); };
+var buildNegotiationCore=buildNegotiation;
+buildNegotiation=function(){ buildNegotiationCore(); var o=document.getElementById("negotiation-out"); if(o&&o.textContent) announce("Your call script is ready below."); };
+var calcExternalCore=calcExternal;
+calcExternal=function(){ calcExternalCore(); announceResult("x-result"); };
+var runTriageCore=runTriage;
+runTriage=function(){ runTriageCore(); announceResult("triage-result"); };
