@@ -752,9 +752,13 @@ function buildPacket(){
   }
   countEvent("action-packet");
   var today=new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
-  var doc="<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>DueEasy Action Packet</title><style>body{font-family:Georgia,serif;max-width:720px;margin:32px auto;padding:0 20px;color:#1c2b33;line-height:1.55}h1{font-size:26px}h2{font-size:18px;margin-top:28px;border-bottom:1.5px solid #0a5e5d;padding-bottom:4px}pre{white-space:pre-wrap;font-family:inherit;font-size:16px}.small{color:#5a6d76;font-size:13px}</style></head><body>"
-    +"<h1>DueEasy Action Packet</h1><p class='small'>Built "+today+" at dueeasy.com. General information only, not legal or medical advice. Your denial letter and plan documents control your exact rights and deadlines. Keep a copy of everything you send, and send appeals in a way that gives you proof of delivery.</p>"
+  var dlEntries=Object.keys(PACKET_DEADLINES).map(function(k){ return {label:k, iso:PACKET_DEADLINES[k].iso, text:PACKET_DEADLINES[k].text}; }).filter(function(e){ return e.iso; }).sort(function(a,b){ return a.iso<b.iso?-1:1; });
+  var dlBox=dlEntries.length?("<div class='deadlines'><h2>Your deadlines</h2>"+dlEntries.map(function(e){ return "<p style='margin:4px 0'><b>"+e.label+":</b> "+e.text+"</p>"; }).join("")+"<p class='small'>Estimates from the dates you entered. Your letters and plan documents control.</p></div>"):"";
+  var doc="<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>DueEasy Action Packet</title><style>body{font-family:Georgia,serif;max-width:720px;margin:32px auto;padding:0 20px;color:#1c2b33;line-height:1.55}h1{font-size:26px}h2{font-size:18px;margin-top:28px;border-bottom:1.5px solid #0a5e5d;padding-bottom:4px}pre{white-space:pre-wrap;font-family:inherit;font-size:16px}.small{color:#5a6d76;font-size:13px}.banner{background:#063f3e;color:#fff;padding:18px 22px;border-radius:10px;margin-bottom:18px}.banner h1{margin:0;color:#fff}.banner p{margin:4px 0 0;color:#cfe8e4}.deadlines{border:2px solid #0a5e5d;border-radius:10px;padding:12px 18px;margin:0 0 18px}.deadlines h2{border:none;margin:0 0 6px}.referral{page-break-before:always;border:2px solid #0a5e5d;border-radius:10px;padding:22px;margin-top:30px}</style></head><body>"
+    +"<div class='banner'><h1>DueEasy Action Packet</h1><p>Free bill checks, letters, and deadlines from dueeasy.com</p></div>"+dlBox+"<p class='small'>Built "+today+" at dueeasy.com. General information only, not legal or medical advice. Your denial letter and plan documents control your exact rights and deadlines. Keep a copy of everything you send, and send appeals in a way that gives you proof of delivery.</p>"
     +parts.join("")
+    +"<h2>Before you mail anything</h2><p>[ ] Keep a copy of everything you send.<br>[ ] Send appeals in a way that gives you proof of delivery.<br>[ ] Put every deadline in your calendar, or download the reminder files from the tools.<br>[ ] Note each call: date, name, and what was promised.</p>"
+    +"<div class='referral'><h2 style='border:none;margin-top:0'>Know someone else fighting a medical bill?</h2><p>DueEasy is free, needs no account, and never sees the bill: every check runs in the visitor's own browser. Send them the address below, or hand them this page.</p><p style='font-size:24px;font-weight:bold;color:#0a5e5d'>dueeasy.com</p></div>"
     +"</body></html>";
   if(window.MED_ON){ doc=doc.replace(/\bEOB\b/g,"Medicare Summary Notice"); }
   var w=window.open("","_blank");
@@ -1142,3 +1146,26 @@ var addBillCore66=addBill;
 addBill=function(){ addBillCore66(); countEvent("bill-saved"); };
 var buildPacketCore66=buildPacket;
 buildPacket=function(){ buildPacketCore66(); addShareRow(document.getElementById("packet-result"), "This free tool builds one printable packet from a medical bill fight: letters, deadlines, and a checklist.", "https://dueeasy.com/#packet"); };
+
+// v6.7: path mode. The chosen path becomes the page: its steps pinned in a
+// bar under the nav, everything else one tap away behind Show everything.
+var PATH_LABELS={"#assistance":"Get it written off","#errorscan":"Error scan","#paycalc":"What to pay","#quickcheck":"60 second check","#appeal":"Appeal builder","#packet":"Action packet","#gfe":"Estimate checker","#bills":"My Bills tracker","#matcher":"Bill vs EOB matcher","#decoder":"Denial decoder"};
+function enterPathMode(k){
+  var steps=PATH_STEPS[k]||[]; if(!steps.length) return;
+  document.querySelectorAll("main section").forEach(function(s){ s.classList.remove("pathsec"); });
+  steps.forEach(function(sel){ var el=document.querySelector(sel); var sec=el?(el.closest("section")||el):null; if(sec) sec.classList.add("pathsec"); });
+  var chips=document.getElementById("pathbar-chips");
+  if(chips){ chips.innerHTML=steps.map(function(sel,i){ return "<a href='"+sel+"'>Step "+(i+1)+": "+(PATH_LABELS[sel]||sel.slice(1))+"</a>"; }).join(" "); }
+  document.body.classList.add("inpath");
+}
+function exitPathMode(){ document.body.classList.remove("inpath"); document.querySelectorAll("main section.pathsec").forEach(function(s){ s.classList.remove("pathsec"); }); announce("Showing the whole page again."); }
+var showPathCore67=showPath;
+showPath=function(k){ showPathCore67(k); enterPathMode(k); };
+function printLetterOnly(){
+  var t=letterText();
+  if(!t || t.indexOf("will appear here")>=0){ announce("Build your letter first, then print it."); return; }
+  var w=window.open("","_blank"); if(!w){ announce("Your browser blocked the print window."); return; }
+  var doc="<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Appeal letter</title><style>body{font-family:Georgia,serif;max-width:720px;margin:32px auto;padding:0 20px;color:#1c2b33;line-height:1.55}pre{white-space:pre-wrap;font-family:inherit;font-size:16px}</style></head><body><pre>"+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre></body></html>";
+  w.document.open(); w.document.write(doc); w.document.close(); w.focus();
+  setTimeout(function(){ try{ w.print(); }catch(e){} }, 350);
+}

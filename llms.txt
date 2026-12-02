@@ -38,3 +38,4 @@ Spanish version: https://dueeasy.com/es.html (the full tool flow in Spanish; gen
 - Sued for a medical bill (https://dueeasy.com/sued-for-a-medical-bill.html): what to do first when served with court papers over a medical bill, starting with the answer deadline.
 - Itemized bill request (https://dueeasy.com/itemized-bill-request.html): a generator for the letter that gets the full itemized statement from a billing office.
 - External review deadline (https://dueeasy.com/external-review-deadline.html): calculates the 4 month federal external review deadline after a final denial.
+- Terms of use (https://dueeasy.com/terms.html) and accessibility statement (https://dueeasy.com/accessibility.html). Spanish privacy policy: https://dueeasy.com/privacidad.html

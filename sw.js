@@ -3,7 +3,7 @@
    static files are stale-while-revalidate so a new release reaches
    returning visitors without a manual cache bump for every asset.
    Nothing about the visitor is stored or sent. */
-var CACHE = "dueeasy-v66";
+var CACHE = "dueeasy-v67";
 var CORE = ["/", "/index.html", "/app.js", "/es.html","/external-review-deadline.html","/itemized-bill-request.html","/sued-for-a-medical-bill.html","/denial-code-decoder.html", "/app-es.js", "/count.js", "/manifest.webmanifest",
   "/favicon-192.png", "/favicon-512.png", "/favicon.ico", "/apple-touch-icon.png",
   "/icon-maskable-512.png"];
@@ -11,7 +11,7 @@ var GUIDES = ["/appeal-letter-guide.html", "/hospital-financial-assistance.html"
   "/good-faith-estimate-dispute.html", "/medical-bill-in-collections.html",
   "/medical-bill-negotiation.html", "/medical-bill-payment-plan.html",
   "/how-to-read-an-eob.html", "/bill-vs-eob.html", "/surprise-bill-rights.html",
-  "/how-to-fight-a-medical-bill.html", "/privacy.html"];
+  "/how-to-fight-a-medical-bill.html", "/privacy.html","/privacidad.html","/accessibility.html","/terms.html"];
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){
     return c.addAll(CORE).then(function(){

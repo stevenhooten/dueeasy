@@ -287,6 +287,13 @@ a.btnlink-ghost{display:inline-flex;align-items:center;min-height:48px;padding:1
 .emptybox{border:1.5px dashed #9fc6c1;border-radius:14px;padding:18px;background:#f7fbfa}
 .emptybox b{font-size:16px;color:var(--teal-deep)}
 input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e97}
+
+#pathbar{display:none;background:#052e2d;color:#fff;padding:9px 0}
+body.inpath #pathbar{display:block}
+#pathbar .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#pathbar a{color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 12px;text-decoration:none;font-size:14px;font-weight:600}
+#pathbar .ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);margin-left:auto}
+body.inpath main section:not(.pathsec):not(#start){display:none}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"DueEasy","author":{"@type":"Person","name":"Steve Hooten","jobTitle":"Clinical bill review manager","url":"https://dueeasy.com/#about"},"publisher":{"@type":"Organization","name":"PlannedAndPaid","url":"https://dueeasy.com/"},"url":"https://dueeasy.com/","applicationCategory":"HealthApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Herramientas gratuitas en su navegador para revisar una factura médica antes de pagarla: cartas de apelación con los plazos de su plan, revisión de ayuda financiera del hospital con las guías federales de pobreza de 2026, comparación de su factura con su EOB, revisión de su Estimación de Buena Fe, plazos de revisión externa y un registro de facturas. Sin cuenta; todo se procesa en su dispositivo."}
@@ -333,6 +340,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
   </div>
 </header>
 
+<div id="pathbar" class="no-print"><div class="wrap"><b>Su ruta:</b> <span id="pathbar-chips"></span><button type="button" class="ghost" onclick="exitPathMode()">Mostrar todo</button></div></div>
 <main class="wrap">
 
       <div class="chapter" aria-hidden="true"><b>Empezar</b><span>elegir su situación, buscar errores</span></div>
@@ -561,7 +569,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{border-color:#718e9
     <div class="btnrow">
       <button type="button" class="ghost" onclick="copyLetter()">Copiar la carta</button>
       <button type="button" class="secondary" onclick="downloadLetter()">Descargar la carta (.txt)</button>
-      <button type="button" class="ghost" onclick="window.print()">Imprimir</button>
+      <button type="button" class="ghost" onclick="printLetterOnly()">Imprimir</button>
     </div>
     <p class="small" style="margin-top:12px">Privacidad: esta página guarda información solo en su propio navegador si toca Guardar en este dispositivo. No se sube nada. Borrar todo elimina la copia guardada. Si su aseguradora sigue diciendo que no después de su apelación interna, por lo general tiene derecho a una revisión externa por parte de un revisor independiente, y la decisión del revisor obliga al plan. Según la norma federal, tiene 4 meses desde el aviso de denegación final para pedirla, y algunos estados tienen plazos más cortos, así que no conviene dejar pasar una denegación final. Su carta de denegación y el departamento de seguros de su estado pueden indicarle cómo presentarla. La línea de ayuda No Surprises Help Desk es <a href="tel:+18009853059">1-800-985-3059</a>.</p>
     <p class="small"><b>¿Caso urgente?</b> Si esperar pudiera dañar gravemente su salud, pida una apelación acelerada y explique por qué por escrito. Los planes privados deben decidir las apelaciones urgentes lo antes posible, a más tardar en 72 horas, y la revisión externa acelerada existe bajo las mismas normas federales (45 CFR 147.136). Los planes Medicare Advantage deben decidir las reconsideraciones aceleradas dentro de 72 horas cuando una demora pudiera poner en peligro la salud.</p>
@@ -822,7 +830,7 @@ function copyDueEasyLink(btn){
 </section>
 </main>
 <footer>
-  <div class="wrap">DueEasy. Solo información general, no es asesoría legal ni médica. Las reglas y fechas límite varían según el plan y el estado. Verifique las suyas con su carta de negación y los documentos de su plan. <a href="privacy.html" style="color:#0a5e5d">Política de privacidad</a> · <a href="#about" style="color:#0a5e5d">Acerca de</a>: nada de lo que escribe se envía a ningún lado. Contamos las visitas y el uso de funciones de forma anónima, solo conteos, nunca el contenido.</div>
+  <div class="wrap">DueEasy. Solo información general, no es asesoría legal ni médica. Las reglas y fechas límite varían según el plan y el estado. Verifique las suyas con su carta de negación y los documentos de su plan. <a href="privacidad.html" style="color:#0a5e5d">Política de privacidad</a> · <a href="#about" style="color:#0a5e5d">Acerca de</a>: nada de lo que escribe se envía a ningún lado. Contamos las visitas y el uso de funciones con conteos anónimos, nunca el contenido. <a href="terms.html" style="color:#0a5e5d">Términos</a> · <a href="accessibility.html" style="color:#0a5e5d">Accesibilidad</a> (en inglés).</div>
 </footer>
 
 <script src="app-es.js" defer></script>
