@@ -185,7 +185,7 @@
   <a href="#paycalc">What Should I Pay?</a>
   <a href="#gfe">Over Your Estimate?</a>
   <a href="#appeal">Appeal Builder</a>
-  <a href="#matcher">Bill vs EOB</a>
+  <a href="#matcher">Bill vs insurance statement</a>
   <a href="#bills">My Bills</a>
   <a href="medical-bill-in-collections.html">Collections</a>
   <a href="#guides">Guides</a>
@@ -206,6 +206,7 @@
     </div>
     <div class="herocta">
       <a href="#errorscan"><button type="button" class="herobtn">Scan my bill for errors, free</button></a>
+      <a href="#gfe"><button type="button" class="herobtn">No insurance? Bill over your estimate?</button></a>
       <button type="button" class="herobtn" onclick="loadSample()">Watch a sample bill get checked</button>
       <a class="herolink" href="#quickcheck">or run the 60 second check on your own bill</a>
       <span class="heronote">The sample is Jordan Smith, a denied MRI claim. One tap runs the whole appeal flow, nothing to type. One anonymous counter counts page views and feature clicks only. It never receives anything you type.</span>
@@ -225,13 +226,27 @@
 
 <main class="wrap">
 
+  <section id="start">
+    <h2>Start here: what are you dealing with?</h2>
+    <p class="sub">Pick your situation. You get one short path, in order, instead of nine tools at once. Everything else stays on the page below for when you want it.</p>
+    <div class="btnrow">
+      <button type="button" onclick="showPath('afford')">I cannot afford this bill</button>
+      <button type="button" onclick="showPath('denied')">My claim was denied</button>
+      <button type="button" onclick="showPath('estimate')">No insurance, bill over my estimate</button>
+      <button type="button" onclick="showPath('collections')">A bill is in collections</button>
+      <button type="button" onclick="showPath('mismatch')">Bill and statement do not match</button>
+      <button type="button" onclick="showPath('medicare')">These are Medicare bills</button>
+    </div>
+    <div id="path-result" class="result info"></div>
+  </section>
+
   <section id="horror">
     <h2>Real bills. Real horror stories.</h2>
     <p class="sub">Every one of these was reported by a major news outlet, and in each one the first bill turned out not to be the final word. Read them, then run the free scan on your own bill below. It takes about a minute.</p>
     <div class="steps">
       <div class="horrorcard"><span class="bignum">$540,842</span><b>Fourteen weeks of dialysis.</b><br>Sov Valentine of Montana needed dialysis three days a week. The clinic charged $13,868 per session. Medicare pays about $235 for the same session. His insurer paid $16,242 and the clinic billed him $524,600 for the rest, due in 10 days, with collection notices already going out. After NPR and Kaiser Health News reported the story, the clinic waived the $524,600.<span class="src">Source: <a href="https://www.cfpublic.org/2019-07-22/first-came-kidney-failure-then-there-was-the-540-842-bill-for-dialysis" target="_blank" rel="noopener">NPR and Kaiser Health News, Bill of the Month, July 2019</a>.</span><span class="lesson">The move: never treat a balance bill as final. Push the insurer in writing on why no in network clinic was available, dispute the balance, and escalate. What ended this one was outside pressure once the story went public.</span></div>
-      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. This is the exact setup the federal No Surprises Act now targets for emergency care and for providers you did not choose at an in network facility. One thing has changed since his case: assistant surgeons count as ancillary under the No Surprises rules, and notice and consent can never waive protection for ancillary services. Today, no form could sign away his protection against this bill.<span class="src">Source: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener">The New York Times, September 2014</a>.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan below flags it.</span></div>
-      <div class="horrorcard"><span class="bignum">$629</span><b>For one Band-Aid.</b><br>A dad in Connecticut took his one year old daughter to the ER after her fingernail was nicked during a trim at home. Staff put on a Band-Aid and sent them home. The bill was $629: $7 for the Band-Aid and $622 for a facility fee, the charge for walking into the ER at all. That one bill pushed Vox to collect more than 1,600 ER bills from readers and publish what hospitals actually charge.<span class="src">Source: <a href="https://www.cjr.org/q_and_a/sarah-kliff-vox.php" target="_blank" rel="noopener">Vox ER bills investigation, 2016 to 2018</a>.</span><span class="lesson">The move: ask for the itemized bill. The summary hides where the money is.</span></div>
+      <div class="horrorcard"><span class="bignum">$117,000</span><b>From a surgeon he never met.</b><br>Peter Drier had neck surgery in New York. His own surgeon accepted about $6,200 from his insurance. Then a second bill arrived: about $117,000 from an assistant surgeon he did not recall meeting, who was out of network. He had no choice in who assisted and no way to negotiate. This is the exact setup the federal No Surprises Act now targets for emergency care and for providers you did not choose at an in network facility. One thing has changed since his case: assistant surgeons count as ancillary under the No Surprises rules, and notice and consent can never waive protection for ancillary services. Today, no form could sign away his protection against this bill.<span class="src">Source: <a href="https://pnhp.org/news/outrageous-out-of-network-billings/" target="_blank" rel="noopener">The New York Times, September 2014 (republished by PNHP)</a>.</span><span class="lesson">The move: a provider you did not choose is a red flag. The scan below flags it.</span></div>
+      <div class="horrorcard"><span class="bignum">$629</span><b>For one Band-Aid.</b><br>A dad in Connecticut took his one year old daughter to the ER after her fingernail was nicked during a trim at home. Staff put on a Band-Aid and sent them home. The bill was $629: $7 for the Band-Aid and $622 for a facility fee, the charge for walking into the ER at all. That one bill pushed Vox to collect more than 1,600 ER bills from readers and publish what hospitals actually charge.<span class="src">Source: <a href="https://www.cjr.org/q_and_a/sarah-kliff-vox.php" target="_blank" rel="noopener">Vox ER bills investigation, 2016 to 2018, via Columbia Journalism Review</a>.</span><span class="lesson">The move: ask for the itemized bill. The summary hides where the money is.</span></div>
     </div>
     <div class="btnrow"><a href="#errorscan"><button type="button">Now scan my bill for these errors</button></a></div>
     <p class="small">Stories are summarized from the reporting linked in each source line. Amounts are the billed amounts reported by those outlets, not amounts the patients ultimately paid.</p>
@@ -240,6 +255,7 @@
   <section id="errorscan">
     <h2>Bill Error Scan: is this bill even right?</h2>
     <p class="sub">Grab the itemized bill (the long one with line items, not the summary) and check anything you see. No itemized bill yet? Check what you can, and use Step 6 below to request one in writing. This scan runs on your device. Nothing is uploaded.</p>
+    <p class="small">New to this: an EOB is the statement your insurer sends after a claim, by mail or in their app, listing what they paid and what they say you owe. On Medicare the same document is called a Medicare Summary Notice.</p>
     <label class="check"><input type="checkbox" id="e-dup"> The same service, test, or item appears more than once</label>
     <label class="check"><input type="checkbox" id="e-never"> There is a service, test, or supply on the bill that I never received</label>
     <label class="check"><input type="checkbox" id="e-qty"> A quantity looks wrong, like 10 of something when I got 1</label>
@@ -254,19 +270,6 @@
     <div class="btnrow" id="scan-copyrow" style="display:none"><button type="button" class="secondary" onclick="copyPre('scan-out')">Copy my dispute summary</button></div>
   </section>
 
-  <section id="paycalc">
-    <h2>What should I actually pay?</h2>
-    <p class="sub">Run this after the error scan and the assistance check, on whatever amount is left. It gives you an opening offer for a lump sum, a sane monthly number for a payment plan, and the exact call script, including what to say when billing pushes back. One gate first: if this amount is your in network deductible or coinsurance straight off an EOB, that number is set by your insurance contract and the hospital usually cannot discount it. This calculator is for self pay balances, out of network bills, and other amounts not fixed by a contract.</p>
-    <div class="grid">
-      <div><label for="p-kind">What kind of amount is this?</label><select id="p-kind"><option value="negotiable">Self pay, out of network, or not set by a contract</option><option value="contract">In network deductible or coinsurance from my EOB</option></select></div>
-      <div><label for="p-amount">Amount left on the bill ($)</label><input id="p-amount" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
-      <div><label for="p-monthly">Most you can pay per month ($)</label><input id="p-monthly" type="number" min="0" step="1" placeholder="Example: 75"></div>
-    </div>
-    <div class="btnrow"><button type="button" onclick="runPayCalc()">Show my numbers and script</button> <button type="button" class="secondary" onclick="copyPre('pay-out')">Copy script</button></div>
-    <div id="pay-result" class="result info"></div>
-    <pre id="pay-out">Your numbers and call script will appear here.</pre>
-    <p class="small">Ground rules baked into the script: never agree on the first call, ask for the hospital's own zero interest plan instead of a medical credit card, and get any deal in writing before you pay anything.</p>
-  </section>
 
 
   <section id="tools">
@@ -301,11 +304,11 @@
     <h2>Start here: the 60 second check</h2>
     <p class="sub">Before any long form, answer this with two numbers. The amount the bill says you owe, and the amount your Explanation of Benefits (EOB) says you owe. If those two numbers do not match, the gap is the first thing to fight, and you should not pay it yet. New to this: an EOB is the statement your insurer sends after a claim, by mail or in their app, listing what they paid and what they say you owe. On Medicare the same document is called a Medicare Summary Notice, and it works here too.</p>
     <div class="grid">
+    <label class="check"><input type="checkbox" id="q-noeob"> I do not have my EOB yet, or I cannot find that number</label>
       <div><label for="q-bill">Amount the bill says you owe ($)</label><input id="q-bill" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
       <div><label for="q-eob">Amount your EOB says you owe ($)</label><input id="q-eob" type="number" min="0" step="0.01" placeholder="Example: 492"></div>
       <div><label for="q-billed">Total amount billed, if you know it ($, optional)</label><input id="q-billed" type="number" min="0" step="0.01" placeholder="Example: 5110"></div>
     </div>
-    <label class="check"><input type="checkbox" id="q-noeob"> I do not have my EOB yet, or I cannot find that number</label>
     <div class="btnrow"><button type="button" onclick="runQuickCheck()">Run the quick check</button></div>
     <div id="q-result" class="result info"></div>
     <p class="small">Nothing is uploaded. This runs in your browser, like everything else on this page.</p>
@@ -344,14 +347,15 @@
       <div>
         <label for="hh-size">People in your household</label>
         <select id="hh-size">
-          <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-          <option value="4" selected>4</option><option value="5">5</option><option value="6">6</option>
+          <option value="1" selected>1</option><option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
           <option value="7">7</option><option value="8">8</option><option value="9">9 or more</option>
         </select>
       </div>
       <div>
         <label for="hh-income">Household income per year, before taxes</label>
         <input id="hh-income" type="number" min="0" step="100" placeholder="Example: 52000">
+        <p class="small">This number never leaves your device. It is only compared to the federal poverty table.</p>
       </div>
     </div>
     <div class="btnrow"><button type="button" onclick="runAssistance()">Check my range</button></div>
@@ -376,7 +380,7 @@
     <div class="grid">
       <div><label for="f-name">Your full name</label><input id="f-name" placeholder="Jordan Smith"></div>
       <div><label for="f-insurer">Insurance company</label><input id="f-insurer" placeholder="Example: Blue Cross"></div>
-      <div><label for="f-member">Member ID</label><input id="f-member" placeholder="From your insurance card"></div>
+      <div><label for="f-member">Member ID (optional)</label><input id="f-member" placeholder="From your insurance card"></div>
       <div><label for="f-claim">Claim number or denial reference</label><input id="f-claim" placeholder="From the denial letter"></div>
       <div><label for="f-provider">Doctor or facility</label><input id="f-provider" placeholder="Who provided or ordered the care"></div>
       <div><label for="f-service">Service or treatment denied</label><input id="f-service" placeholder="Example: MRI of the lower back"></div>
@@ -444,7 +448,7 @@
   </section>
 
   <section id="gfe">
-    <h2>Step 5: Good Faith Estimate checker</h2>
+    <h2>Step 5: Bill higher than your estimate? (Good Faith Estimate check)</h2>
     <p class="sub">For patients with no insurance, or who chose to pay for themselves. If your final bill from a provider is at least $400 more than that provider's written Good Faith Estimate, federal rules generally let you dispute the bill through the patient provider dispute process, within 120 days of the first bill. Keep both documents, they are the whole case. The $400 test applies per provider, against that provider's own estimate. If your care came on separate facility, surgeon, and anesthesia bills, run each bill separately here.</p>
     <div class="grid">
       <div><label for="g-provider">Provider or facility</label><input id="g-provider" placeholder="Example: North Florida Surgery Center"></div>
@@ -452,8 +456,12 @@
       <div><label for="g-bill">Final bill amount ($)</label><input id="g-bill" type="number" min="0" step="0.01" placeholder="Example: 2650"></div>
       <div><label for="g-billdate">Date of the first bill</label><input id="g-billdate" type="date"></div>
     </div>
-    <div class="btnrow"><button type="button" onclick="runGFE()">Check the gap</button></div>
+    <div id="gfe-extra"></div>
+    <div class="btnrow"><button type="button" onclick="addGFERow()">Add another provider bill</button><button type="button" onclick="runGFE()">Check the gap</button></div>
     <div id="gfe-result" class="result info"></div>
+    <label for="gfe-out" style="margin-top:14px">Your dispute letter (built when a bill clears the $400 test)</label>
+    <textarea id="gfe-out" readonly placeholder="Run the check above. If a provider bill clears its estimate by $400 or more, your dispute letter appears here."></textarea>
+    <div class="btnrow"><button type="button" onclick="copyPre('gfe-out')">Copy the letter</button></div>
   </section>
 
   <section class="card" id="wall">
@@ -496,6 +504,20 @@
     </ul>
   </section>
 
+  <section id="paycalc">
+    <h2>What should I actually pay?</h2>
+    <p class="sub">Run this after the error scan and the assistance check, on whatever amount is left. It gives you an opening offer for a lump sum, a sane monthly number for a payment plan, and the exact call script, including what to say when billing pushes back. One gate first: if this amount is your in network deductible or coinsurance straight off an EOB, that number is set by your insurance contract and the hospital usually cannot discount it. This calculator is for self pay balances, out of network bills, and other amounts not fixed by a contract.</p>
+    <div class="grid">
+      <div><label for="p-kind">What kind of amount is this?</label><select id="p-kind"><option value="negotiable">Self pay, out of network, or not set by a contract</option><option value="contract">In network deductible or coinsurance from my EOB</option><option value="medicare">Medicare, and the provider accepted assignment</option></select></div>
+      <div><label for="p-amount">Amount left on the bill ($)</label><input id="p-amount" type="number" min="0" step="0.01" placeholder="Example: 2945"></div>
+      <div><label for="p-monthly">Most you can pay per month ($)</label><input id="p-monthly" type="number" min="0" step="1" placeholder="Example: 75"></div>
+    </div>
+    <div class="btnrow"><button type="button" onclick="runPayCalc()">Show my numbers and script</button> <button type="button" class="secondary" onclick="copyPre('pay-out')">Copy script</button></div>
+    <div id="pay-result" class="result info"></div>
+    <pre id="pay-out">Your numbers and call script will appear here.</pre>
+    <p class="small">Ground rules baked into the script: never agree on the first call, ask for the hospital's own zero interest plan instead of a medical credit card, and get any deal in writing before you pay anything.</p>
+  </section>
+
   <section class="card" id="bills">
     <h2>My bills tracker</h2>
     <p class="sub">Save each bill here and mark where it stands, so nothing sits in a drawer forgotten. The list lives only in this browser on this device, the same as everything else on this page. Nothing is uploaded.</p>
@@ -532,6 +554,13 @@
     </div>
     <div id="packet-result" class="result info"></div>
     <p class="small">The calendar file adds each deadline you calculated on this visit as an all day event, with reminders 7 days and 1 day before. Import it into Google Calendar, Apple Calendar, or Outlook and the date cannot sit in a drawer forgotten.</p>
+  </section>
+
+  <section class="card" id="about">
+    <h2>Who runs DueEasy</h2>
+    <p class="sub">DueEasy is run by a person, not a company. Steve Hooten built it through PlannedAndPaid, his small online shop. His day job is managing a clinical bill review team in healthcare payment integrity, which means reading hospital bills line by line and arguing about what should actually be owed. He built the tool he wished patients had on the other side of those calls.</p>
+    <p class="sub">Why is it free? The tools cost almost nothing to run, they hold no data to sell, and there are no ads. This information should not sit behind a paywall.</p>
+    <p class="sub">Found a wrong deadline or a stale rule? That matters more than anything else here. Report it through the feedback form below and it gets fixed first.</p>
   </section>
 
   <section class="card" id="feedback">
@@ -581,7 +610,7 @@ function copyDueEasyLink(btn){
 </ul>
 </section>
 <footer>
-  <div class="wrap">DueEasy. General information only, not legal or medical advice. Rules and deadlines vary by plan and state. Verify yours against your denial letter and plan documents. <a href="privacy.html" style="color:#0a5e5d">Privacy policy</a>: nothing you type is sent anywhere. We count visits and feature use anonymously, counts only, never content.</div>
+  <div class="wrap">DueEasy. General information only, not legal or medical advice. Rules and deadlines vary by plan and state. Verify yours against your denial letter and plan documents. <a href="privacy.html" style="color:#0a5e5d">Privacy policy</a> · <a href="#about" style="color:#0a5e5d">About</a>: nothing you type is sent anywhere. We count visits and feature use anonymously, counts only, never content.</div>
 </footer>
 
 <script>
@@ -621,6 +650,18 @@ var QUICK_VERDICT="";
 var PACKET_DEADLINES={};
 function toISODate(d){ var m=("0"+(d.getMonth()+1)).slice(-2); var day=("0"+d.getDate()).slice(-2); return d.getFullYear()+"-"+m+"-"+day; }
 function setDeadline(d,label){ try{ PACKET_DEADLINES[label]={iso:toISODate(d), text:d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}; }catch(e){} }
+function showPath(k){
+  var box=document.getElementById("path-result");
+  var P={
+   afford:"<b>Your path: I cannot afford this bill.</b><br>1. <a href='#assistance'>Get It Written Off check (Step 2)</a>: see if the hospital has to discount or forgive it, and get the request letter.<br>2. <a href='#errorscan'>Bill Error Scan</a>: knock out any charges that should not be there.<br>3. <a href='#paycalc'>What Should I Pay?</a>: on what is left, get a starting ask and the exact call script.<br>Run them in that order. Each one takes a few minutes.",
+   denied:"<b>Your path: my claim was denied.</b><br>1. <a href='#quickcheck'>60 second check</a>: confirm the bill and the EOB actually disagree.<br>2. <a href='#appeal'>Appeal Builder (Step 3)</a>: get your exact deadline and a ready to send appeal letter.<br>3. <a href='#packet'>Action packet</a>: print everything and download deadline reminders.",
+   estimate:"<b>Your path: no insurance, and the bill beat the estimate.</b><br>1. <a href='#gfe'>Good Faith Estimate checker (Step 5)</a>: run each provider bill separately. If a bill clears its estimate by $400 or more, the checker builds your dispute letter and filing steps.<br>2. <a href='#packet'>Action packet</a>: keep the numbers, the letter, and the deadline together.",
+   collections:"<b>Your path: a bill is in collections.</b><br>1. <a href='medical-bill-in-collections.html'>The collections playbook</a>: debt validation first, in writing, before you pay anyone anything.<br>2. <a href='#bills'>My Bills tracker</a>: mark the bill In collections and save its deadline so it lands in your calendar reminders.",
+   mismatch:"<b>Your path: the bill and the statement do not match.</b><br>1. <a href='#quickcheck'>60 second check</a>: size the gap with two numbers.<br>2. <a href='#matcher'>Bill vs EOB matcher (Step 4)</a>: find the exact lines behind the gap and get the call script.",
+   medicare:"<b>Your path: these are Medicare bills.</b><br>Your EOB is called a <b>Medicare Summary Notice</b>. Everywhere this page says EOB, use that document.<br>1. If the provider accepted Medicare assignment, the Medicare approved amount on the Summary Notice is the ceiling, not a starting point for negotiation. If the bill asks for more than the Notice says you owe, the move is correcting the bill: start with the <a href='#matcher'>matcher in Step 4</a>.<br>2. If money is the problem, ask about <b>Medicare Savings Programs</b>, which can help pay Part B premiums and sometimes more, and your <b>State Health Insurance Assistance Program (SHIP)</b>, which gives free in person Medicare counseling. Both are listed at <a href='https://www.medicare.gov' target='_blank' rel='noopener'>medicare.gov</a>.<br>3. Denied service? The <a href='#appeal'>Appeal Builder</a> knows the Medicare and Medicare Advantage deadlines."
+  };
+  box.className="result info show"; box.innerHTML=P[k]||"";
+}
 function runQuickCheck(){
   var box=document.getElementById("q-result");
   var bill=parseFloat(val("q-bill"));
@@ -692,11 +733,12 @@ function runPayCalc(){
   var box=document.getElementById("pay-result"); var out=document.getElementById("pay-out");
   if(isNaN(amt)||amt<=0){ box.className="result warn show"; box.innerHTML="<b>Enter the amount left on the bill</b> so the calculator can run."; return; }
   if(val("p-kind")==="contract"){ box.className="result warn show"; box.innerHTML="<b>Stop here: this amount is set by your insurance contract.</b> An in network deductible or coinsurance from your EOB is not the hospital's number to discount, and offering a percentage as payment in full can leave you owing the rest. Your real moves are accuracy moves: run the Bill Error Scan above and the Bill vs EOB matcher in Step 4 to make sure the amount itself is right, and run the assistance check, because assistance can apply even when a contract amount is correct."; out.textContent="No negotiation script generated: this is a contract amount. Check it for errors instead, using the Error Scan and the Bill vs EOB matcher."; return; }
+  if(val("p-kind")==="medicare"){ box.className="result warn show"; box.innerHTML="<b>Do not negotiate this one.</b> If the provider accepted Medicare assignment, the Medicare approved amount on your Medicare Summary Notice is the ceiling. If the bill asks for more than the Summary Notice says you owe, that is a billing error, not a negotiation. Run the Bill vs EOB matcher in Step 4 using the Summary Notice numbers, and if money is still the problem, ask about Medicare Savings Programs and your State Health Insurance Assistance Program (SHIP) at medicare.gov."; out.textContent="No negotiation script generated: with Medicare assignment, the Summary Notice amount controls. Correct the bill instead, using the matcher in Step 4."; return; }
   var low=Math.round(amt*0.60/5)*5, high=Math.round(amt*0.70/5)*5;
   var months=isNaN(mo)||mo<=0?0:Math.ceil(amt/mo);
   var planTxt=months?(" At "+money(mo)+" a month, the full amount takes about "+months+" months to clear, which is exactly why the lump sum discount matters."):"";
-  box.className="result good show";
-  box.innerHTML="<b>Your opening offer: "+money(low)+" to "+money(high)+" as a lump sum.</b> That is 30 to 40 percent off "+money(amt)+", a common opening range advocates aim for on negotiable balances. Not every bill can move, and contract amounts usually cannot. The ask costs nothing."+planTxt+" If they will not move on price, take the hospital's own zero interest payment plan at your monthly number, not a medical credit card. Get any agreement in writing before you pay.";
+  box.className="result info show";
+  box.innerHTML="<b>A starting ask: "+money(low)+" to "+money(high)+" as a lump sum.</b> That is 30 to 40 percent off "+money(amt)+", a common opening range advocates aim for on negotiable balances. Not every bill can move, and contract amounts usually cannot. The ask costs nothing."+planTxt+" If they will not move on price, take the hospital's own zero interest payment plan at your monthly number, not a medical credit card. Get any agreement in writing before you pay.";
   var lines=["CALL SCRIPT: NEGOTIATING "+money(amt),"","OPENING:","Hi, my name is [your name], account [account number]. Before I pay anything, I have run my bill against my EOB and checked your financial assistance policy. I am calling to settle this account today if we can agree on a fair number.","","YOUR OFFER:","I can pay "+money(low)+" today, in full, if you can accept that as payment in full and send me that agreement in writing before I pay. That closes this account for both of us today.","","IF THEY SAY NO:","What is the best your office can do for a payment in full today? [Listen. Do not bid against yourself.] If that number does not work, what can a supervisor approve? I am asking you to take this to a supervisor and call me back.","","IF THEY OFFER A PAYMENT PLAN INSTEAD:","I will consider a plan only at 0 percent interest, run by the hospital, at "+(isNaN(mo)||mo<=0?"an amount I can actually afford":money(mo)+" a month")+", with no fee and no credit card. Send me the terms in writing first.","","IF THEY PRESSURE YOU:","I am not refusing to pay. I am asking for a fair amount and the agreement in writing. Please note this account as in active negotiation, and note that I asked for a hold on collections while we work this out.","","BEFORE YOU HANG UP:","Please confirm: your name, a reference number for this call, and that a written agreement or a supervisor callback is coming. Thank you."];
   out.textContent=lines.join("\n");
   if(window.goatcounter){ try{ goatcounter.count({path:"event/pay-calc", title:"pay-calc", event:true}); }catch(e){} }
@@ -998,20 +1040,52 @@ function copyScript(){
   else { alert("Copy is not available in this browser. Select the script text and copy it manually."); }
 }
 
+function gfeLetter(prov, est, bill, bd, deadline){
+  var L=["DISPUTE INITIATION: GOOD FAITH ESTIMATE","",
+  "To: "+prov+" (billing department), and the federal patient provider dispute process","",
+  "I am an uninsured (or self pay) patient. Before my care I received a written Good Faith Estimate of "+money(est)+" from "+prov+". My final bill is "+money(bill)+", which is "+money(bill-est)+" above the estimate, more than the $400 threshold in the federal Good Faith Estimate rules (45 CFR 149.610; dispute process at 45 CFR 149.620).",
+  "",
+  "First bill date: "+(bd||"[date]")+". My 120 day filing deadline is "+(deadline||"[120 days from the first bill]")+".",
+  "",
+  "I am asking "+prov+" to honor the estimate or explain the difference in writing, line by line. If we cannot resolve this, I will initiate the federal patient provider dispute process through the No Surprises Help Desk (1-800-985-3059) and cms.gov/nosurprises.",
+  "",
+  "While a dispute is open, collections and late fees on the disputed amount must pause. Please confirm in writing that they have.",
+  "",
+  "Documents I hold: the written Good Faith Estimate, the itemized final bill, and the first bill showing the date above.",
+  "",
+  "Name: ______________________   Account: ______________________   Date: ____________"];
+  return L.join("\n");
+}
+function addGFERow(){
+  var wrap=document.getElementById("gfe-extra");
+  var n=wrap.querySelectorAll(".gx-row").length+2;
+  var d=document.createElement("div");
+  d.className="grid gx-row";
+  d.innerHTML="<div><label>Provider "+n+"</label><input class='gx-provider' placeholder='Example: Anesthesia group'></div><div><label>Their estimate ($)</label><input class='gx-est' type='number' min='0' step='0.01'></div><div><label>Their final bill ($)</label><input class='gx-bill' type='number' min='0' step='0.01'></div>";
+  wrap.appendChild(d);
+}
 function runGFE(){
   var est=parseFloat(val("g-estimate")), bill=parseFloat(val("g-bill")), bd=val("g-billdate"), prov=val("g-provider")||"the provider";
   var box=document.getElementById("gfe-result");
   if(isNaN(est)||isNaN(bill)){ box.className="result warn show"; box.innerHTML="<b>Enter both amounts</b> so the gap can be checked."; return; }
-  var gap=bill-est;
-  if(gap<400){
-    box.className="result info show";
-    box.innerHTML="<b>Gap: "+money(gap)+".</b> That is under the $400 federal dispute threshold, so the federal patient provider dispute process generally does not apply on these numbers. You can still ask "+prov+" to explain every line above the estimate and request a hardship or prompt pay discount.";
-    return;
-  }
+  var rows=[{prov:prov, est:est, bill:bill}];
+  document.querySelectorAll(".gx-row").forEach(function(r){
+    var e=parseFloat(r.querySelector(".gx-est").value), b=parseFloat(r.querySelector(".gx-bill").value), pv=r.querySelector(".gx-provider").value||"another provider";
+    if(!isNaN(e)&&!isNaN(b)) rows.push({prov:pv, est:e, bill:b});
+  });
   var deadline=""; var daysTxt="";
   if(bd){ var d=new Date(bd+"T12:00:00"); d.setDate(d.getDate()+120); deadline=d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}); var today=new Date(); today.setHours(12,0,0,0); setDeadline(d,"Good Faith Estimate dispute deadline"); var days=Math.ceil((d-today)/86400000); daysTxt= days<0 ? " That date has passed on paper, so act today and ask about late filing for good cause." : " That is about "+days+" days from today. File early."; }
+  var lines=rows.map(function(r){ var gap=r.bill-r.est; return "<b>"+r.prov+": gap "+money(gap)+"</b>, "+(gap>=400?"clears the $400 threshold.":"under the $400 threshold, so the federal dispute generally does not apply to this bill."); });
+  var winners=rows.filter(function(r){ return (r.bill-r.est)>=400; });
+  if(!winners.length){
+    box.className="result info show";
+    box.innerHTML=lines.join("<br>")+"<br>You can still ask each provider to explain every line above the estimate and request a hardship or prompt pay discount.";
+    return;
+  }
+  var w0=winners[0];
+  document.getElementById("gfe-out").value=gfeLetter(w0.prov, w0.est, w0.bill, bd, deadline);
   box.className="result good show";
-  box.innerHTML="<b>Gap: "+money(gap)+" above the estimate, which clears the $400 threshold.</b><br>Next steps: 1. Call "+prov+" billing and ask them to honor the estimate or explain the gap in writing. 2. If they will not fix it, start the federal patient provider dispute process. You generally have 120 days from the first bill."+(deadline?" Your 120 day target date: <b>"+deadline+"</b>."+daysTxt:"")+" 3. You will need the Good Faith Estimate, the itemized bill, and this first bill date. The No Surprises Help Desk, 1-800-985-3059, can walk you through filing. Filing costs a $25 federal fee. CMS calls it non refundable, but if the decision lowers your bill, the $25 comes off what you owe, so you get it back as a credit. Collections and late fees on the disputed amount must pause while the dispute is open.";
+  box.innerHTML=lines.join("<br>")+"<br><br>Next steps: 1. Call the billing office and ask them to honor the estimate or explain the gap in writing. 2. If they will not fix it, start the federal patient provider dispute process at <a href='https://www.cms.gov/nosurprises/consumers' target='_blank' rel='noopener'>cms.gov/nosurprises</a> or through the No Surprises Help Desk, 1-800-985-3059. You generally have 120 days from the first bill."+(deadline?" Your 120 day target date: <b>"+deadline+"</b>."+daysTxt:"")+" 3. Your dispute letter is built below, ready to copy. Keep the Good Faith Estimate, the itemized bill, and this first bill date together. Filing costs a $25 federal fee. CMS calls it non refundable, but if the decision lowers your bill, the $25 comes off what you owe, so you get it back as a credit. Collections and late fees on the disputed amount must pause while the dispute is open. The rules: Good Faith Estimates at 45 CFR 149.610, the dispute process at 45 CFR 149.620.";
 }
 
 function packetPart(title, text){
